@@ -1,6 +1,6 @@
 # Varcoda Mono — design and engineering specification
 
-Version 1.600 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
+Version 1.700 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
 
 This document records what Varcoda Mono is, how it is constructed and why the
 main decisions were taken. Every number below is defined in
@@ -110,11 +110,13 @@ sources and that every glyph has the same number of contours in all weights.
 | 1 l I \| | 1: flag and foot bar · l: head serif and a curved tail to the right · I: full slabs top and bottom · bar: plain, taller, descending |
 | 5 S | 5 has a flat top bar and a sharp upper-left corner |
 | 8 B | 8 has a clear waist (its upper ring is visibly narrower than the lower one); B has a straight stem with square corners |
+| 6 8 9 | 6 and 9 have a round bowl whose side bends into a straight diagonal, as the side of 2 does (since 1.700; the arm used to curl over the top and closed up at small sizes, 24 % of the ink from 8) |
 | D O | D has square left corners, tighter right corners than O and no overshoot |
 | O Q | the tail of Q starts inside the counter and crosses the ring (since 1.600; before, it only hung below it) |
-| g q 9 | single-storey g with a flat open tail; q is a plain stem; 9 is a rotated 6 with a closed bowl |
+| g q 9 | single-storey g with a flat open tail and, since 1.700, a flat ear at the top right; q has a short tail to the right; 9 is a rotated 6 |
 | . , : ; | comma and semicolon have a long, sturdy tail reaching about −190 units (−170 until 1.500) |
-| \` ' " | the backtick is wide and clearly slanted; quotes are straight ticks |
+| \` ' " | the backtick is wide and shallow (33°; 44° until 1.600, which smudged into a vertical next to ' at 12–14 px); quotes are straight ticks |
+| { ( [ | the brace has a long middle point (to 0.11 of the advance), the bracket long arms (0.47 of the advance), the parenthesis neither (since 1.700) |
 | - _ | hyphen sits on the operator axis and is as wide as the bars of + and =; the underscore leaves a 108-unit gap so that `__` stays countable |
 
 `tests/` measures these pairs both on the outlines and on hinted bitmaps at
@@ -140,7 +142,7 @@ sources and that every glyph has the same number of contours in all weights.
 | `ss02` | single-storey a (also for à á â ã ä å ā ă ą) |
 | `ss03` | plain zero without slash or dot (added in 1.200) |
 | `ss04` | l with a flat foot instead of the curved tail (added in 1.200; plain `l` only) |
-| `ss05` | squared y, built like u with a hooked descender (added in 1.200; also ý ÿ ŷ) |
+| `ss05` | squared y, built like u with a hooked descender (added in 1.200; also ý ÿ ŷ). Until 1.600 it was the default of the italic |
 | `ss06` | plain q, the mirror image of p (the default q has a tail; added in 1.200) |
 | `ss07` | m with all three legs on the baseline (the default m has a short middle leg; added in 1.200) |
 
@@ -266,7 +268,7 @@ technical tone. What was carried over, with numbers, and where the family delibe
 is in `docs/BRANDING.md`. Nothing was copied; Saira was measured (`scripts/compare-fonts.py`) and looked at.
 
 Details that are Varcoda's own: the blade cut on extender ends, flat shoulders, softened square dots, the
-tailed `q` (not the mirror image of `p`), the short middle leg of `m`, the hooked `l`, a `D` squarer than `O`.
+tailed `q` (not the mirror image of `p`), the eared `g`, the short middle leg of `m`, the hooked `l`, a `D` squarer than `O`.
 
 ## 13. Italic (since 1.300, written since 1.400)
 
@@ -278,11 +280,11 @@ construction (`scripts/fontsrc/glyphs_italic.py`); everything alphabetic is then
 | Slant | 9.5° clockwise, pivoting on the middle of the x-height so lowercase stays centred in the cell |
 | Exit stroke | a stem that reaches the baseline leaves it to the right: `a d h i k m n u`. It reaches 90 units beyond the stem (51 in `m`) and stands flat on the baseline. The roman `l` and `t` already end this way |
 | Branch | an arch grows out of its stem at 46 % of the x-height and has 74 % of the full weight there: `h m n r`, the bowls of `b p`. The roman meets the stem with a flat shoulder instead |
-| Return | the same curve turned by 180°: a bowl runs back up into its stem: `a d g q u y` |
-| Pen-cut tops | stems that start at the x-height (`m n p r u y`) begin with the blade cut of the ascenders |
+| Return | the same curve turned by 180°: a bowl runs back up into its stem: `a d g q u` |
+| Pen-cut tops | stems that start at the x-height (`m n p r u`) begin with the blade cut of the ascenders |
 | `f` | descends to the descender line and ends in a hook to the left that answers the one at the top |
 | Room | letters with an exit stroke are 27 units narrower on the right, so the stroke fills the gap to the next letter instead of crowding it |
-| Kept from the roman | `c e j l o s t v w x z` (no stem standing on the baseline), all capitals, figures and signs, sloped |
+| Kept from the roman | `c e j l o s t v w x z` (no stem standing on the baseline) and, since 1.700, `y`: the hooked form sat as close to the italic `g` (21 % of their ink apart) as `y.ss05` does to `g` in the roman; all capitals, figures and signs, sloped |
 | Stays upright | box drawing, block elements, arrows, geometric shapes, check marks, the radical, Powerline |
 | Follows the base letter | accented letters, `ı ŋ þ ª µ` and the alternates are built from the italic forms; `æ œ ß ĳ ĸ ſ` keep their roman construction |
 | Metrics | identical line box, x-height and advance to the upright; `post.italicAngle` −9.5, caret slope set |
@@ -290,7 +292,7 @@ construction (`scripts/fontsrc/glyphs_italic.py`); everything alphabetic is then
 
 Why this form. Until 1.300 the italic was the roman, slanted, with three substituted letters; it read as an
 oblique. The brief for 1.400 asked for an italic with a hand in it that still reads at 12–16 px. The three
-gestures above are the smallest set that changes the texture of a line (they touch fifteen of the twenty-six
+gestures above are the smallest set that changes the texture of a line (they touch fourteen of the twenty-six
 letters, among them most of the frequent ones) while keeping what makes the family: orthogonal terminals,
 superelliptic corners, the blade cut. Each gesture already exists in the roman, which is why the two styles
 sit together in one line of code.

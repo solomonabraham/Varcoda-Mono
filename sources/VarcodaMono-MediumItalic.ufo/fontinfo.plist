@@ -55,7 +55,7 @@
     <key>openTypeNamePreferredSubfamilyName</key>
     <string>Medium Italic</string>
     <key>openTypeNameVersion</key>
-    <string>Version 1.600</string>
+    <string>Version 1.700</string>
     <key>openTypeOS2Panose</key>
     <array>
       <integer>2</integer>
@@ -148,7 +148,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>600</integer>
+    <integer>700</integer>
     <key>xHeight</key>
     <integer>540</integer>
   </dict>

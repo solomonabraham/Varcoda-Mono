@@ -140,10 +140,12 @@ def upright_right_edge(f, name, y0, y1):
 def test_italic_letterforms(style, weight, wclass):
     """the italic lowercase is written, not a slanted roman (scripts/fontsrc/glyphs_italic.py)"""
     f, up = font(path(style)), font(path(weight))
-    # a is single-storey and y is the hooked form, so ss02 and ss05 have nothing left to change
+    # a is single-storey, so ss02 has nothing left to change.  y keeps the diagonals of v w x (since
+    # 1.7.0; the hooked form sat as close to g as y.ss05 does in the roman), and ss05 gives the hooked form
     assert f["glyf"]["a"].numberOfContours == 2 and up["glyf"]["a"].numberOfContours == 2
     assert bounds(f, "a") == bounds(f, "a.ss02") != bounds(up, "a.ss02")
-    assert bounds(f, "y") == bounds(f, "y.ss05")
+    assert bounds(f, "y") != bounds(f, "y.ss05")
+    assert f["glyf"]["y"].numberOfContours == up["glyf"]["y"].numberOfContours
     assert bounds(f, "aogonek")[2] == bounds(f, "aogonek.ss02")[2]         # merged letters follow their base letter
     # f descends to the descender line; the upright f stands on the baseline
     assert bounds(up, "f")[1] == 0 and bounds(f, "f")[1] == params.DESC

@@ -1,6 +1,6 @@
 # Roadmap
 
-**1.6.0** is the version in the repository; it is not tagged yet, and the last release is 1.5.0. Everything below it is a plan, not a promise, and none of it is available in the
+**1.7.0** is the version in the repository; it is not tagged yet, and the last tag is 1.6.0. Everything below it is a plan, not a promise, and none of it is available in the
 current fonts. Version numbers may shift; the order reflects dependencies and expected value.
 
 | Version | Status | Scope |
@@ -10,10 +10,11 @@ current fonts. Version numbers may shift; the order reflects dependencies and ex
 | 1.3.0 | released 26 November 2026 | italics for all five weights (own `a`, `f`, `y`), STAT table, typography test sheet, feature / build / testing documentation |
 | 1.4.0 | released 27 November 2026 | a written italic lowercase in all five weights, the `*=` ligature, a specimen with comments and keywords in the italic, build and tests on Windows 11 |
 | 1.5.0 | tagged 27 November 2026 | `$`, `G` and `2` redrawn after measurement, the `\|=` ligature, a comparison sheet against the previous release, Nerd Font builds as a separate download; release archives with an install guide, the installation guide, a reorganised repository |
-| **1.6.0** | **in the repository, not tagged** | a Regular 7 % heavier for dark themes, with Medium and SemiBold re-spaced; larger punctuation dots and comma tails; `Q` and `3` redrawn; `r f j l t` re-centred; the dot of `i j` clear of its stem at 11–16 px; a test bench against the previous release (`docs/history/AUDIT-1.6.0.md`) |
-| 1.6.x | planned | fixes from real-machine testing: VS Code, Cursor, Windows Terminal, PowerShell and JetBrains IDEs on Windows, macOS, HiDPI |
-| 1.7.0 | planned | interpolation-compatible outlines for all glyphs, then a variable font with a weight axis (300–700); optically corrected italic curves |
-| 1.8.0 | planned | the Nerd Font build in CI, more arrows and math operators, Greek for technical text; narrow drawings of `m w M W @` as the first step towards a SemiCondensed width (`docs/history/AUDIT-1.5.0.md` §6) |
+| 1.6.0 | tagged 27 November 2026 | a Regular 7 % heavier for dark themes, with Medium and SemiBold re-spaced; larger punctuation dots and comma tails; `Q` and `3` redrawn; `r f j l t` re-centred; the dot of `i j` clear of its stem at 11–16 px; a test bench against the previous release (`docs/history/AUDIT-1.6.0.md`) |
+| **1.7.0** | **in the repository, not tagged** | a glyph-by-glyph review: `6` and `9` with an open diagonal, `g` with an ear, longer brace points and bracket arms, a shallower backtick, a longer tail on `Q`, the diagonal `y` in the italic, `++` and `--` as two signs; the look-alike tests extended to the italics (`docs/history/AUDIT-1.7.0.md`) |
+| 1.7.x | planned | fixes from real-machine testing: VS Code, Cursor, Windows Terminal, PowerShell and JetBrains IDEs on Windows, macOS, HiDPI |
+| 1.8.0 | planned | interpolation-compatible outlines for all glyphs, then a variable font with a weight axis (300–700); optically corrected italic curves |
+| 1.9.0 | planned | the Nerd Font build in CI, more arrows and math operators, Greek for technical text; narrow drawings of `m w M W @` as the first step towards a SemiCondensed width (`docs/history/AUDIT-1.5.0.md` §6) |
 | 2.0.0 | planned | hand-checked hinting at 11–14 px, combining marks, wider Latin; a stable glyph-name and feature contract |
 
 ## Why the open items are open
@@ -56,7 +57,7 @@ build in CI and trying the files in real terminals. `docs/NERD-FONTS.md`.
 | WOFF2 | web use, documentation sites | medium | low | one more dependency (brotli) | **done** |
 | Narrower capitals | more even capital rhythm | low | low | `8`/`B`, `0`/`O` get closer | rejected |
 | Narrower cell / taller line | density, air | unclear | high | changes the design | rejected |
-| Variable font | one file, any weight | high | high | needs restructured outlines | later (1.7) |
+| Variable font | one file, any weight | high | high | needs restructured outlines | later (1.8) |
 | Italic | emphasis, comments | high | medium (derived) | curves not optically corrected | **done** in 1.3.0; written lowercase in 1.4.0 |
 | Texture healing | evens out m/w against i/l | unclear here: rhythm already measures level with the references | very high | glyphs must reach into neighbouring cells | not planned (see `DESIGN.md`) |
 | Nerd Font build | icons in prompts | medium | medium | large files, third-party glyphs | **done** in 1.5.0, as a separate download |

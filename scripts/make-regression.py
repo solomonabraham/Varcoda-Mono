@@ -10,7 +10,7 @@ enlarged 3x - and tests/visual-regression/density.md with the measured ink
 density (average coverage of the text area) of both, plus the reference
 fonts when --refs is given.
 
-Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.500)
+Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.600)
 against the current fonts:
 
 * compare-previous-{dark,light}.png: the confusable matrix and the operators at 10-20 px,
@@ -43,11 +43,11 @@ TEXT = ["if (x != arr[i]) { return fn(a, b) * 0.5; }", "0O 1lI| 5S 8B 2Z rn m cl
 BEFORE = os.path.join(ROOT, "tests", "baseline", "v1.000", "VectorMono-Regular.ttf")
 AFTER = os.path.join(ROOT, "fonts", "ttf", "%s-Regular.ttf" % build.PS_FAMILY)
 OUT = os.path.join(ROOT, "tests", "visual-regression")
-PREVIOUS = ("1.5.0", os.path.join(ROOT, "tests", "baseline", "v1.500", "%s-%%s.ttf" % build.PS_FAMILY))
+PREVIOUS = ("1.6.0", os.path.join(ROOT, "tests", "baseline", "v1.600", "%s-%%s.ttf" % build.PS_FAMILY))
 CURRENT = (build.RELEASE, os.path.join(ROOT, "fonts", "ttf", "%s-%%s.ttf" % build.PS_FAMILY))
 ON, OFF = {"calt": True}, {"calt": False, "liga": False}
-PAIRS = ["0O 1lI| 38B 5S 2Z 6G 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> @#$%^&*+="]
-OPERATORS = "!== === != == => -> ?? && || <= >= ${x}"
+PAIRS = ["0O 1lI| 38B 5S 2Z 6G 68 98 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> [(|{( @#$%^&*+="]
+OPERATORS = "!== === != == => -> ?? && || <= >= ++ -- ${x}"
 WORDS = "limit url filter return illegal title first"      # narrow letters: the rhythm of i l r t f
 CODE = r"""<?php
 namespace Drupal\varcoda\Plugin\Block;

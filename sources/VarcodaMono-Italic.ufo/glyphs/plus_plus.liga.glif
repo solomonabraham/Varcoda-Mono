@@ -3,26 +3,32 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="226" y="282" type="line"/>
-      <point x="196" y="100" type="line"/>
-      <point x="282" y="100" type="line"/>
-      <point x="312" y="282" type="line"/>
-      <point x="522" y="282" type="line"/>
-      <point x="535" y="358" type="line"/>
-      <point x="325" y="358" type="line"/>
-      <point x="355" y="540" type="line"/>
-      <point x="269" y="540" type="line"/>
-      <point x="239" y="358" type="line"/>
+      <point x="-44" y="282" type="line"/>
+      <point x="-31" y="358" type="line"/>
       <point x="-209" y="358" type="line"/>
       <point x="-179" y="540" type="line"/>
-      <point x="-265" y="540" type="line"/>
-      <point x="-295" y="358" type="line"/>
-      <point x="-505" y="358" type="line"/>
-      <point x="-518" y="282" type="line"/>
-      <point x="-308" y="282" type="line"/>
-      <point x="-338" y="100" type="line"/>
+      <point x="-264" y="540" type="line"/>
+      <point x="-294" y="358" type="line"/>
+      <point x="-472" y="358" type="line"/>
+      <point x="-485" y="282" type="line"/>
+      <point x="-307" y="282" type="line"/>
+      <point x="-337" y="100" type="line"/>
       <point x="-252" y="100" type="line"/>
       <point x="-222" y="282" type="line"/>
+    </contour>
+    <contour>
+      <point x="489" y="282" type="line"/>
+      <point x="502" y="358" type="line"/>
+      <point x="324" y="358" type="line"/>
+      <point x="354" y="540" type="line"/>
+      <point x="269" y="540" type="line"/>
+      <point x="239" y="358" type="line"/>
+      <point x="62" y="358" type="line"/>
+      <point x="49" y="282" type="line"/>
+      <point x="226" y="282" type="line"/>
+      <point x="196" y="100" type="line"/>
+      <point x="281" y="100" type="line"/>
+      <point x="311" y="282" type="line"/>
     </contour>
   </outline>
 </glyph>

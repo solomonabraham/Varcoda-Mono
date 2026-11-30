@@ -97,8 +97,11 @@ def quotedbl_(m):
 
 @g("`")
 def grave_(m):
-    # wide and clearly slanted, so that it cannot be taken for ' at small sizes
-    return slash(m.xc + 0.175 * m.W, m.asc - 0.295 * m.cap, m.xc - 0.19 * m.W, m.asc,
+    # wide and shallow, so that it cannot be taken for ' at small sizes.  It falls by 0.22 of the cap
+    # height over 0.41 of the advance (about 33 degrees): the steeper stroke of 1.600 (44 degrees)
+    # covered much of the place of the apostrophe and turned into a vertical smudge at 12-14 px, a
+    # flatter one (0.18) hinted into one horizontal row at 10-11 px and read as a macron
+    return slash(m.xc + 0.20 * m.W, m.asc - 0.22 * m.cap, m.xc - 0.21 * m.W, m.asc,
                  m.a * m.lerp(1.42, 1.0), m.b * m.lerp(1.28, 1.0))   # heavier in the light weights; Bold must stay clear of '
 
 
@@ -131,7 +134,8 @@ def parenright_(m):
 def bracketleft_(m):
     sw, hw, a, b, xc, H = _p(m)
     w, t = sw * 0.96, hw * 0.98
-    x0, x1 = 0.305 * m.W, 0.705 * m.W
+    # arms 0.47 of the advance (0.40 until 1.600): clear corners keep [ apart from ( and | in Bold
+    x0, x1 = 0.275 * m.W, 0.745 * m.W
     return rect(x0, m.bbot, x0 + w, m.btop) | rect(x0, m.btop - t, x1, m.btop) | rect(x0, m.bbot, x1, m.bbot + t)
 
 
@@ -145,7 +149,9 @@ def braceleft_(m):
     sw, hw, a, b, xc, H = _p(m)
     w, t = sw * 0.94, hw * 0.98
     c = (m.btop + m.bbot) / 2
-    xr, xm, xl = 0.745 * m.W, 0.48 * m.W, 0.185 * m.W
+    # the middle point reaches to 0.11 of the advance (0.185 until 1.600): it is the one feature
+    # that neither ( nor [ has, and at 12-16 px it was too short to tell { from (
+    xr, xm, xl = 0.745 * m.W, 0.48 * m.W, 0.11 * m.W
     yt = m.btop - t / 2
     span = m.btop - m.bbot
     top = opath(m, [(xr, yt), (xm, yt), (xm, c), (xl, c)], w, t, 0, 0,

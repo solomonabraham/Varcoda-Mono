@@ -3,15 +3,15 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="-22.0" y="347.0" type="line"/>
+      <point x="-46.0" y="347.0" type="line"/>
       <point x="-501.0" y="347.0" type="line"/>
       <point x="-501.0" y="293.0" type="line"/>
-      <point x="-22.0" y="293.0" type="line"/>
+      <point x="-46.0" y="293.0" type="line"/>
     </contour>
     <contour>
       <point x="501.0" y="347.0" type="line"/>
-      <point x="22.0" y="347.0" type="line"/>
-      <point x="22.0" y="293.0" type="line"/>
+      <point x="46.0" y="347.0" type="line"/>
+      <point x="46.0" y="293.0" type="line"/>
       <point x="501.0" y="293.0" type="line"/>
     </contour>
   </outline>

@@ -31,6 +31,7 @@ sys.path.insert(0, HERE)
 from fontsrc.render import FontRenderer, new_canvas, render_lines, to_image  # noqa: E402
 
 STYLES = ["Light", "Regular", "Medium", "SemiBold", "Bold"]
+ITALICS = ["LightItalic", "Italic", "MediumItalic", "SemiBoldItalic", "BoldItalic"]
 SIZES = [12, 13, 14, 15, 16]
 OUT = os.path.join(HERE, "proofs")
 os.makedirs(OUT, exist_ok=True)
@@ -106,19 +107,22 @@ def test_baseline_and_xheight_are_consistent(style, px):
     assert len(set(cap.values())) == 1, ("cap-height rows differ", cap)
 
 
-@pytest.mark.parametrize("style", STYLES)
+@pytest.mark.parametrize("style", STYLES + ITALICS)
 @pytest.mark.parametrize("px", SIZES)
 def test_lookalikes_stay_distinct_at_small_sizes(style, px):
     """Hinted bitmaps of look-alike characters must differ clearly: by at
     least 1.5 pixels of ink *and* by 30 % of the ink of the smaller glyph
-    (identical drawings score 0 %, the closest real pair here - 8/B at 12 px -
-    scores 37 %; tiny marks such as . , ` ' only have 1-3 pixels of ink)."""
+    (identical drawings score 0 %; the closest pairs here, 8/B and 6/8 in Bold,
+    score 31 %; tiny marks such as . , ` ' only have 1-3 pixels of ink).
+    Since 1.7.0 the italics are held to the same bar, and 6/8, 9/8 and [/( are
+    checked: until 1.600 6/8 scored 19 % in Bold and the italic y/g 21 %."""
     def bitmap(ch):
         cov, r = ink(style, px, ch)
         return cov
 
     for a, b in [("0", "O"), ("1", "l"), ("1", "I"), ("l", "I"), ("l", "|"), ("5", "S"), ("8", "B"), (".", ","),
-                 (":", ";"), ("`", "'"), ("2", "Z"), ("{", "("), ("}", ")"), ("1", "|"), ("I", "|"), ("'", '"'), ("y", "v"), ("y", "g"), ("q", "p")]:
+                 (":", ";"), ("`", "'"), ("2", "Z"), ("{", "("), ("}", ")"), ("1", "|"), ("I", "|"), ("'", '"'), ("y", "v"), ("y", "g"), ("q", "p"),
+                 ("6", "8"), ("9", "8"), ("[", "("), ("]", ")")]:
         ba, bb = bitmap(a), bitmap(b)
         d = np.abs(ba - bb).sum()
         rel = d / min(ba.sum(), bb.sum())
