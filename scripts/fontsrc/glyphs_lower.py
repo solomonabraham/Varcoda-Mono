@@ -81,7 +81,15 @@ def g_(m):
     bw = bowl(m, m.W - R, m.W - (L - m.rnd), 0, m.xh, sw, hw).flip_x(xc)
     xr = R - a
     tail = opath(m, [(xr, m.xh), (xr, m.desc + b), (L + 0.04 * m.W, m.desc + b)], sw, hw, 0.27 * m.W, 0.25 * m.xh)
-    return bw | tail
+    # the letter moves left by a third of its ear, so that it stays centred in its cell
+    return (bw | tail | g_ear(m, R)).move(-0.02 * m.W, 0)
+
+
+def g_ear(m, x_stem_right):
+    """The flat ear at the top right of g: the top stroke runs on past the stem.  Without it g and
+    q differed only below the baseline and were the closest lowercase pair; the ear gives g a second
+    difference at the x-height, where the eye reads (docs/history/AUDIT-1.7.0.md)."""
+    return rect(x_stem_right - 2, m.xh - m.hw, x_stem_right + 0.07 * m.W, m.xh)
 
 
 @g("h")
@@ -270,8 +278,9 @@ def y_squared_(m):
 
 
 @g("y")
-@ital(it.y_)
 def y_(m):
+    """Also the italic y (since 1.7.0): the hooked form, u with a descending stem, sat as close to
+    the italic g as the squared y.ss05 sits to g in the roman, so the italic keeps the diagonals of v w x."""
     sw, hw, a, b, L, R, xc = _lc(m)
     xo = L - 0.03 * m.W
     x_tail = L + 0.07 * m.W

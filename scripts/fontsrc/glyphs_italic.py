@@ -130,9 +130,10 @@ def f_(m):
 
 
 def g_(m):
+    """the roman's flat ear at the top right; the stem is already tucked in, so the letter stays put"""
     sw, hw, a, b, L, xr = _f(m)
     tail = opath(m, [(xr, m.xh), (xr, m.desc + b), (L + 0.04 * m.W, m.desc + b)], sw, hw, 0.27 * m.W, 0.25 * m.xh)
-    return _cup_left(m) | tail
+    return _cup_left(m) | tail | rect(xr + a - 2, m.xh - hw, xr + a + 0.07 * m.W, m.xh)
 
 
 def h_(m):

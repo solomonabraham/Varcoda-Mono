@@ -1,7 +1,7 @@
-# Quality report: Varcoda Mono 1.6.0
+# Quality report: Varcoda Mono 1.7.0
 
 What was checked, how, and with what result. Every feature the README claims has a row here. The checks for
-1.6.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome 157; no fontconfig) on 27 November 2026.
+1.7.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 29 November 2026.
 The tests that need fontconfig or a Chromium that returns its page are skipped there. They run in CI on Ubuntu,
 where the whole suite passed on every push up to 1.4.0 (586 of 586); rows marked *CI, 1.4.0* rest on that run and
 will be repeated for 1.5.0 when it is pushed.
@@ -11,23 +11,44 @@ will be repeated for 1.5.0 when it is pushed.
 
 | Area | Result |
 | --- | --- |
-| Project test-suite | 635 tests (`python -m pytest tests`). On Windows 11: **627 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.4.0:* 586 of 586 passed on Ubuntu, none skipped |
+| Project test-suite | 675 tests (`python -m pytest tests`). On Windows 11: **667 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.4.0:* 586 of 586 passed on Ubuntu, none skipped |
 | fontbakery universal, 10 TTF (upright and italic) | 0 FAIL · 30 WARN (3 checks, all reviewed) · 715 PASS |
 | fontbakery universal, 10 OTF | 0 FAIL · 10 WARN · 10 ERROR (one check that crashes inside fontbakery on CFF fonts) · 635 PASS |
 | OpenType Sanitizer | all 20 fonts pass (TTF and OTF of ten styles) |
 | ufolint | 10 of 10 UFO sources pass |
 | Reproducible build | **on one machine:** a second build of Regular, Bold, Italic and Bold Italic is byte-identical (TTF, OTF, WOFF2; a test), and a fresh build of 1.5.0 reproduced all 30 committed fonts, every UFO file and the stylesheet. **Across machines:** 1.4.0 built on Windows 11 equals the Ubuntu CI build in all 30 files when both have the same packages. The committed fonts of 1.2.0 to 1.4.0 did not: they were built with `uharfbuzz` installed and CI built without it, which packs the GSUB table differently (same content, different bytes; outlines and hinting identical). Since 1.5.0 `uharfbuzz` is a pinned build dependency and the *Build* workflow fails on any difference |
-| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 1.600, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
+| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 1.700, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
 | Installed on Windows 11 | the ten TTFs, for one user. DirectWrite lists one family, `Varcoda Mono`, with ten faces (five weights, upright and italic); the older GDI interface lists `Varcoda Mono` and, separately, Light, Medium and SemiBold, as the name table intends |
 | Web fonts | the web archive, unpacked and served as it ships, in Chrome 157 on Windows 11: all ten faces load through `varcoda-mono.css`; text with and without ligatures is equally wide (264 px); 20 × `i` and 20 × `M` are both 240 px at 20 px; `zero` switches the zero without changing its width |
-| Release archives | `VarcodaMono-1.6.0.zip` (33 files) and `VarcodaMono-1.6.0-web.zip` (12 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
+| Release archives | `VarcodaMono-1.7.0.zip` (33 files) and `VarcodaMono-1.7.0-web.zip` (12 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
 | Documentation | every link, heading anchor and file name resolves; every JSON, JSONC and TOML example parses and spells the family name correctly (`tests/test_project.py`). The VS Code setting names were looked up in VS Code 1.147 |
 | Italics | **shipped** for five weights, lowercase written since 1.4.0; 66 dedicated tests pass |
-| Outlines | ten glyphs differ from 1.4.0, the same ten in every style: `$ G 2` and what is built from them (`Ĝ Ğ Ġ Ģ ² ₂ ½`). One glyph added (`bar_equal.liga`). All others identical (compared glyph by glyph in Regular, Bold, Italic and Light Italic) |
+| Outlines | 19 glyphs of every upright and 23 of every italic differ from 1.6.0: `6 9 g Q { } [ ]`, the backtick, `ĝ ğ ġ ģ ⁶ ⁹ ₆ ₉`, the ligatures `++` `--`, and in the italics `y ý ŷ ÿ`. All others identical (compared point by point in all ten TTFs) |
 | Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below. Not tried in a terminal |
 | Variable font | **not shipped**: 552 of 649 glyphs compatible |
 | Windows rendering | Chrome 157 on Windows 11 (below). **No editor or terminal was driven** |
 | macOS rendering | **not tested** |
+
+## Measured for 1.7.0
+
+`docs/history/AUDIT-1.7.0.md` has the audit of every character, both look-alike measures, the variants that were
+built and rejected, and the weaknesses that remain. *Shape* is the look-alike measure that cannot be raised by
+moving a glyph (unhinted, best alignment within a pixel); *hinted* is that of the test-suite. Regular, Bold in
+brackets.
+
+| Claim | Measured | Result |
+| --- | --- | --- |
+| `6` and `9` cannot be taken for `8` | shape: `6 8` 24 → 46 % (19 → 36 %), `9 8` 41 → 79 % (33 → 62 %); hinted ≥ 31 % in all ten styles | pass (`test_lookalikes_differ`, `test_lookalikes_stay_distinct_at_small_sizes`) |
+| Braces and brackets differ from parentheses | shape: `{ (` 39 → 44 % (30 → 33 %), `[ (` 52 → 59 % (38 → 42 %), `[ \|` 27 → 35 % (22 → 28 %); hinted `[ (` ≥ 61 % | pass (both look-alike tests) |
+| The backtick differs from `'` | shape: 63 → 95 % (61 → 99 %); a diagonal at 10 and 11 px, seen | pass (both look-alike tests) |
+| `g` and `q`, `O` and `Q` are further apart | shape: `g q` 21 → 25 %, `O Q` 18 → 22 % (17 → 21 %) | measured; below the hinted test's 30 %, so not a test |
+| The italics meet the look-alike bar of the uprights | hinted, 12–16 px: every pair of the test list ≥ 30 % in all five italics; italic `g y` 21 → 137 % (shape) | pass (`test_lookalikes_stay_distinct_at_small_sizes`, now run on the italics) |
+| `++` and `--` stay two signs | 93 units between the signs (45 for `--` before); two signs at 10–14 px, seen | seen |
+| The files load on Windows | all 20 (TTF and OTF) through GDI, GDI+ and DirectWrite: family and face names, weights, italic flags as intended, 579 characters, one advance of 0.6 em | pass |
+| In a browser on Windows | `tests/visual-regression/testbench.html` in headless Chrome (DirectWrite): 1.6.0 and 1.7.0 side by side at 12 and 14 px | seen |
+
+**Not repeated for 1.7.0:** the Nerd Font build, the web archive in Chrome and the installed family listing; the
+rows about them describe 1.6.0 or 1.5.0. The fonts installed on the test machine were left at 1.6.0.
 
 ## Measured for 1.6.0
 

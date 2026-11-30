@@ -1,7 +1,7 @@
 """Uppercase A-Z and the figures 0-9."""
 from __future__ import annotations
 
-from .geom import (BIG, Skel, diag, diag_edge, diag_hw, extend_line, halfplane, poly, rect, sbox, sbox4, slash, slash_in,
+from .geom import (BIG, Skel, diag, diag_edge, diag_hw, extend_line, halfplane, poly, rect, sbox, slash, slash_in,
                    stroke)
 from .kit import arch, bowl, dot, ess, g, kay, opath, ring, srad, vstem
 
@@ -177,8 +177,10 @@ def P_(m):
 def Q_(m):
     sw, hw, a, b, L, R, xc, H = _uc(m)
     # the tail starts inside the counter and crosses the ring: a tail that only hangs below it
-    # (until 1.500) left Q and O 10 % of their ink apart, the closest pair in the font
-    p0, xb, ye = (xc + 0.005 * m.W, H * 0.27), R + m.rnd + 0.03 * m.W, -H * 0.215
+    # (until 1.500) left Q and O 10 % of their ink apart, the closest pair in the font.  Since
+    # 1.7.0 it starts higher (0.32 of the cap height, 0.27 before) and reaches deeper (to -0.255,
+    # -0.215 before), so that more of it shows inside the counter and below the baseline
+    p0, xb, ye = (xc - 0.02 * m.W, H * 0.32), R + m.rnd + 0.03 * m.W, -H * 0.255
     h = a
     for _ in range(8):
         h = diag_hw((xb - h) - p0[0], ye - p0[1], a, b)
@@ -389,21 +391,30 @@ def five_(m):
 
 @g("6")
 def six_(m):
+    """A round bowl; its left side rises and bends into a straight diagonal that is cut at the cap
+    height, as the side of 2 bends into its diagonal.  Until 1.600 the arm curled over the top and
+    down the right side to 0.755 of the cap height: at 12-16 px the upper counter then closed and
+    6 was 24 % of its ink away from 8 (19 % in Bold), the closest pair of figures."""
     sw, hw, a, b, L, R, xc, H = _dg(m)
-    yt = H + m.os - b
-    ybt = H * 0.61
-    rxo, ryo = 0.46 * (R - L), 0.46 * (ybt + m.os)
-    # bowl: round outside; inside, the corner at the stem is only slightly eased
-    outer = sbox(L, -m.os, R, ybt, rxo, ryo, m.k)
-    ri = (max(rxo - sw, 1), max(ryo - hw, 1))
-    ease = (min(ri[0], m.ease * 1.2), min(ri[1], m.ease * 1.2 * ri[1] / ri[0]))
-    inner = sbox4(L + sw, -m.os + hw, R - sw, ybt - hw, ri, ri, ri, ease, m.k)
-    rx, ry = srad(m, R - L, H * 0.9, sw, hw)
-    xr = R - 0.024 * m.W - a
-    arm = opath(m, [(L + a, ybt * 0.5), (L + a, yt), (xr, yt), (xr, yt - ry)], sw, hw, rx, ry,
-                radii=[None, (rx * 0.9, ry * 0.8)])
-    arm = arm - rect(xc, -BIG, BIG, H * 0.755)
-    return (outer - inner) | arm | rect(L + sw - 2, ybt - hw, L + rxo + 2, ybt)
+    ybt = H * 0.60
+    rr = m.radii(R - L, ybt + 2 * m.os)
+    outer = sbox(L, -m.os, R, ybt + m.os, rr[0], rr[1], m.k)
+    ri = (max(rr[0] - sw, 1), max(rr[1] - hw, 1))
+    inner = sbox(L + sw, -m.os + hw, R - sw, ybt + m.os - hw, ri[0], ri[1], m.k)
+    xs, iy = L + a, ybt                         # where the side would meet the diagonal
+    xt, yt = R - 0.14 * m.W - a, H * 1.083      # the diagonal aims here; it is cut at H
+    dx, dy = xt - xs, yt - iy
+    dl = (dx * dx + dy * dy) ** 0.5
+    d = (dx / dl, dy / dl)
+    rn = 0.15 * H
+    sk = Skel(xs, ybt * 0.4)
+    sk.line(xs, iy - rn)
+    sk.bend(xs + d[0] * rn, iy + d[1] * rn, (0, 1), d, 0.60)
+    sk.line(xt, yt)
+    arm = (stroke(sk, a, b) & rect(L, -BIG, BIG, H)) - inner
+    # flat shoulder: the top of the bowl runs level into the arm instead of rounding off under it
+    shoulder = rect(L + sw - 2, ybt + m.os - hw, L + rr[0] + 2, ybt + m.os) - inner
+    return (outer - inner) | arm | shoulder
 
 
 @g("7")

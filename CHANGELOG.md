@@ -4,6 +4,43 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
+## [1.7.0] - 2026-11-29
+
+A glyph-by-glyph review of the whole character set at 10–16 px. Nine signs that were too close to a neighbour
+were redrawn; everything else was looked at and kept. `docs/history/AUDIT-1.7.0.md` has the audit of every
+character, the measurements, the variants that were rejected and what is still weak.
+
+### Changed
+
+- **`6` and `9`:** the left side now bends into a straight diagonal, as the side of `2` does, instead of curling
+  over the top. The curled `6` closed up at small sizes and was the closest pair of figures: `6` and `8` 24 % of
+  their ink apart (19 % in Bold), now 46 % (36 %); `9` and `8` 41 % → 79 %; `6` and `9` 35 % → 94 %.
+- **`{ }`:** the middle point reaches further out, so that a brace no longer reads as a parenthesis with a bump
+  (`{ (` 39 % → 44 %).
+- **`[ ]`:** longer arms, so that brackets keep their corners in Bold (`[ (` 38 % → 42 % and `[ |` 22 % → 28 %
+  in Bold).
+- **Backtick:** shallower (33° instead of 44°). The steep stroke turned into a vertical smudge next to `'` at
+  12–14 px: 63 % → 95 % apart. It stays a diagonal at 10 px.
+- **`g`:** a flat ear at the top right gives it a second difference from `q`, at the x-height.
+- **`Q`:** the tail starts higher in the counter and reaches deeper (`O Q` 18 % → 22 %).
+- **Italic `y`:** the diagonal form of the roman, as `v w x` are, instead of the hooked form, which sat as close
+  to the italic `g` (21 %) as `y.ss05` sits to `g` in the roman. Now 137 %. `ss05` still gives the hooked form.
+- **Ligatures `++` and `--`:** two whole signs, 93 units apart. `--` closed into one long dash at 10–14 px
+  (`--help` read as `—help`), and `++` shared one bar.
+- Only these glyphs and what is built from them differ from 1.6.0: `6 9 g Q { } [ ]` and the backtick, `ĝ ğ ġ ģ
+  ⁶ ⁹ ₆ ₉`, the two ligatures, and in the italics `y ý ŷ ÿ`.
+
+### Added
+
+- Tests: the small-size look-alike test now covers the five italics and checks `6 8`, `9 8`, `[ (` and `] )`; the
+  outline test checks `6 8`, `9 8` and `O Q` (675 tests in total).
+- `tests/baseline/v1.600/`: the 1.6.0 Regular, Bold and Italic, for the comparison with the previous release.
+
+### Not changed
+
+- The grid, the advance, the line box, the pens, every other glyph, the dotted zero, the features and the
+  ligature logic.
+
 ## [1.6.0] - 2026-11-27
 
 A weight and legibility refinement for long sessions at 12–16 px, on dark and light themes. Every point of the
@@ -249,7 +286,9 @@ Initial version, as "Vector Mono" (never published). Four weights (Light, Regula
 glyphs, Basic Latin, Latin-1, Latin Extended-A, box drawing and block elements, 22 ligatures, `ss01`,
 `ss02`, TTF and OTF. The fonts are archived in `tests/baseline/v1.000/`.
 
-[1.5.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.4.0...HEAD
+[1.7.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.6.0...HEAD
+[1.6.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.6.0
+[1.5.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.5.0
 [1.4.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.4.0
 [1.3.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.3.0
 [1.2.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.2.0

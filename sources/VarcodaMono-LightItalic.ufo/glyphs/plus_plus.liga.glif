@@ -3,26 +3,32 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="242" y="293" type="line"/>
-      <point x="211" y="107" type="line"/>
-      <point x="269" y="107" type="line"/>
-      <point x="300" y="293" type="line"/>
-      <point x="517" y="293" type="line"/>
-      <point x="526" y="347" type="line"/>
-      <point x="309" y="347" type="line"/>
-      <point x="340" y="533" type="line"/>
-      <point x="282" y="533" type="line"/>
-      <point x="251" y="347" type="line"/>
-      <point x="-225" y="347" type="line"/>
-      <point x="-194" y="533" type="line"/>
-      <point x="-252" y="533" type="line"/>
-      <point x="-283" y="347" type="line"/>
-      <point x="-500" y="347" type="line"/>
-      <point x="-509" y="293" type="line"/>
-      <point x="-292" y="293" type="line"/>
-      <point x="-323" y="107" type="line"/>
-      <point x="-265" y="107" type="line"/>
-      <point x="-234" y="293" type="line"/>
+      <point x="-43" y="293" type="line"/>
+      <point x="-34" y="347" type="line"/>
+      <point x="-218" y="347" type="line"/>
+      <point x="-187" y="533" type="line"/>
+      <point x="-244" y="533" type="line"/>
+      <point x="-275" y="347" type="line"/>
+      <point x="-460" y="347" type="line"/>
+      <point x="-469" y="293" type="line"/>
+      <point x="-284" y="293" type="line"/>
+      <point x="-315" y="107" type="line"/>
+      <point x="-258" y="107" type="line"/>
+      <point x="-227" y="293" type="line"/>
+    </contour>
+    <contour>
+      <point x="477" y="293" type="line"/>
+      <point x="486" y="347" type="line"/>
+      <point x="301" y="347" type="line"/>
+      <point x="332" y="533" type="line"/>
+      <point x="275" y="533" type="line"/>
+      <point x="244" y="347" type="line"/>
+      <point x="59" y="347" type="line"/>
+      <point x="50" y="293" type="line"/>
+      <point x="235" y="293" type="line"/>
+      <point x="204" y="107" type="line"/>
+      <point x="261" y="107" type="line"/>
+      <point x="292" y="293" type="line"/>
     </contour>
   </outline>
 </glyph>

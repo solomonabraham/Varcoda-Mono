@@ -3,26 +3,32 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="224.0" y="282.0" type="line"/>
-      <point x="224.0" y="100.0" type="line"/>
-      <point x="310.0" y="100.0" type="line"/>
-      <point x="310.0" y="282.0" type="line"/>
-      <point x="520.0" y="282.0" type="line"/>
-      <point x="520.0" y="358.0" type="line"/>
-      <point x="310.0" y="358.0" type="line"/>
-      <point x="310.0" y="540.0" type="line"/>
-      <point x="224.0" y="540.0" type="line"/>
-      <point x="224.0" y="358.0" type="line"/>
+      <point x="-46.0" y="282.0" type="line"/>
+      <point x="-46.0" y="358.0" type="line"/>
       <point x="-224.0" y="358.0" type="line"/>
       <point x="-224.0" y="540.0" type="line"/>
-      <point x="-310.0" y="540.0" type="line"/>
-      <point x="-310.0" y="358.0" type="line"/>
-      <point x="-520.0" y="358.0" type="line"/>
-      <point x="-520.0" y="282.0" type="line"/>
-      <point x="-310.0" y="282.0" type="line"/>
-      <point x="-310.0" y="100.0" type="line"/>
+      <point x="-309.0" y="540.0" type="line"/>
+      <point x="-309.0" y="358.0" type="line"/>
+      <point x="-487.0" y="358.0" type="line"/>
+      <point x="-487.0" y="282.0" type="line"/>
+      <point x="-309.0" y="282.0" type="line"/>
+      <point x="-309.0" y="100.0" type="line"/>
       <point x="-224.0" y="100.0" type="line"/>
       <point x="-224.0" y="282.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="487.0" y="282.0" type="line"/>
+      <point x="487.0" y="358.0" type="line"/>
+      <point x="309.0" y="358.0" type="line"/>
+      <point x="309.0" y="540.0" type="line"/>
+      <point x="224.0" y="540.0" type="line"/>
+      <point x="224.0" y="358.0" type="line"/>
+      <point x="47.0" y="358.0" type="line"/>
+      <point x="47.0" y="282.0" type="line"/>
+      <point x="224.0" y="282.0" type="line"/>
+      <point x="224.0" y="100.0" type="line"/>
+      <point x="309.0" y="100.0" type="line"/>
+      <point x="309.0" y="282.0" type="line"/>
     </contour>
   </outline>
 </glyph>

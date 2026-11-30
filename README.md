@@ -88,10 +88,12 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
 
 - A **dotted zero** that is neither `O` nor the letter `Ø`. A slashed and a plain zero are one setting away.
 - `1`, `l`, `I` and `|` have **four different structures**, not four variations of a stroke.
-- `q` ends in a short tail, so it is not the mirror image of `p`; the middle leg of `m` stops short of the
-  baseline, so `rn` never reads as `m`.
-- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `2` and `Z`, `{` and `(`, `'` and `` ` `` are compared pair
-  by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every weight.
+- `q` ends in a short tail, so it is not the mirror image of `p`, and `g` carries a flat ear; the middle leg of
+  `m` stops short of the baseline, so `rn` never reads as `m`.
+- `6` and `9` rise into an open diagonal, so a timestamp or a hex value never shows an `8` that is not there.
+- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `6` and `8`, `2` and `Z`, `{` and `(`, `[` and `(`, `'` and
+  `` ` `` are compared pair by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every
+  weight, upright and italic.
 
 ### Ligatures that keep the grid
 

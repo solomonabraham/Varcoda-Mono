@@ -65,9 +65,10 @@ that still turns it on is ignored and shows the same zero as before. The number 
 
 ## Italics and features
 
-All features work the same in the italic styles. In the italics `a` is already single-storey and `y` is
-already the hooked form, so `ss02` and `ss05` change nothing there. `ss06` and `ss07` give the plain `q` and the
-long-leg `m` in their written forms; `ss04` gives the flat-foot `l`.
+All features work the same in the italic styles. In the italics `a` is already single-storey, so `ss02` changes
+nothing there. `ss05` gives the hooked `y` in the italic as in the upright (until 1.6.0 it was the italic's
+default, which sat too close to `g`). `ss06` and `ss07` give the plain `q` and the long-leg `m` in their written
+forms; `ss04` gives the flat-foot `l`.
 
 The italic lowercase is written rather than slanted (`DESIGN.md` §13). No feature switches it back to a slanted
 roman: an application that wants an oblique can slant the upright itself.

@@ -187,20 +187,21 @@ def lig_qq_(m):
     return _pair(m, question_(m), 0.09)
 
 
+# the gap left between the two signs of ++ and --: 93 units, a clear pixel column at 12 px.
+# Until 1.600 ++ shared one bar, which read as a ladder, and the 45-unit gap of -- closed at
+# 12-14 px, so that --help showed one long dash
+INC_GAP = 0.155
+
+
 @g("plus_plus.liga")
 def lig_inc_(m):
-    v = (m.W - 2 * m.OL) / 2
-    w = m.sw * 0.95
-    d = 0.055 * m.W
-    s = obar(m, m.axis, -m.W + m.OL, m.W - m.OL)
-    for cx in (-m.W / 2 + d, m.W / 2 - d):
-        s = s | rect(cx - w / 2, m.axis - v, cx + w / 2, m.axis + v)
-    return s
+    """two whole plus signs pulled together, as && || :: are"""
+    return _pair(m, plus_(m), (2 * m.OL - INC_GAP * m.W) / 2 / m.W)
 
 
 @g("hyphen_hyphen.liga")
 def lig_dec_(m):
-    gap = 0.075 * m.W
+    gap = INC_GAP * m.W
     return obar(m, m.axis, -m.W + m.OL + 0.02 * m.W, -gap / 2) | obar(m, m.axis, gap / 2, m.W - m.OL - 0.02 * m.W)
 
 
