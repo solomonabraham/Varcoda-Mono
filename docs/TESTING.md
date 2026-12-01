@@ -47,8 +47,9 @@ there instead.
 Rendering conditions for the PNGs: HarfBuzz shaping, FreeType greyscale with the fonts' own hinting, integer
 pixel sizes, no subpixel positioning. They show what a Linux desktop shows.
 
-`tests/baseline/` keeps the fonts of earlier versions that these comparisons need: the four weights of 1.000
-(still named Vector Mono), the italic of 1.300, and three styles each of 1.400, 1.500, 1.600, 1.700 and 1.800.
+`tests/baseline/` keeps only the fonts of earlier versions that these comparisons read: the Regular of 1.000
+(still named Vector Mono; `make-regression.py`), the italic of 1.300 (`make-specimens.py`) and the Regular, Bold
+and Italic of the previous release, 1.800 (the test bench). Older fonts are in the release tags.
 
 ## Testing on your own machine
 

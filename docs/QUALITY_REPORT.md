@@ -3,15 +3,15 @@
 What was checked, how, and with what result. Every feature the README claims has a row here. The checks for
 1.9.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 1 December 2026.
 The tests that need fontconfig or a Chromium that returns its page are skipped there. They run in CI on Ubuntu,
-where the whole suite passed on every push up to 1.4.0 (586 of 586); rows marked *CI, 1.4.0* rest on that run and
-will be repeated for 1.5.0 when it is pushed.
+where the whole suite passed on every push up to 1.7.0 (675 of 675, 30 November 2026); rows marked *CI, 1.7.0*
+rest on that run and will be repeated when 1.8.0 and 1.9.0 are pushed.
 `tests/font-validation/REPORT.md` is the machine-generated companion with tool versions.
 
 ## Summary
 
 | Area | Result |
 | --- | --- |
-| Project test-suite | 814 tests (`python -m pytest tests`). On Windows 11: **806 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.4.0:* 586 of 586 passed on Ubuntu, none skipped |
+| Project test-suite | 814 tests (`python -m pytest tests`). On Windows 11: **806 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.7.0:* 675 of 675 passed on Ubuntu, none skipped |
 | fontbakery universal, 10 TTF (upright and italic) | 0 FAIL · 30 WARN (3 checks, all reviewed) · 715 PASS |
 | fontbakery universal, 10 OTF | 0 FAIL · 10 WARN · 10 ERROR (one check that crashes inside fontbakery on CFF fonts) · 635 PASS |
 | fontbakery universal, 2 variable fonts | 0 FAIL · 6 WARN (3 checks, all reviewed) · 183 PASS |
@@ -25,7 +25,7 @@ will be repeated for 1.5.0 when it is pushed.
 | Documentation | every link, heading anchor and file name resolves; every JSON, JSONC and TOML example parses and spells the family name correctly (`tests/test_project.py`). The VS Code setting names were looked up in VS Code 1.147 |
 | Italics | **shipped** for five weights, lowercase written since 1.4.0; 66 dedicated tests pass |
 | Outlines | the 649 glyphs of 1.8.0 are identical in all ten TTFs (point by point), and so are their hinted bitmaps at 11–16 px; 31 glyphs added (23 characters of Latin Extended-B and eight stacked marks) |
-| Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below. Not tried in a terminal |
+| Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below, for 1.5.0, 1.6.0, 1.7.0 and 1.9.0 (none was built for 1.8.0). Not tried in a terminal |
 | Variable fonts | **shipped**, not hinted: upright and italic, weight 300–700; 680 of 680 glyphs compatible after the build's pass; each named instance within 1.1 units (mean) of its static font |
 | Windows rendering | Chrome 157 on Windows 11 (below). **No editor or terminal was driven** |
 | macOS rendering | **not tested** |
@@ -48,7 +48,8 @@ fonts, the Latin Extended-B letters with the variants that were built and reject
 | The files load on Windows | all 22 (TTF, OTF and the variable fonts) through DirectWrite (WPF) and GDI+: names, faces, weights, italic flags, 602 characters, one advance of 0.6 em, version 1.9 | pass |
 | In a browser on Windows | headless Chrome (DirectWrite): the test bench with 1.8.0, 1.9.0 and the variable font; the variable fonts at 300, 350, 550, 650 and 700, upright and italic | seen |
 
-**Not repeated for 1.9.0:** the Nerd Font build, the installed family listing. No editor or terminal was driven,
+**Repeated for 1.9.0:** the Nerd Font build (20 of 20 files pass the checks below, 10,873 code points added to
+each, patcher 3.5.1). **Not repeated:** the installed family listing. No editor or terminal was driven,
 and the variable fonts were not installed.
 
 ## Measured for 1.8.0
@@ -89,8 +90,9 @@ brackets.
 | The files load on Windows | all 20 (TTF and OTF) through GDI, GDI+ and DirectWrite: family and face names, weights, italic flags as intended, 579 characters, one advance of 0.6 em | pass |
 | In a browser on Windows | `tests/visual-regression/testbench.html` in headless Chrome (DirectWrite): 1.6.0 and 1.7.0 side by side at 12 and 14 px | seen |
 
-**Not repeated for 1.7.0:** the Nerd Font build, the web archive in Chrome and the installed family listing; the
-rows about them describe 1.6.0 or 1.5.0. The fonts installed on the test machine were left at 1.6.0.
+**Not repeated for 1.7.0:** the web archive in Chrome and the installed family listing; the rows about them
+describe 1.6.0 or 1.5.0. The fonts installed on the test machine were left at 1.6.0. The Nerd Font build was made
+after the release, on 1 December 2026: 20 of 20 files pass the checks below.
 
 ## Measured for 1.6.0
 
@@ -203,12 +205,12 @@ for an editor's own settings.
 | Punctuation is no longer undersized | `test_punctuation_is_not_undersized`, measurements below | pass |
 | 29 ligatures substitute, keep the grid, and are optional | HarfBuzz shaping with `calt` on and off for every ligature, TTF and OTF; long runs; 400 random operator strings per font; ink stays inside the cells at 14/16/20 px | pass |
 | The operators named in the 1.4.0 brief | `test_everyday_operators_have_their_ligature`: all twenty have their ligature, and since 1.5.0 `\|=`; the nullsafe `?->` is `?` and the arrow; `**=`, `??=`, `\|\|=` and `/*=*/` keep the longer ligature and a plain `=` | pass |
-| Ligatures work in a browser | width of ligated text = width of plain text: read from the test page and from the web archive in Chrome on Windows 11; headless Chromium test (*CI, 1.4.0*) | pass |
+| Ligatures work in a browser | width of ligated text = width of plain text: read from the test page and from the web archive in Chrome on Windows 11; headless Chromium test (*CI, 1.7.0*) | pass |
 | `<=` and `>=` are compact | `test_comparison_ligatures_are_not_stretched`: ink within ±0.62 of the advance, height more than 0.6 of the width, mirror images, centred on the operator axis | pass |
 | `zero`, `ss02`–`ss08` | HarfBuzz shaping, outline checks that the default `q` and `m` differ from `q.ss06` and `m.ss07` and that the dotted, slashed and plain zero share one ring, feature names in the name table; nothing is on by default; `ss01` changes nothing; `ss08` turns back exactly the four equality ligatures | pass |
 | Box drawing and Powerline separators join | overshoot test on outlines, seam test on hinted bitmaps (box drawing) | pass |
 | WOFF2 equals the TTF | `test_webfont_matches_the_ttf` | pass |
-| Fonts install and resolve by family name | Linux: fontconfig scan and Chromium using the installed family (*CI, 1.4.0*). Windows 11: DirectWrite and GDI list the installed 1.5.0 files as described above | pass |
+| Fonts install and resolve by family name | Linux: fontconfig scan and Chromium using the installed family (*CI, 1.7.0*). Windows 11: DirectWrite and GDI list the installed 1.5.0 files as described above | pass |
 | Sources match binaries, no outline debris | `test_ufo_sources_match_fonts`, `test_sources_have_no_outline_debris` | pass |
 | `rename-family.py` works | a copy renamed to "Vector Mono", rebuilt, all tests passed | pass (manual run) |
 
@@ -311,13 +313,13 @@ parentheses, wider braces, slightly darker text; no glyph became less distinct. 
 - **macOS:** installation, Core Text rendering.
 - **Editors:** no editor was run. Chrome on Windows shares its text stack with VS Code and Cursor; that is
   evidence for the rendering, not for an editor.
-- **fontconfig and the installed-font Chromium test for 1.5.0:** they ran in CI for 1.4.0 and are skipped on
-  Windows, so they have not yet run for 1.5.0.
+- **fontconfig and the installed-font Chromium test for 1.8.0 and 1.9.0:** they last ran in CI for 1.7.0 and are
+  skipped on Windows, so they run again when these versions are pushed.
 - **Powerline separators at small sizes:** outline overlap is tested; hinted seams were only tested for
   box drawing.
-- **The workflows as changed for 1.5.0.** *Build* and *Validate* passed on every push up to 1.4.0. The *Release*
-  workflow has never run: it waited for tags that start with `v`, which this project does not use. Its corrected
-  version, and the *Build* check that now fails instead of warning, run for the first time with 1.5.0.
+- **The *Release* workflow as changed for 1.9.0.** It ran for 1.5.0, 1.6.0 and 1.7.0. The step that attaches its
+  archives to a release that already exists (instead of a second draft) was tried only as a dry run against the
+  GitHub API; it runs for real with the next tag.
 - **Nerd Font files in use:** built and measured, one prompt line rendered; no terminal and no Oh My Posh theme was run.
 - **VS Code, Cursor, Windows Terminal, PowerShell:** not run. Real applications remain the largest gap.
 - **The variable fonts in applications:** seen in Chrome on Windows only; not installed, not tried in an editor,

@@ -28,6 +28,9 @@ is still weak.
   and flatter, so that they end at 970, inside the line box). 31 glyphs (649 → 680).
 - Tests: `test_variable.py` (28), `test_latin_ext_b.py` (51), `test_horn_is_visible_at_small_sizes` (10), the
   look-alike pairs `ə e`, `ə a`, `Ə O`, `ƒ f` (20): 814 tests in total.
+- `site/index.html`: the project page, a single file with the variable fonts embedded: the outlines of the five
+  weight masters in the header, an editable code playground, the ligatures on their cells, the measured look-alike
+  pairs and the install steps. The *Pages* workflow publishes it to GitHub Pages when it changes on `main`.
 - `tests/baseline/v1.800/`: the 1.8.0 Regular, Bold and Italic; the test bench compares against 1.8.0, shows the
   new characters and the variable fonts from weight 300 to 700, and has a weight slider in `testbench.html`.
 
@@ -39,6 +42,16 @@ is still weak.
 - `validate.py` runs fontbakery on the variable fonts too.
 - The italic's slant thins and thickens the diagonal corners of bowls by 3.4–4.6 %, not "under 3 %" as the
   documentation said; 0.1 px at 16 px. The planned optical correction is closed (`AUDIT-1.9.0.md` §2.3).
+- Repository hygiene: `.gitignore` covers editor folders and tool scratch output; `testbench.html` is marked as
+  generated; the quality report's CI and Nerd Font rows are current; `RELEASING.md` says how to rotate the
+  comparison baseline and how to append the Nerd Font checksum.
+- The *Release* workflow attaches its archives to a release that already exists for the tag, instead of putting
+  them into a second draft (which left 1.5.0 and 1.7.0 published without files).
+
+### Removed
+
+- The baseline fonts nothing reads any more: `tests/baseline/v1.400/` to `v1.700/` and the Light, Medium and Bold
+  of `v1.000/` (15 files, 1.2 MB). They remain in the release tags.
 
 ### Not changed
 
