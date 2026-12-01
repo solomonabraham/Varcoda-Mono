@@ -1,0 +1,17 @@
+/* Varcoda Mono 1.900, variable - SIL Open Font License 1.1 - https://github.com/solomonabraham/Varcoda-Mono */
+
+@font-face {
+  font-family: "Varcoda Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("VarcodaMono[wght].woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Varcoda Mono";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("VarcodaMono-Italic[wght].woff2") format("woff2");
+}

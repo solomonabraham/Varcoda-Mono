@@ -322,11 +322,34 @@
       <string>Zcaron</string>
       <string>zcaron</string>
       <string>longs</string>
+      <string>uni018F</string>
+      <string>florin</string>
+      <string>Ohorn</string>
+      <string>ohorn</string>
+      <string>Uhorn</string>
+      <string>uhorn</string>
+      <string>uni01CD</string>
+      <string>uni01CE</string>
+      <string>uni01CF</string>
+      <string>uni01D0</string>
+      <string>uni01D1</string>
+      <string>uni01D2</string>
+      <string>uni01D3</string>
+      <string>uni01D4</string>
+      <string>uni01D5</string>
+      <string>uni01D6</string>
+      <string>uni01D7</string>
+      <string>uni01D8</string>
+      <string>uni01D9</string>
+      <string>uni01DA</string>
+      <string>uni01DB</string>
+      <string>uni01DC</string>
       <string>uni0218</string>
       <string>uni0219</string>
       <string>uni021A</string>
       <string>uni021B</string>
       <string>uni0237</string>
+      <string>uni0259</string>
       <string>circumflex</string>
       <string>caron</string>
       <string>breve</string>
@@ -610,8 +633,16 @@
       <string>colon_equal.liga</string>
       <string>commaaccentcomb</string>
       <string>commaturnedabovecomb</string>
+      <string>dieresisacutecomb</string>
+      <string>dieresisacutecomb.case</string>
+      <string>dieresiscaroncomb</string>
+      <string>dieresiscaroncomb.case</string>
       <string>dieresiscomb</string>
       <string>dieresiscomb.case</string>
+      <string>dieresisgravecomb</string>
+      <string>dieresisgravecomb.case</string>
+      <string>dieresismacroncomb</string>
+      <string>dieresismacroncomb.case</string>
       <string>dotaccentcomb</string>
       <string>dotaccentcomb.case</string>
       <string>equal_equal.liga</string>

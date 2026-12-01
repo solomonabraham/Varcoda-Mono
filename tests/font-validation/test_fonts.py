@@ -224,7 +224,7 @@ def test_all_styles_have_the_same_glyphs_and_cmap():
     # accents that only exist as components of composites are not needed in CFF
     component_only = {c.glyphName for n in ref.getGlyphOrder() if glyf[n].isComposite() for c in glyf[n].components}
     component_only = {n for n in component_only if "comb" in n}
-    assert len(component_only) == 26
+    assert len(component_only) == 34          # 26, and the eight stacked marks of ǖ ǘ ǚ ǜ Ǖ Ǘ Ǚ Ǜ (1.9.0)
     for path in ALL_FILES:
         f = font(path)
         assert f.getBestCmap() == ref.getBestCmap(), path
@@ -474,7 +474,8 @@ LOOKALIKES = [("0", "O"), ("0", "o"), ("0", "8"), ("0", "Ø"), ("1", "l"), ("1",
               ("y", "g"), ("y", "v"), ("b", "h"), ("o", "a"), ("q", "g"), ("m", "n"), ("p", "q"),
               ("$", "S"), ("G", "C"), ("G", "6"),     # $~S scored 0.14-0.16 until 1.400
               ("6", "8"), ("9", "8"), ("O", "Q"),     # added in 1.7.0
-              ("i", "1"), ("i", "l")]                 # added in 1.8.0
+              ("i", "1"), ("i", "l"),                 # added in 1.8.0
+              ("ə", "e"), ("ə", "a"), ("Ə", "O"), ("ƒ", "f")]     # added in 1.9.0 (upright only: italic f is ƒ)
 
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))

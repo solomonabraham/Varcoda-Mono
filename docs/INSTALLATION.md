@@ -27,7 +27,8 @@ Inside `VarcodaMono-<version>.zip`:
 | --- | --- |
 | `ttf/` | TrueType fonts, hinted. **Install these**, on every system |
 | `otf/` | the same fonts with PostScript outlines. An alternative, never an addition: both carry the same names |
-| `webfonts/` | WOFF2 files and `varcoda-mono.css` |
+| `variable/` | the family as two variable fonts, any weight from 300 to 700 ([below](#variable-fonts)). An alternative to `ttf/`, never an addition |
+| `webfonts/` | WOFF2 files, `varcoda-mono.css`, and `varcoda-mono-variable.css` for the variable fonts |
 
 ## 2. Install the fonts
 
@@ -73,6 +74,19 @@ that an open application is using cannot be replaced, so close editors and termi
 
 **Removing:** Windows: *Settings → Personalisation → Fonts → Varcoda Mono → Uninstall*. macOS: remove the family
 in Font Book. Linux: delete the folder and run `fc-cache -f`.
+
+### Variable fonts
+
+Since 1.9.0 the `variable/` folder holds the family as two files, `VarcodaMono[wght].ttf` and
+`VarcodaMono-Italic[wght].ttf`, with any weight from 300 (Light) to 700 (Bold) on one axis. The five weights are
+named instances in them and look exactly like the static fonts.
+
+- **Install either the ten files of `ttf/` or the two of `variable/`, not both:** they carry the same family name.
+- **They are not hinted.** On Windows at 10–14 px the hinted static TTF files are sharper; the variable fonts are
+  for high-resolution screens, macOS (which ignores hinting) and the web.
+- Browsers accept any weight in between (`font-weight: 450`; tested in Chrome on Windows 11). Other applications
+  offer at least the five named weights; whether one takes a weight in between depends on the application and was
+  not tested.
 
 ### The name to type
 
@@ -229,6 +243,18 @@ code, pre, kbd, samp {
 A browser downloads only the styles a page uses. If you need just one or two, copy their `@font-face` rules
 and files instead of the whole stylesheet; each file is under 30 kB.
 
+For any weight between 300 and 700, use the variable fonts instead (two files of 55 and 59 kB):
+
+```html
+<link rel="stylesheet" href="/fonts/webfonts/varcoda-mono-variable.css">
+```
+
+```css
+code, pre { font-family: "Varcoda Mono", ui-monospace, monospace; font-weight: 450; }
+```
+
+Use one stylesheet or the other: both declare the family `Varcoda Mono`.
+
 ## OpenType features in your application
 
 What the features do is described in [FEATURES.md](FEATURES.md). This is how to switch them.
@@ -316,7 +342,7 @@ Stated plainly, because an installation guide is a promise.
 | --- | --- |
 | Windows 11 | The ten TTF files of 1.5.0 were installed for one user. DirectWrite, which VS Code, Windows Terminal and browsers use, lists one family, `Varcoda Mono`, with ten faces: five weights, each upright and italic. The older GDI interface lists `Varcoda Mono` plus `Varcoda Mono Light`, `Medium` and `SemiBold`, as described above |
 | Linux | The test-suite installs the fonts into a scratch font directory and checks that fontconfig and Chromium find the family by name, with the right weights, slant and spacing. This runs in CI on Ubuntu |
-| Browsers | The web fonts were loaded in Chrome on Windows 11; all ten faces load, and text with and without ligatures has the same width |
+| Browsers | The web fonts were loaded in Chrome on Windows 11; all ten faces load, and text with and without ligatures has the same width. The variable fonts (1.9.0) render there at weights 300, 350, 550, 650 and 700, upright and italic |
 | VS Code settings | Every setting name in this guide exists in VS Code 1.147 |
 | macOS | **Not tested.** The steps are the standard ones for any font |
 | Other editors and terminals | The settings follow each application's documentation. They were **not run** with Varcoda Mono |

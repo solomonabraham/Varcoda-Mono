@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscaroncomb.case" format="2">
+  <advance width="600"/>
+  <outline>
+    <contour>
+      <point x="457" y="867" type="line"/>
+      <point x="585" y="970" type="line"/>
+      <point x="471" y="970" type="line"/>
+      <point x="409" y="920" type="line"/>
+      <point x="363" y="970" type="line"/>
+      <point x="249" y="970" type="line"/>
+      <point x="343" y="867" type="line"/>
+    </contour>
+    <contour>
+      <point x="351" y="828" type="line" smooth="yes"/>
+      <point x="353" y="838"/>
+      <point x="347" y="845"/>
+      <point x="337" y="845" type="curve" smooth="yes"/>
+      <point x="269" y="845" type="line" smooth="yes"/>
+      <point x="259" y="845"/>
+      <point x="251" y="838"/>
+      <point x="249" y="828" type="curve" smooth="yes"/>
+      <point x="238" y="760" type="line" smooth="yes"/>
+      <point x="236" y="750"/>
+      <point x="242" y="743"/>
+      <point x="252" y="743" type="curve" smooth="yes"/>
+      <point x="320" y="743" type="line" smooth="yes"/>
+      <point x="330" y="743"/>
+      <point x="338" y="750"/>
+      <point x="340" y="760" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="537" y="828" type="line" smooth="yes"/>
+      <point x="539" y="838"/>
+      <point x="533" y="845"/>
+      <point x="523" y="845" type="curve" smooth="yes"/>
+      <point x="455" y="845" type="line" smooth="yes"/>
+      <point x="445" y="845"/>
+      <point x="437" y="838"/>
+      <point x="435" y="828" type="curve" smooth="yes"/>
+      <point x="424" y="760" type="line" smooth="yes"/>
+      <point x="422" y="750"/>
+      <point x="428" y="743"/>
+      <point x="438" y="743" type="curve" smooth="yes"/>
+      <point x="506" y="743" type="line" smooth="yes"/>
+      <point x="516" y="743"/>
+      <point x="524" y="750"/>
+      <point x="526" y="760" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

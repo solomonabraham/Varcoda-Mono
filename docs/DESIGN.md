@@ -1,6 +1,6 @@
 # Varcoda Mono — design and engineering specification
 
-Version 1.800 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
+Version 1.900 · ten styles (five weights, each with an italic) and two variable fonts · 680 glyphs · 602 characters · SIL Open Font License 1.1
 
 This document records what Varcoda Mono is, how it is constructed and why the
 main decisions were taken. Every number below is defined in
@@ -187,15 +187,20 @@ with a font-feature setting — see the README.
 | Basic Latin | 95 (complete) |
 | Latin-1 Supplement | 96 (complete) |
 | Latin Extended-A | 128 (complete) |
+| Latin Extended-B | Ə ə ƒ Ơ ơ Ư ư Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ Ș ș Ț ț ȷ (the letters of living languages; since 1.900) |
 | Box Drawing, Block Elements | 128 + 32 (complete) |
 | Superscripts and Subscripts | ⁰ ⁴–⁹ ₀–₉ (¹ ² ³ are in Latin-1) |
 | Powerline (Private Use Area) | U+E0A0–E0A2, U+E0B0–E0B3 |
-| Other | Ș ș Ț ț ȷ · ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝ · Δ Λ Π λ π · – — ‘ ’ ‚ “ ” „ † ‡ • … ‹ › · € ™ · ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ · ∆ ∏ ∑ − ∙ √ ∞ ≈ ≠ ≡ ≤ ≥ ⋅ · ■ □ ▪ ▫ ▲ △ ▶ ▷ ▼ ▽ ◀ ◁ ◆ ◇ ◊ ○ ● · ✓ ✗ · U+FFFD |
+| Other | ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝ · Δ Λ Π λ π · – — ‘ ’ ‚ “ ” „ † ‡ • … ‹ › · € ™ · ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ · ∆ ∏ ∑ − ∙ √ ∞ ≈ ≠ ≡ ≤ ≥ ⋅ · ■ □ ▪ ▫ ▲ △ ▶ ▷ ▼ ▽ ◀ ◁ ◆ ◇ ◊ ○ ● · ✓ ✗ · U+FFFD |
 
 Accented letters are composites of a base letter and one of 26 accent
-components (lowercase and capital forms of each accent). Cedilla, ogonek and
-all barred letters are merged outlines. ď ľ ť Ľ use the apostrophe-shaped
-caron; ģ takes a turned comma above.
+components (lowercase and capital forms of each accent), or, for the pinyin
+vowels ǖ ǘ ǚ ǜ Ǖ Ǘ Ǚ Ǜ, one of eight stacked marks (a dieresis with a tone mark
+above it; over capitals smaller, closer and flatter, so that the stack ends at
+970, inside the line box). Cedilla, ogonek, the horn of ơ ư Ơ Ư and all barred
+letters are merged outlines. ď ľ ť Ľ use the apostrophe-shaped caron; ģ takes a
+turned comma above. ə is e turned; Ə is e drawn on the capital frame, turned;
+ƒ is the italic's descending f with the italic slant, also in the upright.
 
 Box-drawing glyphs fill the whole cell (0 … 600 × −250 … 980) and reach 20
 units further horizontally and 30 units further vertically on every side that
@@ -209,9 +214,16 @@ columns. The glyphs are left unhinted so that they are not shifted.
 | --- | --- | --- |
 | Outlines | quadratic, converted from the cubic sources (max. error 0.8 unit) | cubic, as drawn |
 | Hinting | ttfautohint (hinting range 6–48 ppem, x-height rounded up for sizes up to 14 ppem) | AFDKO otfautohint stem hints; alignment zones −8/0, 540/548, 720/728, 756/764, −200/−192 |
-| Accents | composite glyphs | decomposed (26 component-only glyphs omitted) |
+| Accents | composite glyphs | decomposed (34 component-only glyphs omitted) |
 
 The TTFs are the recommended files on Windows.
+
+**Variable fonts** (since 1.900, `fonts/variable/VarcodaMono[wght].ttf` and `VarcodaMono-Italic[wght].ttf`):
+TrueType, one weight axis from 300 to 700 with the default at 400, the five static weights as masters and named
+instances, STAT with every named weight. The masters are the static outlines made point-compatible by
+`scripts/fontsrc/compat.py`, which adds points without changing an outline; each named instance draws its static
+font to within half a unit per point. Not hinted (ttfautohint cannot hint variable fonts); `prep` only switches
+on dropout control.
 
 Names: family "Varcoda Mono"; Regular and Bold are style-linked; Light and
 Medium carry the legacy family names "Varcoda Mono Light" / "Varcoda Mono
@@ -231,6 +243,7 @@ glyph programs (scripts/fontsrc/glyphs_*.py)
    └─ draw_master()  ─►  sources/VarcodaMono-<Style>.ufo   (UFO 3, cubic, features.fea)
                               └─ ufo2ft ─► TTF ─► ttfautohint ─► fonts/ttf/VarcodaMono-<Style>.ttf
                               └─ ufo2ft ─► OTF ─► otfautohint ─► fonts/otf/VarcodaMono-<Style>.otf
+   └─ the five weights of a slope ─► compat.py ─► ufo2ft (variable) ─► fonts/variable/VarcodaMono[wght].ttf
 ```
 
 The UFOs are complete, ordinary sources (outlines, components, metrics, names
@@ -261,8 +274,8 @@ compares the files byte for byte.
 
 ## 11. Known limitations
 
-See the "Known limitations" section of the README, which is kept current: an italic sloped by a shear, no
-variable font (97 of 649 glyphs are not yet interpolation-compatible), Nerd Font icons only as a separate download, automatic hinting
+See the "Known limitations" section of the README, which is kept current: an italic sloped by a shear, variable
+fonts without hinting, Nerd Font icons only as a separate download, automatic hinting
 only, precomposed accents only, Latin only, and no editor or terminal driven on Windows or macOS so far.
 
 ## 12. The Saira direction
@@ -307,7 +320,8 @@ and a round `v` comes too close to `u`; both would trade legibility in code for 
 Punctuation, brackets and operators are sloped, not redrawn. They keep their size, their axis and their cell,
 so a comment that quotes code shows the same signs as the code.
 
-Limits: the slant is a shear, so curve weight is not optically corrected (under 3 % of the stem); wide
+Limits: the slant is a shear, so curve weight is not optically corrected (the diagonal corners of a bowl are
+3.4–4.6 % heavier or lighter than upright, 0.1 px at 16 px; measured in 1.900, not worth a redraw); wide
 capitals lean up to 52 units over the right cell edge, the top of `f` up to 24.
 
 ## 14. Texture healing: evaluated, not implemented

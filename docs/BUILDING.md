@@ -27,8 +27,9 @@ are built unhinted without an error.
 ## Build
 
 ```sh
-python scripts/build-fonts.py                 # all ten styles: UFO, TTF, OTF, WOFF2 (under a minute)
+python scripts/build-fonts.py                 # all ten styles and the two variable fonts (under a minute)
 python scripts/build-fonts.py -w Regular Italic --no-otf --no-woff2     # fast loop while designing
+python scripts/build-fonts.py --no-variable   # the static fonts only
 python scripts/build-fonts.py --from-ufo      # compile sources/*.ufo as they are (after hand edits)
 python scripts/build-fonts.py --root /tmp/out # build somewhere else
 ```
@@ -40,7 +41,12 @@ Style names for `-w`: `Light Regular Medium SemiBold Bold LightItalic Italic Med
 | UFO sources | `sources/VarcodaMono-<Style>.ufo` |
 | TrueType, hinted | `fonts/ttf/VarcodaMono-<Style>.ttf` |
 | OpenType/CFF, hinted | `fonts/otf/VarcodaMono-<Style>.otf` |
-| Web fonts and stylesheet | `fonts/webfonts/VarcodaMono-<Style>.woff2`, `varcoda-mono.css` |
+| Variable fonts, unhinted | `fonts/variable/VarcodaMono[wght].ttf`, `VarcodaMono-Italic[wght].ttf`; built when all five weights of a slope are generated (not with `--from-ufo`) |
+| Web fonts and stylesheets | `fonts/webfonts/VarcodaMono-<Style>.woff2`, `varcoda-mono.css`; `VarcodaMono[wght].woff2`, `VarcodaMono-Italic[wght].woff2`, `varcoda-mono-variable.css` |
+
+The variable fonts are compiled from the five drawings of a slope after `scripts/fontsrc/compat.py` has given each
+glyph one point structure in all five: contours paired, start points rotated, missing points inserted where a line or
+curve can be split without changing it. The static fonts keep the drawings as they are.
 
 ## Reproducible builds
 
@@ -63,7 +69,8 @@ not been compared.
 | `scripts/fontsrc/glyphs_liga.py` | ligatures, alternates, generated feature code |
 | `scripts/fontsrc/glyphs_italic.py` | the written italic lowercase: exit strokes, branching arches, returning bowls |
 | `scripts/fontsrc/italic.py` | the slant, and which glyphs stay upright |
-| `scripts/fontsrc/build.py` | names, metrics, tables, compilation, hinting |
+| `scripts/fontsrc/build.py` | names, metrics, tables, compilation, hinting, the variable fonts |
+| `scripts/fontsrc/compat.py` | the point-compatible masters of the variable fonts |
 
 Change a number, rebuild, and all ten styles follow. The UFOs in `sources/` are regenerated on each build and are
 complete, ordinary sources: they open in Glyphs, FontForge, RoboFont or FontLab.
@@ -100,9 +107,8 @@ python scripts/make-release.py       # releases/VarcodaMono-<version>.zip, -web.
 | Script | Use |
 | --- | --- |
 | `scripts/compare-fonts.py` | measure any fonts side by side (`COMPARISON.md`) |
-| `scripts/check-interpolation.py` | how many glyphs are ready for a variable font (`ROADMAP.md`) |
+| `scripts/check-interpolation.py` | upright and italic: how many glyphs share one structure as drawn and after the compatibility pass; `--fidelity` compares halfway instances with the drawing at that stem; `--list` names the glyphs. Exit status 1 if a glyph cannot be made compatible |
 
 ## Not built here
 
-A variable font (`ROADMAP.md`). The Nerd Font files come from their own script and are not part of `fonts/`
-(`NERD-FONTS.md`).
+The Nerd Font files come from their own script and are not part of `fonts/` (`NERD-FONTS.md`).

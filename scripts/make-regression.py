@@ -10,15 +10,17 @@ enlarged 3x - and tests/visual-regression/density.md with the measured ink
 density (average coverage of the text area) of both, plus the reference
 fonts when --refs is given.
 
-Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.700)
+Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.800)
 against the current fonts:
 
-* compare-previous-{dark,light}.png: the confusable matrix and the operators at 10-20 px,
-  PHP/Drupal, TypeScript, Python and regular expressions at 12, 14 and 16 px, and one line in
-  all ten styles (FreeType, hinted greyscale: what a Linux desktop shows);
+* compare-previous-{dark,light}.png: the confusable matrix, the operators and the characters
+  added in 1.9.0 at 10-20 px, PHP/Drupal, TypeScript, Python and regular expressions at 12, 14
+  and 16 px, one line in all ten styles, and the variable font from weight 300 to 700 in steps
+  of 50 (FreeType, hinted greyscale: what a Linux desktop shows);
 * testbench.html: the same matrix and code with both versions embedded, dark and light, at 12,
-  14 and 16 px.  Open it in a browser on the machine to be judged: Chrome and Edge on Windows
-  rasterise with DirectWrite, as VS Code does.
+  14 and 16 px, and a third column in the variable font with a weight slider.  Open it in a
+  browser on the machine to be judged: Chrome and Edge on Windows rasterise with DirectWrite,
+  as VS Code does.
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ import base64
 import html
 import os
 import sys
+import tempfile
 
 import numpy as np
 from PIL import Image
@@ -43,13 +46,15 @@ TEXT = ["if (x != arr[i]) { return fn(a, b) * 0.5; }", "0O 1lI| 5S 8B 2Z rn m cl
 BEFORE = os.path.join(ROOT, "tests", "baseline", "v1.000", "VectorMono-Regular.ttf")
 AFTER = os.path.join(ROOT, "fonts", "ttf", "%s-Regular.ttf" % build.PS_FAMILY)
 OUT = os.path.join(ROOT, "tests", "visual-regression")
-PREVIOUS = ("1.7.0", os.path.join(ROOT, "tests", "baseline", "v1.700", "%s-%%s.ttf" % build.PS_FAMILY))
+PREVIOUS = ("1.8.0", os.path.join(ROOT, "tests", "baseline", "v1.800", "%s-%%s.ttf" % build.PS_FAMILY))
 CURRENT = (build.RELEASE, os.path.join(ROOT, "fonts", "ttf", "%s-%%s.ttf" % build.PS_FAMILY))
 ON, OFF = {"calt": True}, {"calt": False, "liga": False}
 PLAIN_EQ = {"calt": True, "ss08": True}      # ligatures on, equality operators plain (since 1.8.0)
 PAIRS = ["0O 1lI| i1 38B 5S 2Z 6G 68 98 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> [(|{( @#$%^&*+="]
 OPERATORS = "!== === != == => -> ?? && || <= >= ++ -- ${x}"
 WORDS = "limit url filter return illegal title first"      # narrow letters: the rhythm of i l r t f
+NEW = "Azərbaycan Ə ə · lǜsè nǚ lǚxíng · ƒ(x) Ơ ơ Ư ư · ǍǎǏǐǑǒǓǔ ǕǖǗǘǙǚǛǜ"   # added in 1.9.0
+VARIABLE = os.path.join(ROOT, "fonts", "variable", "%s%%s[wght].ttf" % build.PS_FAMILY)
 CODE = r"""<?php
 namespace Drupal\varcoda\Plugin\Block;
 
@@ -109,7 +114,7 @@ def comparison(theme):
     """previous release against the current fonts -> compare-previous-<theme>.png"""
     bg, fg, muted = THEMES[theme]
     both = (PREVIOUS, CURRENT)
-    glyphs = [(p, OFF) for p in PAIRS] + [(WORDS, OFF), (OPERATORS, OFF), (OPERATORS, ON), (OPERATORS, PLAIN_EQ)]
+    glyphs = [(p, OFF) for p in PAIRS] + [(WORDS, OFF), (NEW, OFF), (OPERATORS, OFF), (OPERATORS, ON), (OPERATORS, PLAIN_EQ)]
     sizes, code, styles = [], [], []                            # sections of (label, [left canvas, right canvas])
     for px in SIZES + [20]:
         for ver, path in both:
@@ -122,6 +127,10 @@ def comparison(theme):
         for ver, path in both:
             if os.path.isfile(path % style):                    # the baseline holds Regular, Italic and Bold
                 styles.append(("%-14s %s" % (style, ver), [text_block(path % style, px, line, bg, fg) for px in (14, 20)]))
+    for italic in (False, True):
+        for wght in range(300, 701, 50):
+            styles.append(("wght %d%s variable" % (wght, " italic" if italic else ""),
+                           [text_block(instance(italic, wght), px, line, bg, fg) for px in (14, 20)]))
     # the right column starts where the widest left canvas of its own section ends
     rows = [(tag, left, right, max(c[0].shape[1] for _, c in sec)) for sec in (sizes, code, styles) for tag, (left, right) in sec]
     label = FontRenderer(AFTER, 15)
@@ -140,16 +149,31 @@ def comparison(theme):
     print("  tests/visual-regression/%s  %dx%d" % (name, cv.shape[1], cv.shape[0]))
 
 
+_INSTANCES = {}
+
+
+def instance(italic, wght):
+    """a static instance of the variable font, as a temporary TTF (FreeType renders it unhinted)"""
+    if (italic, wght) not in _INSTANCES:
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib import instancer
+        path = os.path.join(tempfile.mkdtemp(prefix="varcoda-"), "instance.ttf")
+        instancer.instantiateVariableFont(TTFont(VARIABLE % ("-Italic" if italic else "")), {"wght": wght}).save(path)
+        _INSTANCES[italic, wght] = path
+    return _INSTANCES[italic, wght]
+
+
 def bench():
     """both versions in one self-contained page, for the text stack of a real browser -> testbench.html"""
-    def face(name, path):
+    def face(name, path, extra=""):
         with open(path, "rb") as fh:
-            return '@font-face{font-family:"%s";src:url(data:font/ttf;base64,%s) format("truetype")}' % (
-                name, base64.b64encode(fh.read()).decode("ascii"))
+            return '@font-face{font-family:"%s";src:url(data:font/ttf;base64,%s) format("truetype")%s}' % (
+                name, base64.b64encode(fh.read()).decode("ascii"), extra)
 
-    text = html.escape("\n".join(PAIRS + [WORDS, OPERATORS, ""] + CODE))
+    text = html.escape("\n".join(PAIRS + [WORDS, NEW, OPERATORS, ""] + CODE))
     cols = "".join('<div><h3>%s</h3><pre style="font-family:%s">%s</pre></div>' % (ver, fam, text)
                    for fam, (ver, _) in (("previous", PREVIOUS), ("current", CURRENT)))
+    cols += '<div><h3>%s variable, weight <span class="w">400</span></h3><pre class="vf">%s</pre></div>' % (CURRENT[0], text)
     panels = "".join('<section style="background:rgb%s;color:rgb%s"><h2>%s, %d px</h2><div class="cols" style="font-size:%dpx">%s</div>'
                      '</section>' % (bg, fg, theme, px, px, cols) for theme, (bg, fg, _) in THEMES.items() for px in (12, 14, 16))
     page = ('<!doctype html><meta charset="utf-8"><title>%s test bench: %s and %s</title><style>%s%s'
@@ -157,10 +181,13 @@ def bench():
             'opacity:.6;margin:0 0 6px}.cols{display:flex;gap:40px;overflow-x:auto}pre{margin:0;line-height:1.5;'
             'font-feature-settings:"calt" 0}body:has(#lig:checked) pre{font-feature-settings:"calt" 1}'
             'body:has(#lig:checked):has(#eq:checked) pre{font-feature-settings:"calt" 1,"ss08" 1}'
-            'label{position:fixed;top:8px;right:16px;padding:4px 8px;background:#888;color:#fff}</style>'
-            '<label><input type="checkbox" id="lig"> ligatures <input type="checkbox" id="eq"> ss08</label>%s\n' % (
+            'label{position:fixed;top:8px;right:16px;padding:4px 8px;background:#888;color:#fff}'
+            'pre.vf{font-family:variable;font-weight:var(--w,400)}</style>'
+            '<label><input type="checkbox" id="lig"> ligatures <input type="checkbox" id="eq"> ss08 '
+            '<input type="range" min="300" max="700" value="400" oninput="document.body.style.setProperty(\'--w\',this.value);'
+            'document.querySelectorAll(\'.w\').forEach(e=>e.textContent=this.value)"> weight</label>%s\n' % (
                 build.FAMILY, PREVIOUS[0], CURRENT[0], face("previous", PREVIOUS[1] % "Regular"),
-                face("current", CURRENT[1] % "Regular"), panels))
+                face("current", CURRENT[1] % "Regular") + face("variable", VARIABLE % "", ";font-weight:300 700"), panels))
     with open(os.path.join(OUT, "testbench.html"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)
     print("  tests/visual-regression/testbench.html")

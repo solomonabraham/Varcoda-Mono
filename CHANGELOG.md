@@ -4,6 +4,46 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
+## [1.9.0] - 2026-12-01
+
+Variable fonts, and the first step of international coverage. Nothing of 1.8.0 changed: the outlines of its 649
+glyphs and their hinted bitmaps at 11–16 px are identical in every font. `docs/history/AUDIT-1.9.0.md` has why 97
+glyphs did not interpolate, how they were made to, the new letters with the variants that were rejected, and what
+is still weak.
+
+### Added
+
+- **Variable fonts:** `fonts/variable/VarcodaMono[wght].ttf` and `VarcodaMono-Italic[wght].ttf`, any weight from
+  300 to 700, the five weights as named instances, STAT; WOFF2 and `varcoda-mono-variable.css` in
+  `fonts/webfonts/`; both in the release archives. Not hinted (ttfautohint cannot hint variable fonts): on Windows
+  at 10–14 px the static TTF files remain the sharper choice. Each named instance draws its static font to within
+  about a unit; halfway between two weights the outlines stay within 2.8 units (mean) of what the program draws
+  at that stem.
+- `scripts/fontsrc/compat.py`: gives the five drawings of a glyph one point structure (pairs contours, rotates
+  start points, inserts the points one weight lacks by splitting a line or curve) without changing any outline.
+  All 680 glyphs, upright and italic; fontTools' interpolation check finds nothing in the variable fonts.
+- **Latin Extended-B for living languages** (23 characters, 579 → 602): `Ə ə` (Azerbaijani; `ə` is `e` turned),
+  `Ơ ơ Ư ư` (Vietnamese; a horn grown from the letter), `ƒ` (the italic's descending `f`, slanted, also upright),
+  the pinyin vowels `Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ` and `Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ` (over capitals the dieresis and tone mark are smaller
+  and flatter, so that they end at 970, inside the line box). 31 glyphs (649 → 680).
+- Tests: `test_variable.py` (28), `test_latin_ext_b.py` (51), `test_horn_is_visible_at_small_sizes` (10), the
+  look-alike pairs `ə e`, `ə a`, `Ə O`, `ƒ f` (20): 814 tests in total.
+- `tests/baseline/v1.800/`: the 1.8.0 Regular, Bold and Italic; the test bench compares against 1.8.0, shows the
+  new characters and the variable fonts from weight 300 to 700, and has a weight slider in `testbench.html`.
+
+### Changed
+
+- `scripts/check-interpolation.py` checks the italics too (it checked the uprights only), reports the result after
+  the compatibility pass, and with `--fidelity` compares in-between weights with the drawing. CI fails on it instead
+  of only printing it.
+- `validate.py` runs fontbakery on the variable fonts too.
+- The italic's slant thins and thickens the diagonal corners of bowls by 3.4–4.6 %, not "under 3 %" as the
+  documentation said; 0.1 px at 16 px. The planned optical correction is closed (`AUDIT-1.9.0.md` §2.3).
+
+### Not changed
+
+- The grid, the advance, the line box, the pens, the 649 glyphs of 1.8.0, the features and the ligatures.
+
 ## [1.8.0] - 2026-12-01
 
 A review for optical balance and modular construction: every character measured for recognition against

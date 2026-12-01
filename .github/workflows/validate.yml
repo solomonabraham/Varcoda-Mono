@@ -26,8 +26,8 @@ jobs:
           pip install -r requirements-dev.txt afdko==5.0.1 fontbakery==1.1.0 ufolint
       - name: Test-suite
         run: python -m pytest tests -q
-      - name: Interpolation compatibility (informational)
-        run: python scripts/check-interpolation.py || true
+      - name: Interpolation compatibility of the variable-font masters
+        run: python scripts/check-interpolation.py --fidelity
       - name: fontbakery and ufolint report
         run: python tests/font-validation/validate.py
       - uses: actions/upload-artifact@v4

@@ -4,7 +4,7 @@
 
 ```sh
 pip install -r requirements-dev.txt afdko==5.0.1
-python -m pytest tests                       # 705 tests, under a minute
+python -m pytest tests                       # 814 tests, under two minutes
 python tests/font-validation/validate.py     # + fontbakery and ufolint, writes tests/font-validation/REPORT.md
 ```
 
@@ -19,7 +19,9 @@ there instead.
 | --- | --- |
 | `tests/font-validation/test_fonts.py` | upright fonts: tables, advance widths, vertical metrics, alignment zones, cell bounds, box-drawing joins, Unicode coverage, glyph names, duplicate and unreachable glyphs, contour direction, outline debris, names and style linking, weight order, look-alike outlines, operator alignment, punctuation size, every ligature on and off, long runs, random operator strings, stylistic sets (and `ss08`, which turns the equality ligatures back), dotless `ı ȷ` equal to `i j`, web fonts, OpenType Sanitizer, hinted advances 8–32 ppem, fontconfig, UFO sources vs binaries, reproducible build |
 | `tests/font-validation/test_italics.py` | italic fonts: monospacing, italic angle, caret slope, style bits, style linking, STAT, same line box and character set as the upright, slant applied to letters and not to box drawing / arrows / Powerline, the written letterforms (exit strokes, the descending `f`, alternates equal to the defaults), clean and consistent outlines in all five weights, cell overflow limits, ligatures and sets, hinted advances, fontconfig slant, OpenType Sanitizer |
-| `tests/rendering-tests/test_rendering.py` | FreeType hinted bitmaps at 12–16 px: grid alignment, baseline and x-height consistency, look-alike pairs (upright and italic), `rn`/`cl` not fusing, the dots of `i j ! : ;` staying clear of their stems (11–16 px), ligatures inside their cells, box-drawing seams; headless Chromium with the web fonts and with the fonts installed into a scratch directory |
+| `tests/font-validation/test_variable.py` | the variable fonts (since 1.9.0): the weight axis, named instances and STAT; the same characters, glyphs and features as the static fonts; every glyph of every named instance against its static font; one advance at weights in between; tables and names (unhinted, dropout control only); fontTools' interpolation check; every glyph compatible after the build's pass and close to the drawing halfway between weights; OpenType Sanitizer; the variable WOFF2 and stylesheet; a reproducible build |
+| `tests/font-validation/test_latin_ext_b.py` | the Latin Extended-B letters (since 1.9.0): present in all 22 fonts, `ə` equal to `e` turned, inside the line box and (upright) the cell, the pinyin vowels built from their parts, the horn joined to its letter |
+| `tests/rendering-tests/test_rendering.py` | FreeType hinted bitmaps at 12–16 px: grid alignment, baseline and x-height consistency, look-alike pairs (upright and italic), `rn`/`cl` not fusing, the dots of `i j ! : ;` staying clear of their stems (11–16 px), the horn of `ơ ư Ơ Ư` visible (11–16 px), ligatures inside their cells, box-drawing seams; headless Chromium with the web fonts and with the fonts installed into a scratch directory |
 | `tests/test_project.py` | the repository around the fonts: every link, heading anchor and file name in the documentation resolves; JSON, JSONC and TOML examples parse and spell the family name correctly; the release archives contain exactly what the README lists, their stylesheet finds its files, and they are deterministic |
 
 ## In CI
@@ -27,7 +29,7 @@ there instead.
 | Workflow | On | Does |
 | --- | --- | --- |
 | *Build* | every push and pull request | builds all fonts from source on Ubuntu and **fails** if a committed font differs from the fresh build |
-| *Validate* | every push and pull request | the test-suite, the interpolation count, fontbakery and ufolint; uploads the report |
+| *Validate* | every push and pull request | the test-suite, `check-interpolation.py --fidelity` (fails if a glyph cannot be made compatible or an in-between weight strays from the drawing), fontbakery (static and variable fonts) and ufolint; uploads the report |
 | *Release* | a version tag | rebuilds, tests, packages, and drafts the release (`RELEASING.md`) |
 
 ## Visual test material (all rendered from the compiled fonts)
@@ -38,7 +40,7 @@ there instead.
 | `specimens/specimen.png` | alphabets, Regular and Italic side by side, every ligature off and on, the italic before and after 1.4.0, small sizes |
 | `specimens/code-samples.png` | PHP, Drupal PHP, JavaScript, TypeScript, Python, JSON, YAML, HTML, CSS, SQL, Bash, PowerShell; comments and keywords in the italic |
 | `tests/visual-regression/before-after-*.png` | current Regular against the archived 1.000 at the same seven sizes |
-| `tests/visual-regression/compare-previous-*.png`, `testbench.html` | the test bench: the previous release (`tests/baseline/v1.700`) against the current fonts, dark and light. The confusable matrix `0O 1lI\| i1 38B 5S 2Z 6G 68 98 9gq OQ0D`, punctuation, brackets and symbols, words of narrow letters and the operators, ligatures off, on, and on with `ss08`, at 10, 11, 12, 13, 14, 16, 18 and 20 px; PHP/Drupal, TypeScript, Python and regular expressions at 12, 14 and 16 px; one line in all ten styles. The PNGs are FreeType renderings. `testbench.html` has the matrix and the code with both versions embedded, for a real browser: Chrome and Edge on Windows rasterise with DirectWrite, as VS Code does |
+| `tests/visual-regression/compare-previous-*.png`, `testbench.html` | the test bench: the previous release (`tests/baseline/v1.800`) against the current fonts, dark and light. The confusable matrix `0O 1lI\| i1 38B 5S 2Z 6G 68 98 9gq OQ0D`, punctuation, brackets and symbols, words of narrow letters and the operators, the characters added in 1.9.0, ligatures off, on, and on with `ss08`, at 10, 11, 12, 13, 14, 16, 18 and 20 px; PHP/Drupal, TypeScript, Python and regular expressions at 12, 14 and 16 px; one line in all ten styles and in the variable fonts from weight 300 to 700 in steps of 50. The PNGs are FreeType renderings. `testbench.html` has the matrix and the code with both versions embedded, and a third column in the variable font with a weight slider, for a real browser: Chrome and Edge on Windows rasterise with DirectWrite, as VS Code does |
 | `tests/rendering-tests/index.html` | self-contained page (all ten styles embedded) for a real browser: waterfalls, italics, look-alikes, feature toggles |
 | `assets/comparison.png` | next to JetBrains Mono, Fira Code and Iosevka (`COMPARISON.md`) |
 
@@ -46,7 +48,7 @@ Rendering conditions for the PNGs: HarfBuzz shaping, FreeType greyscale with the
 pixel sizes, no subpixel positioning. They show what a Linux desktop shows.
 
 `tests/baseline/` keeps the fonts of earlier versions that these comparisons need: the four weights of 1.000
-(still named Vector Mono), the italic of 1.300, and three styles each of 1.400, 1.500, 1.600 and 1.700.
+(still named Vector Mono), the italic of 1.300, and three styles each of 1.400, 1.500, 1.600, 1.700 and 1.800.
 
 ## Testing on your own machine
 

@@ -131,6 +131,17 @@ def test_lookalikes_stay_distinct_at_small_sizes(style, px):
         assert d >= 1.5 and rel >= 0.30, msg
 
 
+@pytest.mark.parametrize("style", STYLES + ITALICS)
+def test_horn_is_visible_at_small_sizes(style):
+    """The horn of the Vietnamese letters adds ink above the plain letter at every size
+    from 11 px: at least 0.7 pixels (the thinnest: capital U-horn in Light Italic at
+    11 px, 0.73; 2-5 pixels in Regular and Bold at 14-16 px)."""
+    for px in [11] + SIZES:
+        for a, b in (("ơ", "o"), ("ư", "u"), ("Ơ", "O"), ("Ư", "U")):
+            extra = np.clip(ink(style, px, a)[0] - ink(style, px, b)[0], 0, None).sum()
+            assert extra >= 0.7, "the horn of %r adds only %.2f px of ink at %d px (%s)" % (a, extra, px, style)
+
+
 @pytest.mark.parametrize("style", STYLES)
 @pytest.mark.parametrize("px", [12, 13, 14])
 def test_adjacent_letters_do_not_fuse(style, px):

@@ -28,6 +28,18 @@ def draw_master(m, only=None):
     return out
 
 
+def draw_weights(italic=False, only=None):
+    """drawings of every weight (params.WEIGHTS order), slanted for the italic"""
+    from . import params
+    from .italic import italicize
+    out = []
+    for name, wclass, stem in params.WEIGHTS:
+        m = params.Master(name, wclass, stem, italic)
+        glyphs = draw_master(m, only)
+        out.append(italicize(m, glyphs) if italic else glyphs)
+    return out
+
+
 def cmap():
     load_modules()
     cm = {}

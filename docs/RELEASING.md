@@ -43,7 +43,7 @@ gh release create 1.5.0 releases/VarcodaMono-1.5.0.zip releases/VarcodaMono-1.5.
 
 | Asset | Role |
 | --- | --- |
-| `VarcodaMono-<version>.zip` | the recommended download: desktop fonts (TTF, OTF), web fonts, licence, install guide |
+| `VarcodaMono-<version>.zip` | the recommended download: desktop fonts (TTF, OTF, variable), web fonts, licence, install guide |
 | `VarcodaMono-<version>-web.zip` | web fonts only |
 | `VarcodaMonoNerdFont-<version>.zip` | the patched family for prompts with icons |
 | `SHA256SUMS` | checksums |

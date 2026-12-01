@@ -180,9 +180,10 @@ def test_ink_stays_close_to_the_cell(style, weight, wclass):
     """Slanted tops lean a little over the right cell edge (the widest: V and W,
     52 units in Bold).  Neighbouring italic glyphs lean by the same amount, so nothing
     collides; a terminal that clips every cell may shave about half a pixel.
-    The apostrophe-shaped caron of d-caron, l-caron, t-caron sits at the top
-    right and leans furthest."""
-    carons = {"dcaron", "lcaron", "tcaron", "Lcaron"}
+    The apostrophe-shaped caron of d-caron, l-caron, t-caron and the horn of the
+    capitals O-horn and U-horn (1.9.0) sit at the top right and lean furthest; upright
+    they stay inside the cell."""
+    carons = {"dcaron", "lcaron", "tcaron", "Lcaron", "Ohorn", "Uhorn"}
     f = font(path(style))
     cmap = f.getBestCmap()
     over = 0

@@ -4,8 +4,8 @@
     python scripts/make-release.py              # the archives people download
     python scripts/make-release.py --project    # additionally a ZIP of the whole project
 
-    VarcodaMono-<release>.zip       the recommended download: ttf/, otf/, webfonts/, OFL.txt, INSTALL.txt
-    VarcodaMono-<release>-web.zip   only the WOFF2 files and the stylesheet, for websites
+    VarcodaMono-<release>.zip       the recommended download: ttf/, otf/, variable/, webfonts/, OFL.txt, INSTALL.txt
+    VarcodaMono-<release>-web.zip   only the WOFF2 files and the two stylesheets, for websites
     SHA256SUMS                      checksums of every archive of this release found in releases/
                                     (the Nerd Font archive too, when make-nerd-fonts.py ran first)
 
@@ -33,6 +33,8 @@ STYLES = ["Light", "Regular", "Medium", "SemiBold", "Bold",
 TOP = "%s-%s" % (build.PS_FAMILY, build.RELEASE)
 SLUG = build.FAMILY.lower().replace(" ", "-")
 CSS = SLUG + ".css"
+VCSS = SLUG + "-variable.css"
+VARIABLE = ["%s%s[wght]" % (build.PS_FAMILY, s) for s in ("", "-Italic")]
 PROJECT = "%s-%s-project.zip" % (SLUG, build.RELEASE)
 
 INSTALL = """\
@@ -64,7 +66,10 @@ IN THIS ARCHIVE
 
   ttf/        TrueType, hinted.  The files to install, on every system.
   otf/        The same fonts with PostScript outlines.  Install ttf or otf, not both.
-  webfonts/   WOFF2 files and {css} for websites.
+  variable/   The family as two variable fonts (any weight from 300 to 700), not
+              hinted: for high-resolution screens and macOS.  Install ttf or
+              variable, not both; on Windows at small sizes the ttf files are sharper.
+  webfonts/   WOFF2 files and {css} for websites; {vcss} for the variable fonts.
   OFL.txt     SIL Open Font License 1.1: free for personal and commercial use.
 
   Icons for terminal prompts (Nerd Fonts) are a separate download from the same
@@ -85,7 +90,8 @@ def _add(zf, arcname, data):
 
 
 def install_text():
-    return INSTALL.format(family=build.FAMILY, release=build.RELEASE, url=build.URL, ps=build.PS_FAMILY, css=CSS, slug=SLUG)
+    return INSTALL.format(family=build.FAMILY, release=build.RELEASE, url=build.URL, ps=build.PS_FAMILY, css=CSS, vcss=VCSS,
+                          slug=SLUG)
 
 
 def _fonts(kind, folder):
@@ -94,13 +100,15 @@ def _fonts(kind, folder):
 
 def web_files():
     """(source, name in the archive): the WOFF2 files and their stylesheet, side by side as the CSS expects"""
-    return [("LICENSE", "OFL.txt"), ("fonts/webfonts/" + CSS, CSS)] + _fonts("woff2", "webfonts")
+    return ([("LICENSE", "OFL.txt"), ("fonts/webfonts/" + CSS, CSS), ("fonts/webfonts/" + VCSS, VCSS)]
+            + _fonts("woff2", "webfonts") + [("fonts/webfonts/%s.woff2" % v, "%s.woff2" % v) for v in VARIABLE])
 
 
 def desktop_files():
     return ([("LICENSE", "OFL.txt")]
             + [(src, "ttf/" + name) for src, name in _fonts("ttf", "ttf")]
             + [(src, "otf/" + name) for src, name in _fonts("otf", "otf")]
+            + [("fonts/variable/%s.ttf" % v, "variable/%s.ttf" % v) for v in VARIABLE]
             + [(src, "webfonts/" + name) for src, name in web_files()[1:]])
 
 

@@ -1,7 +1,7 @@
-# Quality report: Varcoda Mono 1.8.0
+# Quality report: Varcoda Mono 1.9.0
 
 What was checked, how, and with what result. Every feature the README claims has a row here. The checks for
-1.8.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 1 December 2026.
+1.9.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 1 December 2026.
 The tests that need fontconfig or a Chromium that returns its page are skipped there. They run in CI on Ubuntu,
 where the whole suite passed on every push up to 1.4.0 (586 of 586); rows marked *CI, 1.4.0* rest on that run and
 will be repeated for 1.5.0 when it is pushed.
@@ -11,23 +11,45 @@ will be repeated for 1.5.0 when it is pushed.
 
 | Area | Result |
 | --- | --- |
-| Project test-suite | 705 tests (`python -m pytest tests`). On Windows 11: **697 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.4.0:* 586 of 586 passed on Ubuntu, none skipped |
+| Project test-suite | 814 tests (`python -m pytest tests`). On Windows 11: **806 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.4.0:* 586 of 586 passed on Ubuntu, none skipped |
 | fontbakery universal, 10 TTF (upright and italic) | 0 FAIL · 30 WARN (3 checks, all reviewed) · 715 PASS |
 | fontbakery universal, 10 OTF | 0 FAIL · 10 WARN · 10 ERROR (one check that crashes inside fontbakery on CFF fonts) · 635 PASS |
-| OpenType Sanitizer | all 20 fonts pass (TTF and OTF of ten styles) |
+| fontbakery universal, 2 variable fonts | 0 FAIL · 6 WARN (3 checks, all reviewed) · 183 PASS |
+| OpenType Sanitizer | all 24 pass (TTF and OTF of ten styles, the two variable fonts and their WOFF2) |
 | ufolint | 10 of 10 UFO sources pass |
 | Reproducible build | **on one machine:** a second build of Regular, Bold, Italic and Bold Italic is byte-identical (TTF, OTF, WOFF2; a test), and a fresh build of 1.5.0 reproduced all 30 committed fonts, every UFO file and the stylesheet. **Across machines:** 1.4.0 built on Windows 11 equals the Ubuntu CI build in all 30 files when both have the same packages. The committed fonts of 1.2.0 to 1.4.0 did not: they were built with `uharfbuzz` installed and CI built without it, which packs the GSUB table differently (same content, different bytes; outlines and hinting identical). Since 1.5.0 `uharfbuzz` is a pinned build dependency and the *Build* workflow fails on any difference |
-| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 1.800, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
+| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 1.900, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
 | Installed on Windows 11 | the ten TTFs, for one user. DirectWrite lists one family, `Varcoda Mono`, with ten faces (five weights, upright and italic); the older GDI interface lists `Varcoda Mono` and, separately, Light, Medium and SemiBold, as the name table intends |
 | Web fonts | the web archive, unpacked and served as it ships, in Chrome 157 on Windows 11: all ten faces load through `varcoda-mono.css`; text with and without ligatures is equally wide (264 px); 20 × `i` and 20 × `M` are both 240 px at 20 px; `zero` switches the zero without changing its width |
-| Release archives | `VarcodaMono-1.8.0.zip` (33 files) and `VarcodaMono-1.8.0-web.zip` (12 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
+| Release archives | `VarcodaMono-1.9.0.zip` (38 files) and `VarcodaMono-1.9.0-web.zip` (15 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
 | Documentation | every link, heading anchor and file name resolves; every JSON, JSONC and TOML example parses and spells the family name correctly (`tests/test_project.py`). The VS Code setting names were looked up in VS Code 1.147 |
 | Italics | **shipped** for five weights, lowercase written since 1.4.0; 66 dedicated tests pass |
-| Outlines | 13 glyphs of every upright and 3 of every italic differ from 1.7.0: `i ı í ì î ï ĩ ī ĭ į ȷ ĵ l.ss04` (italics: `ȷ ĵ l.ss04`). All others identical (compared point by point in all ten TTFs) |
+| Outlines | the 649 glyphs of 1.8.0 are identical in all ten TTFs (point by point), and so are their hinted bitmaps at 11–16 px; 31 glyphs added (23 characters of Latin Extended-B and eight stacked marks) |
 | Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below. Not tried in a terminal |
-| Variable font | **not shipped**: 552 of 649 glyphs compatible |
+| Variable fonts | **shipped**, not hinted: upright and italic, weight 300–700; 680 of 680 glyphs compatible after the build's pass; each named instance within 1.1 units (mean) of its static font |
 | Windows rendering | Chrome 157 on Windows 11 (below). **No editor or terminal was driven** |
 | macOS rendering | **not tested** |
+
+## Measured for 1.9.0
+
+`docs/history/AUDIT-1.9.0.md` has the analysis of the 97 incompatible glyphs, the compatibility pass, the variable
+fonts, the Latin Extended-B letters with the variants that were built and rejected, and what is still weak.
+
+| Claim | Measured | Result |
+| --- | --- | --- |
+| Every glyph interpolates | structure: 680 of 680 after the pass, upright and italic (as drawn: 577 and 578); fontTools' `interpolatable` on the variable fonts: 0 findings (204 and 210 glyphs on the static fonts as drawn) | pass (`test_every_glyph_is_compatible_after_the_pass`, `test_fonttools_finds_no_interpolation_problems`; CI runs `check-interpolation.py --fidelity`) |
+| The named instances are the static fonts | every glyph of the ten instances against its static font on a 2-unit raster: no difference wider than one raster pixel, mean at most 1.1 units; advances 600 | pass (`test_named_instance_is_the_static_font`) |
+| Weights in between follow the design | halfway between neighbouring weights against the program's own drawing at that stem, 4,024 instances: mean deviation at most 2.78 units, 6 above 2; thickest difference 16 units (the accent tilde, whose Medium has a spur of its own) | pass (`test_halfway_instances_follow_the_drawing`) |
+| One advance at every weight | 600 at weights 350, 450, 550, 650 | pass (`test_one_advance_at_every_weight`) |
+| Nothing of 1.8.0 changed | outlines of all 649 glyphs and hinted bitmaps (11–16 px) of all 579 characters, ten TTFs; metrics (`compare-fonts.py`) | identical |
+| The new letters are in every file and in the line box | 23 characters in all 22 fonts; tops at most 970 units; uprights inside the cell | pass (`test_latin_ext_b.py`) |
+| `ə`, `Ə` and `ƒ` keep apart from their look-alikes | outline / hinted, Regular: `ə e` 0.22 / 17 %, `ə a` 0.27 / 21 %, `Ə O` 0.26 / 25 %, `ƒ f` 0.62 / 63 %; level with JetBrains Mono and Iosevka | pass (`test_lookalikes_differ`); below the hinted test's 30 %, as in the yardsticks |
+| The horn is visible at small sizes | ink added to the plain letter at 11–16 px: at least 0.73 px (`Ư`, Light Italic, 11 px); Regular `ơ` 2.0–4.0, `ư` 1.3–2.8 | pass (`test_horn_is_visible_at_small_sizes`) |
+| The files load on Windows | all 22 (TTF, OTF and the variable fonts) through DirectWrite (WPF) and GDI+: names, faces, weights, italic flags, 602 characters, one advance of 0.6 em, version 1.9 | pass |
+| In a browser on Windows | headless Chrome (DirectWrite): the test bench with 1.8.0, 1.9.0 and the variable font; the variable fonts at 300, 350, 550, 650 and 700, upright and italic | seen |
+
+**Not repeated for 1.9.0:** the Nerd Font build, the installed family listing. No editor or terminal was driven,
+and the variable fonts were not installed.
 
 ## Measured for 1.8.0
 
@@ -171,10 +193,11 @@ for an editor's own settings.
 | Every glyph is 600 units wide | `test_every_advance_width_is_one_cell`, hinted advances 8–32 ppem, fontconfig `spacing=100` | pass |
 | Nothing moves glyphs off the grid | no GPOS/kern table (`test_no_kerning_or_positioning…`) | pass |
 | Same line height on all platforms | hhea = typo = 980/−250/0, `USE_TYPO_METRICS`, win 1010/280 (`test_vertical_metrics`) | pass |
-| No clipping | all glyphs inside the line box; tallest ĥ 936 < 980, lowest cedilla −196 > −250 (`test_glyphs_stay_inside_their_cells`) | pass |
-| Basic Latin, Latin-1, Latin Extended-A, box drawing, blocks complete | `test_unicode_coverage` | pass |
+| No clipping | all glyphs inside the line box; tallest the stacked capitals `Ǖ Ǘ Ǚ Ǜ` 970 < 980 (since 1.9.0; before, ĥ 936), lowest cedilla −196 > −250 (`test_glyphs_stay_inside_their_cells`, `test_new_letters_stay_in_the_line_box`) | pass |
+| Basic Latin, Latin-1, Latin Extended-A, box drawing, blocks complete; Latin Extended-B for living languages | `test_unicode_coverage`, `test_latin_extended_b_for_living_languages` (all 22 fonts) | pass |
+| Variable fonts with a weight axis, the five weights as named instances | `test_variable.py` (28 tests): axis, instances and STAT, features, each instance against its static font, advances at in-between weights, fontTools' interpolation check, fidelity between weights, OpenType Sanitizer, web files, reproducible build | pass |
 | Five weights, correct style linking | `test_names_and_style_linking`, `test_weights_are_ordered`, fontconfig weights 50/80/100/180/200 | pass |
-| Look-alikes stay distinct | outline test (41 pairs, among them `0 Ø`, `D O`, `y g`, `y v`, `b h`, `$ S`, `G C`, `6 8`, `O Q`, `i 1`, `i l`) and hinted bitmaps at 12–16 px, all ten styles (25 pairs: `0O 1l 1I lI l| 5S 8B ., :; `' 2Z {( }) 1| I| '" yv yg qp 68 98 [( ]) i1 il`) | pass |
+| Look-alikes stay distinct | outline test (45 pairs, among them `0 Ø`, `D O`, `y g`, `y v`, `b h`, `$ S`, `G C`, `6 8`, `O Q`, `i 1`, `i l`, `ə e`, `ə a`, `Ə O`, `ƒ f`) and hinted bitmaps at 12–16 px, all ten styles (25 pairs: `0O 1l 1I lI l| 5S 8B ., :; `' 2Z {( }) 1| I| '" yv yg qp 68 98 [( ]) i1 il`) | pass |
 | `rn` / `cl` do not fuse | `test_adjacent_letters_do_not_fuse` at 12, 13, 14 px, all weights | pass |
 | Operators and brackets share one axis | `test_operators_and_brackets_are_centred_on_the_axis` (± 2 units; asterisk ± 20) | pass |
 | Punctuation is no longer undersized | `test_punctuation_is_not_undersized`, measurements below | pass |
@@ -279,6 +302,7 @@ parentheses, wider braces, slightly darker text; no glyph became less distinct. 
 | WARN | `contour_count` (uni00AD only) | the soft hyphen is drawn visibly on purpose, so it shows up in source code |
 | WARN | `alt_caron` | ď is an outline, not a composite, so fontbakery cannot inspect it; ď ľ ť Ľ use the apostrophe-shaped caron |
 | ERROR (OTF) | `opentype/monospace` | the check reads the `glyf` table and crashes on CFF fonts; the same properties are covered by the test-suite |
+| WARN (variable) | `mandatory_avar_table` | each named weight is a master at its own value, so the stem progression is in the masters; an `avar` would only bend the axis between them |
 
 ## Not validated
 
@@ -296,4 +320,7 @@ parentheses, wider braces, slightly darker text; no glyph became less distinct. 
   version, and the *Build* check that now fails instead of warning, run for the first time with 1.5.0.
 - **Nerd Font files in use:** built and measured, one prompt line rendered; no terminal and no Oh My Posh theme was run.
 - **VS Code, Cursor, Windows Terminal, PowerShell:** not run. Real applications remain the largest gap.
+- **The variable fonts in applications:** seen in Chrome on Windows only; not installed, not tried in an editor,
+  a terminal or on macOS. They are not hinted, so Windows GDI and small sizes will look softer than the static
+  TTF files.
 - **Trademark and repository-name clearance:** see `docs/BRANDING.md`.
