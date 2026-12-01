@@ -4,6 +4,44 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
+## [1.8.0] - 2026-12-01
+
+A review for optical balance and modular construction: every character measured for recognition against
+JetBrains Mono, Fira Code and Iosevka, for its centring in the cell and for whether letters that share a part
+share one drawing; code read in fourteen languages at 10–20 px. Three changes came out of it; everything else was
+measured and kept. `docs/history/AUDIT-1.8.0.md` has the audit, the variants that were rejected and the plan for
+international coverage.
+
+### Changed
+
+- **`i`** stands on a narrower foot that starts where its head serif starts (328 units in Regular instead of 412).
+  The feet of `i` and `1` were the same, so below the x-height the two were one shape: `a[i]` and `a[1]` were the
+  closest pair relative to other coding fonts, 29 % of their ink apart. Now 38 % (37 % in Bold), as in
+  JetBrains Mono; `i` and `l` stay where they were (57 %). `1`, `l` and `I` are unchanged.
+- **`ı`** is now `i` without its dot, so `í ì î ï ĩ ī ĭ į` have the same serif as `i`; the flat-foot `l` of `ss04`
+  follows the new `i`.
+- **`ȷ`** is now `j` without its dot (it was a narrower `j` of its own), and the circumflex of **`ĵ`** is centred
+  on the stem instead of 45 units to its left.
+- Only these glyphs differ from 1.7.0: 13 per upright (`i ı í ì î ï ĩ ī ĭ į ȷ ĵ l.ss04`), 3 per italic
+  (`ȷ ĵ l.ss04`).
+
+### Added
+
+- **`ss08`, Plain equality:** with ligatures on, `== === != !==` stay the typed characters while every other
+  ligature stays joined. Below 12 px the three bars of the `===` ligature merge (three bars and two gaps need
+  five pixel rows, the sign has four at 11 px), so `===` could only be told from `==` by its length.
+- Tests: `i 1` and `i l` in both look-alike tests, `test_plain_equality_set`,
+  `test_dotless_letters_are_their_letters_without_the_dot` (705 tests in total).
+- `tests/baseline/v1.700/`: the 1.7.0 Regular, Bold and Italic; the test bench compares against 1.7.0 and shows
+  the operators with `ss08`.
+- `docs/ROADMAP.md`: a plan for international coverage (Latin Extended-B, combining marks, Greek, Cyrillic,
+  Vietnamese), with what each step needs.
+
+### Not changed
+
+- The grid, the advance, the line box, the pens, every other glyph, the existing features and the ligature
+  drawings. Interpolation compatibility is unchanged (552 of 649 glyphs).
+
 ## [1.7.0] - 2026-11-29
 
 A glyph-by-glyph review of the whole character set at 10–16 px. Nine signs that were too close to a neighbour
@@ -286,7 +324,8 @@ Initial version, as "Vector Mono" (never published). Four weights (Light, Regula
 glyphs, Basic Latin, Latin-1, Latin Extended-A, box drawing and block elements, 22 ligatures, `ss01`,
 `ss02`, TTF and OTF. The fonts are archived in `tests/baseline/v1.000/`.
 
-[1.7.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.6.0...HEAD
+[1.8.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.7.0...HEAD
+[1.7.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.7.0
 [1.6.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.6.0
 [1.5.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.5.0
 [1.4.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.4.0

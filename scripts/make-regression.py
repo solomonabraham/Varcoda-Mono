@@ -10,7 +10,7 @@ enlarged 3x - and tests/visual-regression/density.md with the measured ink
 density (average coverage of the text area) of both, plus the reference
 fonts when --refs is given.
 
-Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.600)
+Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.700)
 against the current fonts:
 
 * compare-previous-{dark,light}.png: the confusable matrix and the operators at 10-20 px,
@@ -43,10 +43,11 @@ TEXT = ["if (x != arr[i]) { return fn(a, b) * 0.5; }", "0O 1lI| 5S 8B 2Z rn m cl
 BEFORE = os.path.join(ROOT, "tests", "baseline", "v1.000", "VectorMono-Regular.ttf")
 AFTER = os.path.join(ROOT, "fonts", "ttf", "%s-Regular.ttf" % build.PS_FAMILY)
 OUT = os.path.join(ROOT, "tests", "visual-regression")
-PREVIOUS = ("1.6.0", os.path.join(ROOT, "tests", "baseline", "v1.600", "%s-%%s.ttf" % build.PS_FAMILY))
+PREVIOUS = ("1.7.0", os.path.join(ROOT, "tests", "baseline", "v1.700", "%s-%%s.ttf" % build.PS_FAMILY))
 CURRENT = (build.RELEASE, os.path.join(ROOT, "fonts", "ttf", "%s-%%s.ttf" % build.PS_FAMILY))
 ON, OFF = {"calt": True}, {"calt": False, "liga": False}
-PAIRS = ["0O 1lI| 38B 5S 2Z 6G 68 98 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> [(|{( @#$%^&*+="]
+PLAIN_EQ = {"calt": True, "ss08": True}      # ligatures on, equality operators plain (since 1.8.0)
+PAIRS = ["0O 1lI| i1 38B 5S 2Z 6G 68 98 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> [(|{( @#$%^&*+="]
 OPERATORS = "!== === != == => -> ?? && || <= >= ++ -- ${x}"
 WORDS = "limit url filter return illegal title first"      # narrow letters: the rhythm of i l r t f
 CODE = r"""<?php
@@ -108,7 +109,7 @@ def comparison(theme):
     """previous release against the current fonts -> compare-previous-<theme>.png"""
     bg, fg, muted = THEMES[theme]
     both = (PREVIOUS, CURRENT)
-    glyphs = [(p, OFF) for p in PAIRS] + [(WORDS, OFF), (OPERATORS, OFF), (OPERATORS, ON)]
+    glyphs = [(p, OFF) for p in PAIRS] + [(WORDS, OFF), (OPERATORS, OFF), (OPERATORS, ON), (OPERATORS, PLAIN_EQ)]
     sizes, code, styles = [], [], []                            # sections of (label, [left canvas, right canvas])
     for px in SIZES + [20]:
         for ver, path in both:
@@ -155,8 +156,9 @@ def bench():
             'body{margin:0;font:14px system-ui,sans-serif}section{padding:16px 24px}h2,h3{font-size:12px;font-weight:400;'
             'opacity:.6;margin:0 0 6px}.cols{display:flex;gap:40px;overflow-x:auto}pre{margin:0;line-height:1.5;'
             'font-feature-settings:"calt" 0}body:has(#lig:checked) pre{font-feature-settings:"calt" 1}'
+            'body:has(#lig:checked):has(#eq:checked) pre{font-feature-settings:"calt" 1,"ss08" 1}'
             'label{position:fixed;top:8px;right:16px;padding:4px 8px;background:#888;color:#fff}</style>'
-            '<label><input type="checkbox" id="lig"> ligatures</label>%s\n' % (
+            '<label><input type="checkbox" id="lig"> ligatures <input type="checkbox" id="eq"> ss08</label>%s\n' % (
                 build.FAMILY, PREVIOUS[0], CURRENT[0], face("previous", PREVIOUS[1] % "Regular"),
                 face("current", CURRENT[1] % "Regular"), panels))
     with open(os.path.join(OUT, "testbench.html"), "w", encoding="utf-8", newline="\n") as fh:

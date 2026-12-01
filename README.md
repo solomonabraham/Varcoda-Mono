@@ -87,12 +87,13 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
 ![The look-alike pairs at display size and at 13 px](assets/lookalikes.png)
 
 - A **dotted zero** that is neither `O` nor the letter `Ø`. A slashed and a plain zero are one setting away.
-- `1`, `l`, `I` and `|` have **four different structures**, not four variations of a stroke.
+- `1`, `l`, `I` and `|` have **four different structures**, not four variations of a stroke, and `i` stands on a
+  foot narrower than that of `1`, so `a[i]` and `a[1]` do not blur at 12 px.
 - `q` ends in a short tail, so it is not the mirror image of `p`, and `g` carries a flat ear; the middle leg of
   `m` stops short of the baseline, so `rn` never reads as `m`.
 - `6` and `9` rise into an open diagonal, so a timestamp or a hex value never shows an `8` that is not there.
-- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `6` and `8`, `2` and `Z`, `{` and `(`, `[` and `(`, `'` and
-  `` ` `` are compared pair by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every
+- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `6` and `8`, `2` and `Z`, `i` and `1`, `i` and `l`, `{` and
+  `(`, `[` and `(`, `'` and `` ` `` are compared pair by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every
   weight, upright and italic.
 
 ### Ligatures that keep the grid
@@ -109,6 +110,8 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
   and column alignment do not change; this is tested with 400 random operator strings per font.
 - **Recognisable.** They are the original operators moved together or joined, not new symbols.
 - **Restrained.** Long runs such as `====` and `---`, the shifts `<<` `>>` and the ranges `..` `...` stay as typed.
+- **Countable when you want it.** Below 12 px the three bars of `===` merge. `ss08` keeps `== === != !==` as plain
+  signs and leaves every other ligature on.
 
 ### Five weights, each with a written italic
 
@@ -140,6 +143,7 @@ The full Nerd Fonts icon set is a [separate download](docs/NERD-FONTS.md).
 | `ss05` | squared, hooked `y` |
 | `ss06` | plain `q` without the tail |
 | `ss07` | `m` with three full legs |
+| `ss08` | `== === != !==` stay plain while the other ligatures are on |
 
 Nothing is on unless you ask for it. What each feature does and why: [docs/FEATURES.md](docs/FEATURES.md).
 How to switch them on in your editor: [docs/INSTALLATION.md](docs/INSTALLATION.md#opentype-features-in-your-application).
@@ -159,7 +163,7 @@ JetBrains Mono, Fira Code and Iosevka).
 | Latin | Basic Latin, Latin-1 Supplement and Latin Extended-A, complete |
 | Symbols | box drawing and block elements (complete), Powerline, arrows, mathematical operators, geometric shapes, superscript and subscript figures; of Greek only Δ Λ Π λ π |
 | Metrics | 1000 units per em, every advance 600, x-height 540, cap height 720, line height 1.23 em |
-| OpenType | `calt`, `zero`, `ss02` to `ss07`, a STAT table; no kerning and no positioning features |
+| OpenType | `calt`, `zero`, `ss02` to `ss08`, a STAT table; no kerning and no positioning features |
 | Italic angle | 9.5° |
 | Family name | `Varcoda Mono` (PostScript names `VarcodaMono-Regular`, `VarcodaMono-BoldItalic`, …) |
 
@@ -185,7 +189,8 @@ prefer them. Do not install both: they share their names.
 **Bold or italic looks smeared or slanted by force.** Only part of the family is installed. Install all ten files.
 
 **I do not want ligatures,** or **they do not show.** The application decides: `editor.fontLigatures` in VS Code,
-*Enable ligatures* in JetBrains IDEs, the `calt` feature in terminals. [Settings for each application](docs/INSTALLATION.md).
+*Enable ligatures* in JetBrains IDEs, the `calt` feature in terminals. To keep the arrows but count every `=` of
+`===`, add `ss08`. [Settings for each application](docs/INSTALLATION.md).
 
 **Is there a variable font?** Not yet. 97 of the 649 glyphs still change their point structure between weights,
 and a variable font needs them identical. It is on the [roadmap](docs/ROADMAP.md).

@@ -277,3 +277,19 @@ feature ss07 {
     featureNames { name "Long-leg m"; };
     sub m by m.ss07;
 } ss07;
+
+feature ss08 {
+    featureNames { name "Plain equality"; };
+    lookup plain_equality {
+        sub LIG' LIG equal_equal_equal.liga by equal;
+        sub LIG' equal_equal_equal.liga by equal;
+        sub equal_equal_equal.liga' by equal;
+        sub LIG' LIG exclam_equal_equal.liga by exclam;
+        sub LIG' exclam_equal_equal.liga by equal;
+        sub exclam_equal_equal.liga' by equal;
+        sub LIG' exclam_equal.liga by exclam;
+        sub exclam_equal.liga' by equal;
+        sub LIG' equal_equal.liga by equal;
+        sub equal_equal.liga' by equal;
+    } plain_equality;
+} ss08;

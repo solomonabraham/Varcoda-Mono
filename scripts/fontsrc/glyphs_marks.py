@@ -5,7 +5,7 @@ from __future__ import annotations
 import unicodedata
 
 from .geom import BIG, Shape, Skel, diag, diag_hw, pline, rect, round_path, slash, stroke
-from .glyphs_lower import (a_, b_, d_, e_, f_, h_, i_, j_, l_, n_, o_, t_, u_, _lc)
+from .glyphs_lower import (a_, b_, d_, dotless_i, dotless_j, e_, f_, h_, i_, j_, j_stem_x, l_, n_, o_, t_, u_, _lc)
 from .glyphs_punct import chevron, comma_tail, pdot, tilde_shape
 from .glyphs_upper import D_, H_, L_, N_, O_, T_, _bowls, _uc
 from . import glyphs_italic as it
@@ -198,17 +198,12 @@ def caron_alt_case_(m):
 @g("dotlessi", uni=0x131)
 @ital(it.dotless_i)
 def dotlessi_(m):
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xs = xc + 0.012 * m.W - a
-    return vstem(xs, 0, m.xh, sw) | rect(L + 0.075 * m.W, m.xh - hw, xs + 2, m.xh) | rect(L + 0.02 * m.W, 0, R - 0.02 * m.W, hw)
+    return dotless_i(m)
 
 
 @g("uni0237", uni=0x237)
 def dotlessj_(m):
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xsc = xc + 0.075 * m.W
-    hook = opath(m, [(xsc, m.xh), (xsc, m.desc + b), (L + 0.05 * m.W, m.desc + b)], sw, hw, 0.27 * m.W, 0.25 * m.xh)
-    return hook | rect(L + 0.10 * m.W, m.xh - hw, xsc, m.xh)
+    return dotless_j(m)
 
 
 def _narrow(m, f_sw):
@@ -540,6 +535,8 @@ def _make_accented(cp, base, mark):
     # ascender letters (b d h k l) take the capital accents, raised
     if not upper and base in "bdhklf":
         return lambda m: Composite(bname, (mark + "comb.case", 0, round(m.asc - m.cap)))
+    if base == "j":                    # over the stem, which stands right of the centre
+        return lambda m: Composite(bname, (acc, round(j_stem_x(m) - m.xc), 0))
     return lambda m: Composite(bname, acc)
 
 

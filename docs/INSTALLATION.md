@@ -238,12 +238,14 @@ What the features do is described in [FEATURES.md](FEATURES.md). This is how to 
 | `calt` | the 29 ligatures |
 | `zero` | slashed zero |
 | `ss02` `ss03` `ss04` `ss05` `ss06` `ss07` | single-storey a · plain zero · flat-foot l · squared y · plain q · long-leg m |
+| `ss08` | with `calt` on: `== === != !==` stay plain, all other ligatures stay |
 
 **VS Code and its relatives:** give `editor.fontLigatures` a feature string instead of `true` or `false`.
 
 ```jsonc
 "editor.fontLigatures": "'calt', 'zero'",          // ligatures and a slashed zero
 "editor.fontLigatures": "'calt' off, 'ss04'",      // no ligatures, flat-foot l
+"editor.fontLigatures": "'calt', 'ss08'",          // ligatures, but == === != !== as typed
 "terminal.integrated.fontLigatures.featureSettings": "'calt', 'zero'"
 ```
 

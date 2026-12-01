@@ -1,6 +1,6 @@
 # Varcoda Mono — design and engineering specification
 
-Version 1.700 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
+Version 1.800 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
 
 This document records what Varcoda Mono is, how it is constructed and why the
 main decisions were taken. Every number below is defined in
@@ -108,6 +108,7 @@ sources and that every glyph has the same number of contours in all weights.
 | --- | --- |
 | 0 O o Ø | zero is narrower and carries a dot: an upright pill as wide as a stem in the middle of the counter. A slash separates 0 from O just as well but makes it a look-alike of Ø, so the slashed zero (side to side of the counter, as heavy as a stem in Light) is the `zero` feature. |
 | 1 l I \| | 1: flag and foot bar · l: head serif and a curved tail to the right · I: full slabs top and bottom · bar: plain, taller, descending |
+| i 1 | i: a dot, a head serif and a foot that starts under the serif, 328 units wide in Regular; 1: a flag and a foot of 410 (since 1.800; until then the two feet were the same and `a[i]` sat close to `a[1]`, 29 % of the ink apart, now 38 %). ı ȷ are i j without the dot, so í î ĵ match their letters |
 | 5 S | 5 has a flat top bar and a sharp upper-left corner |
 | 8 B | 8 has a clear waist (its upper ring is visibly narrower than the lower one); B has a straight stem with square corners |
 | 6 8 9 | 6 and 9 have a round bowl whose side bends into a straight diagonal, as the side of 2 does (since 1.700; the arm used to curl over the top and closed up at small sizes, 24 % of the ink from 8) |
@@ -145,6 +146,7 @@ sources and that every glyph has the same number of contours in all weights.
 | `ss05` | squared y, built like u with a hooked descender (added in 1.200; also ý ÿ ŷ). Until 1.600 it was the default of the italic |
 | `ss06` | plain q, the mirror image of p (the default q has a tail; added in 1.200) |
 | `ss07` | m with all three legs on the baseline (the default m has a short middle leg; added in 1.200) |
+| `ss08` | with `calt` on, `== === != !==` stay plain; its lookup follows those of `calt` and turns them back (added in 1.800: the three bars of `===` merge below 12 px) |
 
 There is no kerning and no positioning feature: nothing can move a glyph off
 the grid.
@@ -164,6 +166,8 @@ the grid.
   change (tested with 400 random operator strings per style).
 - **Conservative.** Longer runs are left alone: `====`, `---`, `///`, `:::`,
   `>>=`, `<<=`, `-->`, `==>` and similar sequences stay plain.
+- **Countable on request.** `ss08` keeps the four equality operators plain and
+  every other ligature joined.
 - **Compact comparisons.** `<=` and `>=` are 720 units wide and centred on the
   border between their two cells, with white space on both sides. Until 1.300
   they filled both cells (980 units); the chevron then opened by only 17° and
