@@ -34,9 +34,16 @@ jobs:
           python scripts/build-fonts.py
           python -m pytest tests -q
           python scripts/make-release.py
-      - name: Create draft release
+      - name: Create the draft release, or attach the files to the release that exists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" releases/VarcodaMono-*.zip releases/SHA256SUMS \
-            --draft --title "Varcoda Mono $GITHUB_REF_NAME" --notes-file "docs/history/RELEASE-NOTES-$GITHUB_REF_NAME.md"
+          # A release published by hand before this job ran used to get no files: they went into a second,
+          # untagged draft instead (1.5.0, 1.7.0).  Attach them to the existing release in that case.
+          files=(releases/VarcodaMono-*.zip releases/SHA256SUMS)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+              --draft --title "Varcoda Mono $GITHUB_REF_NAME" --notes-file "docs/history/RELEASE-NOTES-$GITHUB_REF_NAME.md"
+          fi

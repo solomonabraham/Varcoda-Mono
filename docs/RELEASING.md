@@ -19,15 +19,22 @@ Tags are the bare version: `1.5.0`, not `v1.5.0`.
 
 3. **Regenerate what shows the fonts:** `scripts/make-assets.py`, `scripts/make-specimens.py`,
    `scripts/make-regression.py`, `tests/rendering-tests/make_page.py`. Update the numbers in
-   `docs/QUALITY_REPORT.md`.
+   `docs/QUALITY_REPORT.md`. The test bench compares against the previous release: copy its Regular, Bold and
+   Italic into `tests/baseline/v<version>/`, point `PREVIOUS` in `scripts/make-regression.py` at them, and
+   remove the baseline folder they replace.
 4. **Commit and push** the sources, the fonts and the pictures together, and wait for *Build* and *Validate* to
    pass. *Build* fails if a committed font is not what the sources produce.
 5. **Tag and push the tag:** `git tag 1.5.0 && git push origin 1.5.0`. The *Release* workflow checks that the tag
    matches the version in the sources, rebuilds, tests, and creates a **draft** release with
-   `VarcodaMono-<version>.zip`, `VarcodaMono-<version>-web.zip` and `SHA256SUMS`.
+   `VarcodaMono-<version>.zip`, `VarcodaMono-<version>-web.zip` and `SHA256SUMS`. Create the tag with git, not
+   by publishing a release on GitHub: if a release for the tag already exists, the workflow attaches the files to
+   it instead (before 1.9.0 they went into a second, untagged draft, and 1.5.0 and 1.7.0 were published without
+   them).
 6. **Nerd Font archive.** The workflow does not build it. Run `python scripts/make-nerd-fonts.py` (Docker), attach
    `releases/VarcodaMonoNerdFont-<version>.zip` to the draft, and append its checksum to the draft's `SHA256SUMS`
-   (`sha256sum VarcodaMonoNerdFont-<version>.zip`).
+   (`sha256sum VarcodaMonoNerdFont-<version>.zip`; checksum and name separated by two spaces, where Git Bash on
+   Windows writes ` *`). Do not replace it with a locally made `SHA256SUMS`: zips built on Windows and Linux hold
+   the same files but differ in a header byte, so their checksums differ.
 7. **Read the draft, then publish it.**
 
 To release without the workflow, run steps 1 to 4, then `python scripts/make-nerd-fonts.py`,
@@ -43,7 +50,7 @@ gh release create 1.5.0 releases/VarcodaMono-1.5.0.zip releases/VarcodaMono-1.5.
 
 | Asset | Role |
 | --- | --- |
-| `VarcodaMono-<version>.zip` | the recommended download: desktop fonts (TTF, OTF), web fonts, licence, install guide |
+| `VarcodaMono-<version>.zip` | the recommended download: desktop fonts (TTF, OTF, variable), web fonts, licence, install guide |
 | `VarcodaMono-<version>-web.zip` | web fonts only |
 | `VarcodaMonoNerdFont-<version>.zip` | the patched family for prompts with icons |
 | `SHA256SUMS` | checksums |
@@ -93,4 +100,4 @@ In rough order of value:
    goal.
 
 Not to do: buying or exchanging stars, automated starring, sock-puppet posts, invented testimonials or download
-numbers, or claims the fonts do not back up ("variable", "tested on macOS") before they are true.
+numbers, or claims the fonts do not back up ("tested on macOS", "hinted variable fonts") before they are true.

@@ -10,6 +10,10 @@ Outputs
     sources/VarcodaMono-<Style>.ufo    editable sources (UFO 3)
     fonts/ttf/VarcodaMono-<Style>.ttf  TrueType, hinted with ttfautohint
     fonts/otf/VarcodaMono-<Style>.otf  OpenType/CFF, hinted with AFDKO otfautohint when it is installed
+    fonts/variable/VarcodaMono[wght].ttf, VarcodaMono-Italic[wght].ttf
+                                       variable fonts (weight 300-700), unhinted; built when all
+                                       five weights of a slope are generated
+    fonts/webfonts/                    WOFF2 of all of these, and CSS for each set
 """
 from __future__ import annotations
 
@@ -38,6 +42,7 @@ def main(argv=None):
     ap.add_argument("--no-otf", action="store_true", help="skip the OpenType/CFF fonts")
     ap.add_argument("--no-woff2", action="store_true", help="skip the WOFF2 web fonts")
     ap.add_argument("--no-hint", action="store_true", help="skip autohinting (ttfautohint for TTF, otfautohint for OTF)")
+    ap.add_argument("--no-variable", action="store_true", help="skip the variable fonts")
     ap.add_argument("--root", default=ROOT, help="project directory (default: the parent of scripts/)")
     args = ap.parse_args(argv)
 
@@ -48,6 +53,7 @@ def main(argv=None):
             ap.error("unknown style %r (choose from %s)" % (style, ", ".join(known)))
 
     t_all = time.time()
+    drawn = {False: {}, True: {}}          # slope -> weight name -> drawings, for the variable fonts
     for style in args.weights:
         t0 = time.time()
         (name, wclass, stem), italic = known[style]
@@ -62,6 +68,7 @@ def main(argv=None):
             glyphs = draw_master(m)
             if italic:
                 glyphs = italicize(m, glyphs)
+            drawn[italic][name] = glyphs
             ufo = build.make_ufo(m, glyphs)
             build.write_ufo(ufo, src)
             n_glyphs = len(glyphs)
@@ -77,6 +84,18 @@ def main(argv=None):
         print("%s  (%.1fs)" % (msg, time.time() - t0))
     if not args.no_woff2:
         build.write_webfont_css(args.root, params.WEIGHTS)
+    for italic, by_weight in drawn.items():
+        if args.no_variable or len(by_weight) < len(params.WEIGHTS):
+            continue   # ponytail: a partial or --from-ufo build leaves the variable fonts alone
+        t0 = time.time()
+        vf = build.variable_path(args.root, italic)
+        msg = "%-14s variable: %s" % (os.path.basename(vf), build.compile_variable(
+            [by_weight[w[0]] for w in params.WEIGHTS], italic, vf))
+        if not args.no_woff2:
+            msg += "  woff2: %s" % build.compile_woff2(vf, build.variable_path(args.root, italic, "woff2"))
+        print("%s  (%.1fs)" % (msg, time.time() - t0))
+    if not args.no_variable and not args.no_woff2 and all(len(d) == len(params.WEIGHTS) for d in drawn.values()):
+        build.write_variable_css(args.root)
     print("done in %.1fs" % (time.time() - t_all))
 
 

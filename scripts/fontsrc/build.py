@@ -32,9 +32,9 @@ from .kit import GLYPHS, ORDER, Composite
 FAMILY = "Varcoda Mono"
 PS_FAMILY = "VarcodaMono"
 URL = "https://github.com/solomonabraham/Varcoda-Mono"      # project home: name IDs 11 and 12, copyright line
-VERSION_MAJOR, VERSION_MINOR = 1, 700
+VERSION_MAJOR, VERSION_MINOR = 1, 900
 VERSION = "%d.%03d" % (VERSION_MAJOR, VERSION_MINOR)   # OpenType version
-RELEASE = "1.7.0"                                           # release tag (1.7.0)
+RELEASE = "1.9.0"                                           # release tag (1.9.0)
 COPYRIGHT = "Copyright 2026 The Varcoda Mono Project Authors (%s)" % URL
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
@@ -218,9 +218,27 @@ def _add_stat(tt):
                         dict(tag="ital", name="Italic", values=[slope])], elidedFallbackName=2, macNames=False)
 
 
-def _finish(tt: TTFont, hinted=False):
-    """table fixes shared by TTF and OTF"""
-    _add_stat(tt)
+def _add_stat_variable(tt, italic):
+    """STAT of a variable font: every named weight on the axis, Regular elided"""
+    from fontTools.otlLib.builder import buildStatTable
+    values = []
+    for name, wclass, _stem in params.WEIGHTS:
+        v = dict(value=wclass, name=name)
+        if wclass == 400:
+            v.update(flags=0x2, linkedValue=700)
+        values.append(v)
+    slope = dict(value=1, name="Italic") if italic else dict(value=0, name="Roman", flags=0x2, linkedValue=1)
+    buildStatTable(tt, [dict(tag="wght", name="Weight", values=values),
+                        dict(tag="ital", name="Italic", values=[slope])], elidedFallbackName=2, macNames=False)
+
+
+def _finish(tt: TTFont, hinted=False, variable=None):
+    """table fixes shared by TTF and OTF; variable: None for a static font,
+    else whether the variable font is the italic"""
+    if variable is None:
+        _add_stat(tt)
+    else:
+        _add_stat_variable(tt, variable)
     from fontTools.misc.timeTools import epoch_diff
     stamp = _epoch() - epoch_diff
     tt["head"].created = tt["head"].modified = stamp
@@ -308,6 +326,66 @@ def compile_otf(ufo, out_path, hint=True):
     return status
 
 
+def variable_path(root, italic, kind="ttf"):
+    """fonts/variable/VarcodaMono[wght].ttf, or the WOFF2 in fonts/webfonts/"""
+    name = "%s%s[wght].%s" % (PS_FAMILY, "-Italic" if italic else "", "ttf" if kind == "ttf" else "woff2")
+    return os.path.join(root, "fonts", "variable" if kind == "ttf" else "webfonts", name)
+
+
+def compile_variable(drawn, italic, out_path) -> str:
+    """Variable TrueType font with a weight axis (300-700) from the five
+    drawings of one slope (params.WEIGHTS order).  The masters are the static
+    outlines made point-compatible by fontsrc/compat.py; the five named
+    instances reproduce the static fonts.  Not hinted: ttfautohint cannot hint
+    variable fonts."""
+    import ufo2ft
+    from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
+    from .compat import compatible_masters
+
+    fixed, failed = compatible_masters(drawn)
+    if failed:
+        raise ValueError("not interpolation-compatible: %s" % ", ".join(sorted(failed)))
+    ds = DesignSpaceDocument()
+    axis = AxisDescriptor()
+    axis.tag, axis.name = "wght", "Weight"
+    axis.minimum, axis.default, axis.maximum = params.WEIGHTS[0][1], 400, params.WEIGHTS[-1][1]
+    ds.addAxis(axis)
+    for (name, wclass, stem), glyphs in zip(params.WEIGHTS, fixed):
+        m = params.Master(name, wclass, stem, italic)
+        src = SourceDescriptor()
+        src.font = make_ufo(m, glyphs)
+        src.name, src.familyName = src.font.info.postscriptFontName, FAMILY
+        src.location = {"Weight": wclass}
+        ds.addSource(src)
+        inst = InstanceDescriptor()
+        inst.familyName, inst.styleName = FAMILY, src.font.info.styleName
+        inst.postScriptFontName = src.font.info.postscriptFontName
+        inst.location = {"Weight": wclass}
+        ds.addInstance(inst)
+    tt = ufo2ft.compileVariableTTF(ds, reverseDirection=True, cubicConversionError=0.0008, optimizeGvar=True)
+    tt.recalcTimestamp = False
+    name = tt["name"]
+    prefix = PS_FAMILY + ("Italic" if italic else "")
+    name.setName(prefix, 25, 3, 1, 0x409)                       # variations PostScript name prefix
+    name.setName("%s;NONE;%s" % (VERSION, os.path.basename(out_path)[:-4]), 3, 3, 1, 0x409)
+    _finish(tt, variable=italic)
+    _dropout_control(tt)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    tt.save(out_path, reorderTables=True)
+    return "variable, unhinted"
+
+
+def _dropout_control(tt):
+    """An unhinted TrueType font still switches on the rasteriser's dropout control,
+    so that thin strokes do not vanish at small sizes (as gftools fix-nonhinting)."""
+    from fontTools.ttLib import newTable
+    from fontTools.ttLib.tables import ttProgram
+    prog = ttProgram.Program()
+    prog.fromAssembly(["PUSHW[]", "511", "SCANCTRL[]", "PUSHB[]", "4", "SCANTYPE[]"])
+    tt["prep"] = newTable("prep")
+    tt["prep"].program = prog
+
+
 def compile_woff2(ttf_path: str, out_path: str) -> str:
     """WOFF2 web font: the finished (hinted) TTF, recompressed.  Needs brotli."""
     try:
@@ -329,7 +407,22 @@ def write_webfont_css(root: str, weights) -> str:
         for slope, file_style in (("normal", name), ("italic", params.italic_style(name))):
             rules.append('@font-face {\n  font-family: "%s";\n  font-style: %s;\n  font-weight: %d;\n  font-display: swap;\n'
                          '  src: url("%s-%s.woff2") format("woff2");\n}' % (FAMILY, slope, wclass, PS_FAMILY, file_style))
-    path = os.path.join(root, "fonts", "webfonts", FAMILY.lower().replace(" ", "-") + ".css")
+    return _write_css(root, "", rules)
+
+
+def write_variable_css(root: str) -> str:
+    """fonts/webfonts/<family>-variable.css: the two variable WOFF2 files, any weight from 300 to 700"""
+    lo, hi = params.WEIGHTS[0][1], params.WEIGHTS[-1][1]
+    rules = ["/* %s %s, variable - SIL Open Font License 1.1 - %s */" % (FAMILY, VERSION, URL)]
+    for slope, italic in (("normal", False), ("italic", True)):
+        rules.append('@font-face {\n  font-family: "%s";\n  font-style: %s;\n  font-weight: %d %d;\n  font-display: swap;\n'
+                     '  src: url("%s") format("woff2");\n}'
+                     % (FAMILY, slope, lo, hi, os.path.basename(variable_path(root, italic, "woff2"))))
+    return _write_css(root, "-variable", rules)
+
+
+def _write_css(root, suffix, rules):
+    path = os.path.join(root, "fonts", "webfonts", FAMILY.lower().replace(" ", "-") + suffix + ".css")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n\n".join(rules) + "\n")

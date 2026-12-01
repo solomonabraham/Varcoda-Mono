@@ -1,6 +1,6 @@
 # Varcoda Mono — design and engineering specification
 
-Version 1.700 · ten styles (five weights, each with an italic) · 649 glyphs · 579 characters · SIL Open Font License 1.1
+Version 1.900 · ten styles (five weights, each with an italic) and two variable fonts · 680 glyphs · 602 characters · SIL Open Font License 1.1
 
 This document records what Varcoda Mono is, how it is constructed and why the
 main decisions were taken. Every number below is defined in
@@ -108,6 +108,7 @@ sources and that every glyph has the same number of contours in all weights.
 | --- | --- |
 | 0 O o Ø | zero is narrower and carries a dot: an upright pill as wide as a stem in the middle of the counter. A slash separates 0 from O just as well but makes it a look-alike of Ø, so the slashed zero (side to side of the counter, as heavy as a stem in Light) is the `zero` feature. |
 | 1 l I \| | 1: flag and foot bar · l: head serif and a curved tail to the right · I: full slabs top and bottom · bar: plain, taller, descending |
+| i 1 | i: a dot, a head serif and a foot that starts under the serif, 328 units wide in Regular; 1: a flag and a foot of 410 (since 1.800; until then the two feet were the same and `a[i]` sat close to `a[1]`, 29 % of the ink apart, now 38 %). ı ȷ are i j without the dot, so í î ĵ match their letters |
 | 5 S | 5 has a flat top bar and a sharp upper-left corner |
 | 8 B | 8 has a clear waist (its upper ring is visibly narrower than the lower one); B has a straight stem with square corners |
 | 6 8 9 | 6 and 9 have a round bowl whose side bends into a straight diagonal, as the side of 2 does (since 1.700; the arm used to curl over the top and closed up at small sizes, 24 % of the ink from 8) |
@@ -145,6 +146,7 @@ sources and that every glyph has the same number of contours in all weights.
 | `ss05` | squared y, built like u with a hooked descender (added in 1.200; also ý ÿ ŷ). Until 1.600 it was the default of the italic |
 | `ss06` | plain q, the mirror image of p (the default q has a tail; added in 1.200) |
 | `ss07` | m with all three legs on the baseline (the default m has a short middle leg; added in 1.200) |
+| `ss08` | with `calt` on, `== === != !==` stay plain; its lookup follows those of `calt` and turns them back (added in 1.800: the three bars of `===` merge below 12 px) |
 
 There is no kerning and no positioning feature: nothing can move a glyph off
 the grid.
@@ -164,6 +166,8 @@ the grid.
   change (tested with 400 random operator strings per style).
 - **Conservative.** Longer runs are left alone: `====`, `---`, `///`, `:::`,
   `>>=`, `<<=`, `-->`, `==>` and similar sequences stay plain.
+- **Countable on request.** `ss08` keeps the four equality operators plain and
+  every other ligature joined.
 - **Compact comparisons.** `<=` and `>=` are 720 units wide and centred on the
   border between their two cells, with white space on both sides. Until 1.300
   they filled both cells (980 units); the chevron then opened by only 17° and
@@ -183,15 +187,20 @@ with a font-feature setting — see the README.
 | Basic Latin | 95 (complete) |
 | Latin-1 Supplement | 96 (complete) |
 | Latin Extended-A | 128 (complete) |
+| Latin Extended-B | Ə ə ƒ Ơ ơ Ư ư Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ Ș ș Ț ț ȷ (the letters of living languages; since 1.900) |
 | Box Drawing, Block Elements | 128 + 32 (complete) |
 | Superscripts and Subscripts | ⁰ ⁴–⁹ ₀–₉ (¹ ² ³ are in Latin-1) |
 | Powerline (Private Use Area) | U+E0A0–E0A2, U+E0B0–E0B3 |
-| Other | Ș ș Ț ț ȷ · ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝ · Δ Λ Π λ π · – — ‘ ’ ‚ “ ” „ † ‡ • … ‹ › · € ™ · ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ · ∆ ∏ ∑ − ∙ √ ∞ ≈ ≠ ≡ ≤ ≥ ⋅ · ■ □ ▪ ▫ ▲ △ ▶ ▷ ▼ ▽ ◀ ◁ ◆ ◇ ◊ ○ ● · ✓ ✗ · U+FFFD |
+| Other | ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝ · Δ Λ Π λ π · – — ‘ ’ ‚ “ ” „ † ‡ • … ‹ › · € ™ · ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ · ∆ ∏ ∑ − ∙ √ ∞ ≈ ≠ ≡ ≤ ≥ ⋅ · ■ □ ▪ ▫ ▲ △ ▶ ▷ ▼ ▽ ◀ ◁ ◆ ◇ ◊ ○ ● · ✓ ✗ · U+FFFD |
 
 Accented letters are composites of a base letter and one of 26 accent
-components (lowercase and capital forms of each accent). Cedilla, ogonek and
-all barred letters are merged outlines. ď ľ ť Ľ use the apostrophe-shaped
-caron; ģ takes a turned comma above.
+components (lowercase and capital forms of each accent), or, for the pinyin
+vowels ǖ ǘ ǚ ǜ Ǖ Ǘ Ǚ Ǜ, one of eight stacked marks (a dieresis with a tone mark
+above it; over capitals smaller, closer and flatter, so that the stack ends at
+970, inside the line box). Cedilla, ogonek, the horn of ơ ư Ơ Ư and all barred
+letters are merged outlines. ď ľ ť Ľ use the apostrophe-shaped caron; ģ takes a
+turned comma above. ə is e turned; Ə is e drawn on the capital frame, turned;
+ƒ is the italic's descending f with the italic slant, also in the upright.
 
 Box-drawing glyphs fill the whole cell (0 … 600 × −250 … 980) and reach 20
 units further horizontally and 30 units further vertically on every side that
@@ -205,9 +214,16 @@ columns. The glyphs are left unhinted so that they are not shifted.
 | --- | --- | --- |
 | Outlines | quadratic, converted from the cubic sources (max. error 0.8 unit) | cubic, as drawn |
 | Hinting | ttfautohint (hinting range 6–48 ppem, x-height rounded up for sizes up to 14 ppem) | AFDKO otfautohint stem hints; alignment zones −8/0, 540/548, 720/728, 756/764, −200/−192 |
-| Accents | composite glyphs | decomposed (26 component-only glyphs omitted) |
+| Accents | composite glyphs | decomposed (34 component-only glyphs omitted) |
 
 The TTFs are the recommended files on Windows.
+
+**Variable fonts** (since 1.900, `fonts/variable/VarcodaMono[wght].ttf` and `VarcodaMono-Italic[wght].ttf`):
+TrueType, one weight axis from 300 to 700 with the default at 400, the five static weights as masters and named
+instances, STAT with every named weight. The masters are the static outlines made point-compatible by
+`scripts/fontsrc/compat.py`, which adds points without changing an outline; each named instance draws its static
+font to within half a unit per point. Not hinted (ttfautohint cannot hint variable fonts); `prep` only switches
+on dropout control.
 
 Names: family "Varcoda Mono"; Regular and Bold are style-linked; Light and
 Medium carry the legacy family names "Varcoda Mono Light" / "Varcoda Mono
@@ -227,6 +243,7 @@ glyph programs (scripts/fontsrc/glyphs_*.py)
    └─ draw_master()  ─►  sources/VarcodaMono-<Style>.ufo   (UFO 3, cubic, features.fea)
                               └─ ufo2ft ─► TTF ─► ttfautohint ─► fonts/ttf/VarcodaMono-<Style>.ttf
                               └─ ufo2ft ─► OTF ─► otfautohint ─► fonts/otf/VarcodaMono-<Style>.otf
+   └─ the five weights of a slope ─► compat.py ─► ufo2ft (variable) ─► fonts/variable/VarcodaMono[wght].ttf
 ```
 
 The UFOs are complete, ordinary sources (outlines, components, metrics, names
@@ -257,8 +274,8 @@ compares the files byte for byte.
 
 ## 11. Known limitations
 
-See the "Known limitations" section of the README, which is kept current: an italic sloped by a shear, no
-variable font (97 of 649 glyphs are not yet interpolation-compatible), Nerd Font icons only as a separate download, automatic hinting
+See the "Known limitations" section of the README, which is kept current: an italic sloped by a shear, variable
+fonts without hinting, Nerd Font icons only as a separate download, automatic hinting
 only, precomposed accents only, Latin only, and no editor or terminal driven on Windows or macOS so far.
 
 ## 12. The Saira direction
@@ -303,7 +320,8 @@ and a round `v` comes too close to `u`; both would trade legibility in code for 
 Punctuation, brackets and operators are sloped, not redrawn. They keep their size, their axis and their cell,
 so a comment that quotes code shows the same signs as the code.
 
-Limits: the slant is a shear, so curve weight is not optically corrected (under 3 % of the stem); wide
+Limits: the slant is a shear, so curve weight is not optically corrected (the diagonal corners of a bowl are
+3.4–4.6 % heavier or lighter than upright, 0.1 px at 16 px; measured in 1.900, not worth a redraw); wide
 capitals lean up to 52 units over the right cell edge, the top of `f` up to 24.
 
 ## 14. Texture healing: evaluated, not implemented

@@ -224,7 +224,7 @@ def test_all_styles_have_the_same_glyphs_and_cmap():
     # accents that only exist as components of composites are not needed in CFF
     component_only = {c.glyphName for n in ref.getGlyphOrder() if glyf[n].isComposite() for c in glyf[n].components}
     component_only = {n for n in component_only if "comb" in n}
-    assert len(component_only) == 26
+    assert len(component_only) == 34          # 26, and the eight stacked marks of ǖ ǘ ǚ ǜ Ǖ Ǘ Ǚ Ǜ (1.9.0)
     for path in ALL_FILES:
         f = font(path)
         assert f.getBestCmap() == ref.getBestCmap(), path
@@ -473,7 +473,9 @@ LOOKALIKES = [("0", "O"), ("0", "o"), ("0", "8"), ("0", "Ø"), ("1", "l"), ("1",
               ("`", "'"), (".", ","), (":", ";"), ("-", "_"), ("{", "("), ("[", "("), ("D", "O"),
               ("y", "g"), ("y", "v"), ("b", "h"), ("o", "a"), ("q", "g"), ("m", "n"), ("p", "q"),
               ("$", "S"), ("G", "C"), ("G", "6"),     # $~S scored 0.14-0.16 until 1.400
-              ("6", "8"), ("9", "8"), ("O", "Q")]     # added in 1.7.0
+              ("6", "8"), ("9", "8"), ("O", "Q"),     # added in 1.7.0
+              ("i", "1"), ("i", "l"),                 # added in 1.8.0
+              ("ə", "e"), ("ə", "a"), ("Ə", "O"), ("ƒ", "f")]     # added in 1.9.0 (upright only: italic f is ƒ)
 
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
@@ -520,7 +522,7 @@ INV.setdefault("period", ".")
 def test_feature_list(path):
     gsub = font(path)["GSUB"].table
     tags = {fr.FeatureTag for fr in gsub.FeatureList.FeatureRecord}
-    assert tags == {"calt", "zero", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07"}     # ss01 is retired, not reused
+    assert tags == {"calt", "zero", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08"}     # ss01 is retired, not reused
     # ligatures must be switchable: nothing may hide in always-on features
     assert not tags & {"ccmp", "rlig", "locl", "liga"}
 
@@ -635,6 +637,41 @@ def test_stylistic_sets(path):
     assert shape(path, "0al", {})[0] == ["zero", "a", "l"]          # nothing is on by default
 
 
+@pytest.mark.parametrize("path", ALL_FILES, ids=ids(ALL_FILES))
+def test_plain_equality_set(path):
+    """ss08 turns back exactly the equality ligatures (their stacked bars merge below 12 px); everything
+    else that calt joins stays joined, and without calt it changes nothing"""
+    on = {"calt": True, "ss08": True}
+    assert shape(path, "a===b!==c", on)[0] == ["a", "equal", "equal", "equal", "b", "exclam", "equal", "equal", "c"]
+    assert shape(path, "a==b!=c", on)[0] == ["a", "equal", "equal", "b", "exclam", "equal", "c"]
+    assert shape(path, "a=>b->c<=d", on)[0] == ["a", "LIG", "equal_greater.liga", "b", "LIG", "hyphen_greater.liga",
+                                                "c", "LIG", "less_equal.liga", "d"]
+    assert shape(path, "a===b", {"calt": True})[0] == ["a", "LIG", "LIG", "equal_equal_equal.liga", "b"]
+    assert shape(path, "a===b", {"calt": False, "ss08": True})[0] == ["a", "equal", "equal", "equal", "b"]
+
+
+@pytest.mark.parametrize("path", ALL_FILES, ids=ids(ALL_FILES))
+def test_dotless_letters_are_their_letters_without_the_dot(path):
+    """since 1.8.0 i and ı, j and ȷ are one drawing each, so í ì î ï ĵ match i and j"""
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    gs = font(path).getGlyphSet()
+
+    def contours(name):
+        pen = DecomposingRecordingPen(gs)
+        gs[name].draw(pen)
+        out, cur = set(), []
+        for op, args in pen.value:
+            cur.extend(args)
+            if op in ("closePath", "endPath"):
+                out.add(frozenset(cur))          # where a contour starts may differ
+                cur = []
+        return out
+
+    for dotted, dotless in (("i", "dotlessi"), ("j", "uni0237")):
+        a, b = contours(dotted), contours(dotless)
+        assert b < a and len(a - b) == 1, dotted        # the same outline plus one contour: the dot
+
+
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
 def test_feature_names(path):
     f = font(path)
@@ -644,7 +681,8 @@ def test_feature_names(path):
         prm = fr.Feature.FeatureParams
         if prm is not None and hasattr(prm, "UINameID"):
             labels[fr.FeatureTag] = f["name"].getDebugName(prm.UINameID)
-    assert labels == {"ss02": "Single-storey a", "ss03": "Plain zero", "ss04": "Flat-foot l", "ss05": "Squared y", "ss06": "Plain q", "ss07": "Long-leg m"}
+    assert labels == {"ss02": "Single-storey a", "ss03": "Plain zero", "ss04": "Flat-foot l", "ss05": "Squared y", "ss06": "Plain q", "ss07": "Long-leg m",
+                      "ss08": "Plain equality"}
 
 
 # --------------------------------------------------------------------------

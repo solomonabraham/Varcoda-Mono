@@ -9,3 +9,5 @@ sources/**      linguist-generated=true
 fonts/**        linguist-generated=true
 assets/*.svg    linguist-generated=true
 tests/rendering-tests/index.html linguist-generated=true
+tests/visual-regression/testbench.html linguist-generated=true
+site/index.html linguist-generated=true

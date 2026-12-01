@@ -115,19 +115,31 @@ def test_lookalikes_stay_distinct_at_small_sizes(style, px):
     (identical drawings score 0 %; the closest pairs here, 8/B and 6/8 in Bold,
     score 31 %; tiny marks such as . , ` ' only have 1-3 pixels of ink).
     Since 1.7.0 the italics are held to the same bar, and 6/8, 9/8 and [/( are
-    checked: until 1.600 6/8 scored 19 % in Bold and the italic y/g 21 %."""
+    checked: until 1.600 6/8 scored 19 % in Bold and the italic y/g 21 %.  Since 1.8.0 i/1 (36 % in Bold
+    until 1.7.0, when the feet of i and 1 were equally wide) and i/l are checked too."""
     def bitmap(ch):
         cov, r = ink(style, px, ch)
         return cov
 
     for a, b in [("0", "O"), ("1", "l"), ("1", "I"), ("l", "I"), ("l", "|"), ("5", "S"), ("8", "B"), (".", ","),
                  (":", ";"), ("`", "'"), ("2", "Z"), ("{", "("), ("}", ")"), ("1", "|"), ("I", "|"), ("'", '"'), ("y", "v"), ("y", "g"), ("q", "p"),
-                 ("6", "8"), ("9", "8"), ("[", "("), ("]", ")")]:
+                 ("6", "8"), ("9", "8"), ("[", "("), ("]", ")"), ("i", "1"), ("i", "l")]:
         ba, bb = bitmap(a), bitmap(b)
         d = np.abs(ba - bb).sum()
         rel = d / min(ba.sum(), bb.sum())
         msg = "%r and %r differ by only %.1f px of ink (%.0f %%) at %d px (%s)" % (a, b, d, 100 * rel, px, style)
         assert d >= 1.5 and rel >= 0.30, msg
+
+
+@pytest.mark.parametrize("style", STYLES + ITALICS)
+def test_horn_is_visible_at_small_sizes(style):
+    """The horn of the Vietnamese letters adds ink above the plain letter at every size
+    from 11 px: at least 0.7 pixels (the thinnest: capital U-horn in Light Italic at
+    11 px, 0.73; 2-5 pixels in Regular and Bold at 14-16 px)."""
+    for px in [11] + SIZES:
+        for a, b in (("ơ", "o"), ("ư", "u"), ("Ơ", "O"), ("Ư", "U")):
+            extra = np.clip(ink(style, px, a)[0] - ink(style, px, b)[0], 0, None).sum()
+            assert extra >= 0.7, "the horn of %r adds only %.2f px of ink at %d px (%s)" % (a, extra, px, style)
 
 
 @pytest.mark.parametrize("style", STYLES)

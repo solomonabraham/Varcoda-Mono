@@ -20,6 +20,7 @@ except what the application itself enables (most editors and terminals enable `c
 | `ss05` | squared, hooked `y` (and `ý ÿ ŷ`) | off |
 | `ss06` | plain `q`, the mirror image of `p` (the default `q` has a tail) | off |
 | `ss07` | `m` with three full legs (the default `m` has a short middle leg) | off |
+| `ss08` | with `calt` on: `== === != !==` stay plain characters, every other ligature stays | off |
 
 There is no `liga`, `kern` or `cvNN` feature and no GPOS table. See "What is deliberately missing".
 
@@ -43,8 +44,29 @@ There is no `liga`, `kern` or `cvNN` feature and no GPOS table. See "What is del
   inside the shifts.
 - **Longer operators keep their first ligature:** `**=` is `**` and a plain `=`, `??=` is `??` and `=`, `||=` is `||` and `=`, and the
   nullsafe `?->` is `?` followed by the arrow.
+- **Equality you can count:** `ss08` turns back `== === != !==` (next section).
 - **Why `calt` and not `liga`:** `calt` can look at context (needed to leave long runs alone), and it is the
   feature that editor and terminal ligature switches control. With `calt` off the font is complete.
+
+## Plain equality operators (`ss08`, since 1.8.0)
+
+The ligatures of `===` and `!==` stack three bars. From 12 px up they are three clear bars; below, there are not
+enough pixel rows (three bars and two gaps need five rows, the sign has four at 11 px) and they merge into one grey
+band: `===` is then told from `==` by its length only. Drawing the sign taller would distort it at every size
+where it works, so `ss08` lets you keep these four operators exactly as typed while `->`, `=>`, `<=`, `&&` and the
+other ligatures stay on.
+
+| Typed | `calt` | `calt` + `ss08` |
+| --- | --- | --- |
+| `a === b` | three stacked bars | `===` |
+| `a != b` | `=` with a stroke | `!=` |
+| `x => y` | double-shafted arrow | double-shafted arrow |
+
+How it works: the `ss08` lookup comes after those of `calt` in the font and turns their result back into the
+typed glyphs. OpenType shapers apply lookups in that order whatever feature they belong to, so nothing more than
+switching `ss08` on is needed. Without `calt`, `ss08` changes nothing. Tested with HarfBuzz
+(`test_plain_equality_set`) and seen in Chrome on Windows; how to switch it on in each application:
+[INSTALLATION.md](INSTALLATION.md#opentype-features-in-your-application).
 
 ## Slashed zero and stylistic sets
 
@@ -68,7 +90,7 @@ that still turns it on is ignored and shows the same zero as before. The number 
 All features work the same in the italic styles. In the italics `a` is already single-storey, so `ss02` changes
 nothing there. `ss05` gives the hooked `y` in the italic as in the upright (until 1.6.0 it was the italic's
 default, which sat too close to `g`). `ss06` and `ss07` give the plain `q` and the long-leg `m` in their written
-forms; `ss04` gives the flat-foot `l`.
+forms; `ss04` gives the flat-foot `l`. `ss08` acts on the ligatures, which are the same in both.
 
 The italic lowercase is written rather than slanted (`DESIGN.md` §13). No feature switches it back to a slanted
 roman: an application that wants an oblique can slant the upright itself.
@@ -77,12 +99,12 @@ roman: an application that wants an oblique can slant the upright itself.
 
 | Not there | Why |
 | --- | --- |
-| `cvNN` character variants | they would duplicate the six sets one-to-one; sets are supported by more applications |
-| `ss08` | no eighth alternate improved on a default in testing; an empty set would only clutter font menus |
+| `cvNN` character variants | they would duplicate the six alternate sets one-to-one; sets are supported by more applications |
 | `ss01` | it was the dotted zero, which is the default since 1.3.0; the number stays empty so that an old setting cannot select something else |
 | A double-storey `g` | the single-storey `g` matches the squared bowls; a double-storey `g` needs two counters in a 600-unit cell and closes up in the heavier weights |
 | Ligatures for `/=` `%=` `&=` `^=` | measured: the two signs already stand as close as those of `+=` (108–179 units apart, `+=` 162), and the slash, the per cent sign and the ampersand leave no room to move. Only `\|=` was loose (340 units) and got its ligature in 1.5.0 |
 | Ligatures for `<<` `>>` `..` `...` | the chevrons are 159 units apart as they are; periods on the grid are what a range or an ellipsis is in monospaced text |
+| A ligature for `<>` | it means *not equal* in SQL, Pascal and BASIC and an empty type argument in Java, C# and TypeScript; one joined sign would hide which |
 | `salt` | it would turn all six alternates on together; the sets select each one |
 | `tnum` | every figure already has the one advance, so the feature would be empty |
 | `locl` | tried for Romanian (`Ş Ţ` to `Ș Ț`, which are in the font) and removed: `locl` is always on, and nothing in these fonts acts without being asked. Type the comma-below letters directly |

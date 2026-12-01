@@ -29,7 +29,7 @@ jobs:
         run: |
           # Builds are byte-reproducible with the pinned packages (docs/BUILDING.md).
           status=0
-          for f in fonts/ttf/*.ttf fonts/otf/*.otf fonts/webfonts/*; do
+          for f in fonts/ttf/*.ttf fonts/otf/*.otf fonts/variable/*.ttf fonts/webfonts/*; do
             cmp -s "$f" "$RUNNER_TEMP/out/$f" || { echo "::error file=$f::differs from a fresh build"; status=1; }
           done
           diff -rq sources "$RUNNER_TEMP/out/sources" || status=1

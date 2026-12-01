@@ -34,6 +34,9 @@ NOTES = {
                  "ď ľ ť Ľ use the apostrophe-shaped caron (see the specimen).",
     "opentype/monospace": "Crash inside fontbakery itself (KeyError: 'glyf'): the check reads the glyf table, "
                           "which CFF fonts do not have. The properties it checks are covered by the test-suite.",
+    "mandatory_avar_table": "Variable fonts: each named weight is a master at its own wght value (300-700), so the "
+                            "family's stem progression (60, 90, 101, 112, 124 units) is in the masters themselves; an "
+                            "avar table would only bend the axis between them.",
 }
 
 
@@ -128,7 +131,8 @@ def main():
 
     worst = code
     for kind, files in (("TTF", [os.path.join("fonts", "ttf", "VarcodaMono-%s.ttf" % s) for s in STYLES]),
-                        ("OTF", [os.path.join("fonts", "otf", "VarcodaMono-%s.otf" % s) for s in STYLES])):
+                        ("OTF", [os.path.join("fonts", "otf", "VarcodaMono-%s.otf" % s) for s in STYLES]),
+                        ("variable", [os.path.join("fonts", "variable", "VarcodaMono%s[wght].ttf" % s) for s in ("", "-Italic")])):
         res = run_fontbakery(kind, files)
         lines += ["## fontbakery universal profile - %s" % kind, ""]
         if res is None:
@@ -136,7 +140,7 @@ def main():
             continue
         result, findings = res
         order = ["FATAL", "ERROR", "FAIL", "WARN", "INFO", "SKIP", "PASS"]
-        lines.append("Totals over the ten fonts: " + ", ".join("%s %d" % (k, result[k]) for k in order if k in result))
+        lines.append("Totals over the %s fonts: " % ("two" if kind == "variable" else "ten") + ", ".join("%s %d" % (k, result[k]) for k in order if k in result))
         lines.append("")
         if findings:
             lines += ["| Result | Check | Fonts | Finding | Assessment |", "| --- | --- | --- | --- | --- |"]

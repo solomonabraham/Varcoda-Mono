@@ -11,7 +11,7 @@ from .glyphs_lower import _lc
 from .glyphs_marks import cedilla_shape, ogonek_shape
 from .glyphs_punct import (ampersand_, asterisk_, bar_, chevron, chevron_vx, colon_, eq_gap, greater_, less_, less_geom,
                            obar, question_, slash_, equal_, hyphen_, period_, plus_)
-from .glyphs_lower import l_, m_full_, q_plain_, y_squared_
+from .glyphs_lower import dotless_i, l_, m_full_, q_plain_, y_squared_
 from .geom import rect as _rect
 from .glyphs_upper import zero_ring, zero_slash
 from . import glyphs_italic as it
@@ -284,9 +284,7 @@ def zero_plain_(m):
 @g("l.ss04")
 def l_flat_(m):
     """l with a flat foot (the construction of i at ascender height)"""
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xs = xc + 0.012 * m.W - a
-    return vstem(xs, 0, m.asc, sw) | _rect(L + 0.075 * m.W, m.asc - hw, xs + 2, m.asc) | _rect(L + 0.02 * m.W, 0, R - 0.02 * m.W, hw)
+    return dotless_i(m, m.asc)
 
 
 @g("zero.zero")
@@ -345,6 +343,13 @@ STYLISTIC_SETS = [("ss02", "Single-storey a", SS02),
                   ("ss07", "Long-leg m", SS07)]
 
 
+# ss08 turns back the ligatures whose stacked bars hide how many characters they stand for: below
+# 12 px the three bars of === and !== merge (docs/history/AUDIT-1.8.0.md).  Its lookup comes after
+# those of calt and reads their output; shapers apply lookups in LookupList order, whatever the feature.
+PLAIN_EQUALITY = ["equal_equal_equal.liga", "exclam_equal_equal.liga", "exclam_equal.liga", "equal_equal.liga"]
+SS08 = ("ss08", "Plain equality")
+
+
 # --------------------------------------------------------------------------
 # feature code
 # --------------------------------------------------------------------------
@@ -386,4 +391,16 @@ def feature_code() -> str:
             out.append("    sub %s by %s;" % (a, b))
         out.append("} %s;" % tag)
         out.append("")
+    out.append("feature %s {" % SS08[0])
+    out.append('    featureNames { name "%s"; };' % SS08[1])
+    out.append("    lookup plain_equality {")
+    for lig, seq, _ in LIGATURES:
+        if lig in PLAIN_EQUALITY:
+            n = len(seq)
+            for i in range(n - 1):
+                out.append("        sub %s by %s;" % (" ".join(["LIG'"] + ["LIG"] * (n - 2 - i) + [lig]), seq[i]))
+            out.append("        sub %s' by %s;" % (lig, seq[-1]))
+    out.append("    } plain_equality;")
+    out.append("} %s;" % SS08[0])
+    out.append("")
     return "\n".join(out)

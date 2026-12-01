@@ -102,20 +102,37 @@ def h_(m):
 @g("i")
 @ital(it.i_)
 def i_(m):
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xs = xc + 0.012 * m.W - a
-    s = vstem(xs, 0, m.xh, sw) | rect(L + 0.055 * m.W, m.xh - hw, xs + 2, m.xh) | rect(L + 0.02 * m.W, 0, R - 0.02 * m.W, hw)
     # the dot of i and j sits high enough to leave an empty pixel row above the stem at 11-16 px in
     # every weight (tests/rendering-tests: test_dots_stay_clear_of_their_stems)
-    return s | dot(m, xs + a, m.xh * 1.285)
+    return dotless_i(m) | dot(m, m.xc + 0.012 * m.W, m.xh * 1.285)
+
+
+def dotless_i(m, top=None):
+    """i without its dot: also ı and the base of í ì î ï ĩ ī ĭ; at ascender height the flat-foot l.ss04.
+    The foot starts where the head serif starts and is narrower than the foot of 1 (since 1.8.0; until
+    1.7.0 the two feet were equally wide and i 1 was the closest pair of a[i] and a[1])."""
+    sw, hw, a, b, L, R, xc = _lc(m)
+    top = m.xh if top is None else top
+    xs = xc + 0.012 * m.W - a
+    x0 = L + 0.09 * m.W
+    return vstem(xs, 0, top, sw) | rect(x0, top - hw, xs + 2, top) | rect(x0, 0, m.W - x0, hw)
 
 
 @g("j")
 def j_(m):
+    return dotless_j(m) | dot(m, j_stem_x(m), m.xh * 1.285)
+
+
+def j_stem_x(m):
+    return m.xc + 0.10 * m.W
+
+
+def dotless_j(m):
+    """j without its dot: also ȷ and the base of ĵ (until 1.7.0 those had a narrower j of their own)"""
     sw, hw, a, b, L, R, xc = _lc(m)
-    xsc = xc + 0.10 * m.W
+    xsc = j_stem_x(m)
     hook = opath(m, [(xsc, m.xh), (xsc, m.desc + b), (L + 0.025 * m.W, m.desc + b)], sw, hw, 0.27 * m.W, 0.25 * m.xh)
-    return hook | rect(L + 0.11 * m.W, m.xh - hw, xsc, m.xh) | dot(m, xsc, m.xh * 1.285)
+    return hook | rect(L + 0.11 * m.W, m.xh - hw, xsc, m.xh)
 
 
 @g("k")

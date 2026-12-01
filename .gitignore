@@ -20,3 +20,10 @@ releases/
 
 # rendered proofs written by the rendering tests
 tests/rendering-tests/proofs/
+
+# editors, operating systems and tool scratch output
+.vscode/
+.idea/
+*.swp
+desktop.ini
+.playwright-mcp/

@@ -117,12 +117,16 @@ def test_release_archives_hold_what_the_readme_promises(tmp_path):
     desktop, web = rel.make_packages(ROOT, str(tmp_path))
     top = "%s-%s" % (build.PS_FAMILY, build.RELEASE)
     css = build.FAMILY.lower().replace(" ", "-") + ".css"
+    vcss = build.FAMILY.lower().replace(" ", "-") + "-variable.css"
+    variable = ["%s%s[wght]" % (build.PS_FAMILY, s) for s in ("", "-Italic")]
 
     with zipfile.ZipFile(desktop) as zf:
         names = set(zf.namelist())
-        assert names == ({"%s/INSTALL.txt" % top, "%s/OFL.txt" % top, "%s/webfonts/%s" % (top, css)}
+        assert names == ({"%s/INSTALL.txt" % top, "%s/OFL.txt" % top, "%s/webfonts/%s" % (top, css), "%s/webfonts/%s" % (top, vcss)}
                          | {"%s/%s/%s-%s.%s" % (top, folder, build.PS_FAMILY, s, ext) for s in STYLES
-                            for folder, ext in (("ttf", "ttf"), ("otf", "otf"), ("webfonts", "woff2"))})
+                            for folder, ext in (("ttf", "ttf"), ("otf", "otf"), ("webfonts", "woff2"))}
+                         | {"%s/variable/%s.ttf" % (top, v) for v in variable}
+                         | {"%s/webfonts/%s.woff2" % (top, v) for v in variable})
         guide = zf.read("%s/INSTALL.txt" % top).decode("utf-8")
         assert build.FAMILY in guide and build.RELEASE in guide and "{" not in guide
         assert b"SIL OPEN FONT LICENSE" in zf.read("%s/OFL.txt" % top)
@@ -131,10 +135,11 @@ def test_release_archives_hold_what_the_readme_promises(tmp_path):
 
     with zipfile.ZipFile(web) as zf:
         names = set(zf.namelist())
-        assert len(names) == 12 and "%s-web/OFL.txt" % top in names
-        # the stylesheet finds every file it names, next to itself
-        for url in re.findall(r'url\("([^"]+)"\)', zf.read("%s-web/%s" % (top, css)).decode("utf-8")):
-            assert "%s-web/%s" % (top, url) in names
+        assert len(names) == 15 and "%s-web/OFL.txt" % top in names
+        # each stylesheet finds every file it names, next to itself
+        for sheet in (css, vcss):
+            for url in re.findall(r'url\("([^"]+)"\)', zf.read("%s-web/%s" % (top, sheet)).decode("utf-8")):
+                assert "%s-web/%s" % (top, url) in names
 
     with open(desktop, "rb") as fh:
         first = fh.read()

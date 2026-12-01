@@ -5,9 +5,9 @@ from __future__ import annotations
 import unicodedata
 
 from .geom import BIG, Shape, Skel, diag, diag_hw, pline, rect, round_path, slash, stroke
-from .glyphs_lower import (a_, b_, d_, e_, f_, h_, i_, j_, l_, n_, o_, t_, u_, _lc)
+from .glyphs_lower import (a_, b_, d_, dotless_i, dotless_j, e_, f_, h_, i_, j_, j_stem_x, l_, n_, o_, t_, u_, _lc)
 from .glyphs_punct import chevron, comma_tail, pdot, tilde_shape
-from .glyphs_upper import D_, H_, L_, N_, O_, T_, _bowls, _uc
+from .glyphs_upper import D_, H_, L_, N_, O_, T_, U_, _bowls, _uc
 from . import glyphs_italic as it
 from .kit import GLYPHS, ORDER, Composite, arch, bowl, dot, g, glyph_name, ital, kay, opath, ring, srad, vstem
 
@@ -26,18 +26,18 @@ def acc_pen(m, f=0.90):
     return m.a * f, m.b * f
 
 
-def acute_shape(m, case, cx=None, f=1.0):
+def acute_shape(m, case, cx=None, f=1.0, pen=0.90):
     cx = m.xc if cx is None else cx
     y0, h = zone(m, case)
-    a, b = acc_pen(m)
+    a, b = acc_pen(m, pen)
     if case:
         return slash(cx - 0.105 * m.W * f, y0, cx + 0.125 * m.W * f, y0 + h, a, b)
     return slash(cx - 0.075 * m.W * f, y0, cx + 0.105 * m.W * f, y0 + h, a, b)
 
 
-def circumflex_shape(m, case):
+def circumflex_shape(m, case, pen=0.84):
     y0, h = zone(m, case)
-    a, b = acc_pen(m, 0.84)
+    a, b = acc_pen(m, pen)
     w = 0.185 * m.W
     s = pline([(m.xc - w, y0), (m.xc, y0 + h), (m.xc + w, y0)], a, b, "h", "h")
     return s & rect(-BIG, -BIG, BIG, y0 + h)
@@ -198,17 +198,12 @@ def caron_alt_case_(m):
 @g("dotlessi", uni=0x131)
 @ital(it.dotless_i)
 def dotlessi_(m):
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xs = xc + 0.012 * m.W - a
-    return vstem(xs, 0, m.xh, sw) | rect(L + 0.075 * m.W, m.xh - hw, xs + 2, m.xh) | rect(L + 0.02 * m.W, 0, R - 0.02 * m.W, hw)
+    return dotless_i(m)
 
 
 @g("uni0237", uni=0x237)
 def dotlessj_(m):
-    sw, hw, a, b, L, R, xc = _lc(m)
-    xsc = xc + 0.075 * m.W
-    hook = opath(m, [(xsc, m.xh), (xsc, m.desc + b), (L + 0.05 * m.W, m.desc + b)], sw, hw, 0.27 * m.W, 0.25 * m.xh)
-    return hook | rect(L + 0.10 * m.W, m.xh - hw, xsc, m.xh)
+    return dotless_j(m)
 
 
 def _narrow(m, f_sw):
@@ -482,6 +477,122 @@ def dcaron_(m):
 
 
 # --------------------------------------------------------------------------
+# Latin Extended-B for living languages (1.9.0): the Azerbaijani schwa, the
+# horn letters of Vietnamese, the florin; the pinyin vowels follow below
+# --------------------------------------------------------------------------
+@g("ə")
+def schwa_(m):
+    """e turned: one drawing for both letters"""
+    return e_(m).rot180(m.xc, m.xh / 2)
+
+
+@g("Ə")
+def Schwa_(m):
+    """e drawn on the capital frame (capital pens and side bearings), turned"""
+    c = m.with_(xh=m.cap, sw=m.csw, hw=m.chw, hw3=m.chw3, L=m.UL)
+    return e_(c).rot180(m.xc, m.cap / 2)
+
+
+@g("ƒ")
+def florin_(m):
+    """The florin is an italic letter: the descending f of the italic, slanted, in the
+    upright too.  Upright f and ƒ then differ in slope and below the baseline; in the
+    italic the two are one drawing, as in text italics."""
+    from .italic import PIVOT, TAN
+    if m.italic:
+        return it.f_(m)
+    s = it.f_(m.with_(L=m.L + 0.02 * m.W)).skew(TAN, PIVOT)     # a little narrower, so that the slant fits the cell
+    b = s.bounds()
+    return s.move(m.xc - (b[0] + b[2]) / 2, 0)
+
+
+def horn_shape(m, x, y, case, root=None):
+    """The horn of ơ ư Ơ Ư.  It leaves the top of the right-hand stroke (x: that
+    stroke's right edge, y: its top), runs out to the right and turns up, leaning
+    right, and ends in a cut like every other terminal.  The accents' lighter pen
+    keeps it a mark rather than a second stem.  root: the skeleton point it grows
+    from and leaves horizontally (default: inside the flat top of a stem)."""
+    a, b = acc_pen(m, 0.80)
+    rise = 0.15 * m.cap if case else 0.24 * m.xh
+    out, lean = min(0.095 * m.W, 0.988 * m.W - x), 0.035 * m.W     # the tip stays inside the cell
+    if m.italic:      # once slanted, a capital's leans out no further than the caron of ď ľ ť, a small letter's 55 units
+        from .italic import PIVOT, TAN
+        out = min(out, m.W + (84 if case else 54) - x - (y + rise - PIVOT) * TAN)
+    xk = x + out - a - lean
+    root = (x - 2.2 * a, y - b) if root is None else root
+    turn = y + rise - root[1]
+    return opath(m, [root, (xk, root[1]), (xk + lean, y + rise)], 2 * a, 2 * b, out * 0.9, turn * 0.42)
+
+
+def shoulder(m, x0, y0, x1, y1, sw, hw):
+    """the middle of the top-right corner of a ring's skeleton (kit.ring)"""
+    a, b = sw / 2, hw / 2
+    rxo, ryo = m.radii(x1 - x0, y1 - y0)
+    rx, ry = max(rxo - a, 1), max(ryo - b, 1)
+    f = (3 * m.k + 4) / 8            # where a quarter of the superellipse is at its middle
+    return x1 - a - rx * (1 - f), y1 - b - ry * (1 - f)
+
+
+@g("Ơ")
+def Ohorn_(m):
+    x0, x1, top = m.UL - m.rnd, m.UR + m.rnd, m.cap + m.os
+    return O_(m) | horn_shape(m, x1, top, True, shoulder(m, x0, -m.os, x1, top, m.csw, m.chw))
+
+
+@g("ơ")
+def ohorn_(m):
+    x0, x1, top = m.L - m.rnd, m.R + m.rnd, m.xh + m.os
+    return o_(m) | horn_shape(m, x1, top, False, shoulder(m, x0, -m.os, x1, top, m.sw, m.hw))
+
+
+@g("Ư")
+def Uhorn_(m):
+    return U_(m) | horn_shape(m, m.UR, m.cap, True)
+
+
+@g("ư")
+def uhorn_(m):
+    # the written italic u tucks its right stem in (glyphs_italic.TUCK)
+    return u_(m) | horn_shape(m, m.R - (it.TUCK * m.W if m.italic else 0), m.xh, False)
+
+
+# Dieresis with a tone mark above it (pinyin ǖ ǘ ǚ ǜ).  Over a capital the stack
+# would reach about 1,030 units, past the line box (980) and the Windows clipping
+# line (1,010): there the dieresis sits closer to the letter and the tone mark is
+# flatter and narrower, so that the stack ends at STACK_TOP.
+STACK_TOP = 970
+
+
+def stacked_shape(m, upper, case):
+    y0, _h = zone(m, case)
+    lower = dieresis_shape(m.with_(dot=m.dot * 0.82) if case else m, case)   # capitals: smaller dots, closer to the letter
+    if case:
+        lower = lower.move(0, m.cap * 1.032 - y0)
+    y_low = lower.bounds()[3] + (0.03 * m.cap if case else 0.045 * m.xh)
+    if upper == "macron":
+        t = min(m.hw * 0.90, STACK_TOP - y_low)
+        return lower | rect(m.xc - 0.195 * m.W, y_low, m.xc + 0.195 * m.W, y_low + t)
+    if not case:      # lowercase: the tone mark of ú ǔ ù, raised over the dieresis
+        acc = ABOVE[upper](m, False)
+        return lower | acc.move(0, y_low - y0)
+    # capitals: a shorter mark, so a lighter pen and a steeper, narrower acute
+    h = STACK_TOP - y_low
+    m2 = m.with_(cap=h / 0.185)
+    if upper == "caron":
+        y2, h2 = zone(m2, True)
+        acc = circumflex_shape(m2, True, pen=0.70).flip_y(y2 + h2 / 2)
+    else:
+        acc = acute_shape(m2, True, f=0.62, pen=0.72)
+        acc = acc.flip_x(m.xc) if upper == "grave" else acc
+    return lower | acc.move(0, y_low - zone(m2, True)[0])
+
+
+for _up in ("macron", "acute", "caron", "grave"):
+    g("dieresis%scomb" % _up)(lambda m, up=_up: stacked_shape(m, up, False))
+    g("dieresis%scomb.case" % _up)(lambda m, up=_up: stacked_shape(m, up, True))
+
+
+# --------------------------------------------------------------------------
 # accented letters, generated from Unicode decompositions
 # --------------------------------------------------------------------------
 MARKS = {0x300: "grave", 0x301: "acute", 0x302: "circumflex", 0x303: "tilde", 0x304: "macron", 0x306: "breve",
@@ -540,11 +651,13 @@ def _make_accented(cp, base, mark):
     # ascender letters (b d h k l) take the capital accents, raised
     if not upper and base in "bdhklf":
         return lambda m: Composite(bname, (mark + "comb.case", 0, round(m.asc - m.cap)))
+    if base == "j":                    # over the stem, which stands right of the centre
+        return lambda m: Composite(bname, (acc, round(j_stem_x(m) - m.xc), 0))
     return lambda m: Composite(bname, acc)
 
 
 def register_accented():
-    ranges = list(range(0xC0, 0x180)) + [0x218, 0x219, 0x21A, 0x21B]
+    ranges = list(range(0xC0, 0x180)) + list(range(0x1CD, 0x1D5)) + [0x218, 0x219, 0x21A, 0x21B]   # 1CD-1D4: pinyin vowels with caron
     for cp in ranges:
         name = glyph_name(cp)
         if name in GLYPHS or any(cp in v["unicodes"] for v in GLYPHS.values()):
@@ -559,3 +672,8 @@ def register_accented():
 
 
 register_accented()
+
+# pinyin u with dieresis and a tone mark: U+01D5-01DC
+for _cp, _up in zip(range(0x1D5, 0x1DD, 2), ("macron", "acute", "caron", "grave")):
+    g(glyph_name(_cp), uni=_cp)(lambda m, up=_up: Composite("U", "dieresis%scomb.case" % up))
+    g(glyph_name(_cp + 1), uni=_cp + 1)(lambda m, up=_up: Composite("u", "dieresis%scomb" % up))

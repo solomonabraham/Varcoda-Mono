@@ -87,12 +87,13 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
 ![The look-alike pairs at display size and at 13 px](assets/lookalikes.png)
 
 - A **dotted zero** that is neither `O` nor the letter `Ø`. A slashed and a plain zero are one setting away.
-- `1`, `l`, `I` and `|` have **four different structures**, not four variations of a stroke.
+- `1`, `l`, `I` and `|` have **four different structures**, not four variations of a stroke, and `i` stands on a
+  foot narrower than that of `1`, so `a[i]` and `a[1]` do not blur at 12 px.
 - `q` ends in a short tail, so it is not the mirror image of `p`, and `g` carries a flat ear; the middle leg of
   `m` stops short of the baseline, so `rn` never reads as `m`.
 - `6` and `9` rise into an open diagonal, so a timestamp or a hex value never shows an `8` that is not there.
-- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `6` and `8`, `2` and `Z`, `{` and `(`, `[` and `(`, `'` and
-  `` ` `` are compared pair by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every
+- `$` and `S`, `G` and `C`, `5` and `S`, `8` and `B`, `6` and `8`, `2` and `Z`, `i` and `1`, `i` and `l`, `{` and
+  `(`, `[` and `(`, `'` and `` ` `` are compared pair by pair by the tests: as outlines, and as hinted bitmaps at 12 to 16 px in every
   weight, upright and italic.
 
 ### Ligatures that keep the grid
@@ -109,6 +110,8 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
   and column alignment do not change; this is tested with 400 random operator strings per font.
 - **Recognisable.** They are the original operators moved together or joined, not new symbols.
 - **Restrained.** Long runs such as `====` and `---`, the shifts `<<` `>>` and the ranges `..` `...` stay as typed.
+- **Countable when you want it.** Below 12 px the three bars of `===` merge. `ss08` keeps `== === != !==` as plain
+  signs and leaves every other ligature on.
 
 ### Five weights, each with a written italic
 
@@ -140,6 +143,7 @@ The full Nerd Fonts icon set is a [separate download](docs/NERD-FONTS.md).
 | `ss05` | squared, hooked `y` |
 | `ss06` | plain `q` without the tail |
 | `ss07` | `m` with three full legs |
+| `ss08` | `== === != !==` stay plain while the other ligatures are on |
 
 Nothing is on unless you ask for it. What each feature does and why: [docs/FEATURES.md](docs/FEATURES.md).
 How to switch them on in your editor: [docs/INSTALLATION.md](docs/INSTALLATION.md#opentype-features-in-your-application).
@@ -154,12 +158,12 @@ JetBrains Mono, Fira Code and Iosevka).
 | --- | --- |
 | Styles | Light, Regular, Medium, SemiBold, Bold, each upright and italic: ten static fonts |
 | Formats | TTF (TrueType outlines, hinted), OTF (PostScript outlines, hinted), WOFF2 |
-| Variable font | not available yet ([why](docs/ROADMAP.md#why-the-open-items-are-open)) |
-| Glyphs | 649 glyphs for 579 characters |
-| Latin | Basic Latin, Latin-1 Supplement and Latin Extended-A, complete |
+| Variable fonts | `VarcodaMono[wght].ttf` and `VarcodaMono-Italic[wght].ttf`: any weight from 300 to 700, the five weights as named instances; not hinted (in `fonts/variable/`, WOFF2 in `fonts/webfonts/`) |
+| Glyphs | 680 glyphs for 602 characters |
+| Latin | Basic Latin, Latin-1 Supplement and Latin Extended-A, complete; of Latin Extended-B the letters of living languages: `Ə ə` (Azerbaijani), `Ơ ơ Ư ư` (Vietnamese), `ƒ`, the pinyin vowels `Ǎ ǎ … Ǜ ǜ`, `Ș ș Ț ț` (Romanian) |
 | Symbols | box drawing and block elements (complete), Powerline, arrows, mathematical operators, geometric shapes, superscript and subscript figures; of Greek only Δ Λ Π λ π |
 | Metrics | 1000 units per em, every advance 600, x-height 540, cap height 720, line height 1.23 em |
-| OpenType | `calt`, `zero`, `ss02` to `ss07`, a STAT table; no kerning and no positioning features |
+| OpenType | `calt`, `zero`, `ss02` to `ss08`, a STAT table; no kerning and no positioning features |
 | Italic angle | 9.5° |
 | Family name | `Varcoda Mono` (PostScript names `VarcodaMono-Regular`, `VarcodaMono-BoldItalic`, …) |
 
@@ -185,10 +189,12 @@ prefer them. Do not install both: they share their names.
 **Bold or italic looks smeared or slanted by force.** Only part of the family is installed. Install all ten files.
 
 **I do not want ligatures,** or **they do not show.** The application decides: `editor.fontLigatures` in VS Code,
-*Enable ligatures* in JetBrains IDEs, the `calt` feature in terminals. [Settings for each application](docs/INSTALLATION.md).
+*Enable ligatures* in JetBrains IDEs, the `calt` feature in terminals. To keep the arrows but count every `=` of
+`===`, add `ss08`. [Settings for each application](docs/INSTALLATION.md).
 
-**Is there a variable font?** Not yet. 97 of the 649 glyphs still change their point structure between weights,
-and a variable font needs them identical. It is on the [roadmap](docs/ROADMAP.md).
+**Is there a variable font?** Yes, since 1.9.0: `fonts/variable/`, one file per slope, any weight from 300 to 700.
+It is not hinted, so on Windows at 10–14 px the static TTF files are sharper; install one or the other, not both.
+[Details](docs/INSTALLATION.md#variable-fonts).
 
 **Icons in my prompt show as boxes.** The Powerline separators are built in; the Nerd Fonts icons are not. Use
 the Nerd Font download or a symbols-only fallback font: [docs/NERD-FONTS.md](docs/NERD-FONTS.md).
@@ -218,7 +224,7 @@ The fonts are generated by a Python program; no font editor is involved. Python 
 ```sh
 python -m venv .venv && . .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt afdko==5.0.1
-python scripts/build-fonts.py                   # sources/*.ufo and fonts/{ttf,otf,webfonts}
+python scripts/build-fonts.py                   # sources/*.ufo and fonts/{ttf,otf,variable,webfonts}
 python -m pytest tests
 ```
 
@@ -226,7 +232,7 @@ With the pinned packages the build is byte-reproducible; CI rebuilds the fonts a
 committed files. Details: [docs/BUILDING.md](docs/BUILDING.md).
 
 ```
-fonts/      the compiled family: ttf/, otf/, webfonts/
+fonts/      the compiled family: ttf/, otf/, variable/, webfonts/
 sources/    one UFO per style (generated by the build, editable)
 scripts/    the drawing program (scripts/fontsrc/) and the build, image and release tools
 tests/      the test-suite, validation report, rendering test page, earlier versions for comparison
@@ -236,7 +242,8 @@ docs/       documentation; docs/history/ keeps the audit and the release notes o
 
 ## Known limitations
 
-- **No variable font,** no condensed widths. Latin only: no Cyrillic, and five Greek letters.
+- **The variable fonts are not hinted** (ttfautohint cannot hint them); no condensed widths. Latin only: no
+  Cyrillic, no Vietnamese tone marks, no combining marks, and five Greek letters.
 - **The italic is sloped by a shear.** Its lowercase is drawn for the italic; capitals, figures and signs are the
   upright forms, sloped.
 - **Automatic hinting** (ttfautohint, otfautohint), not hand-tuned.
