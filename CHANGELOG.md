@@ -4,6 +4,18 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
+## [Unreleased]
+
+### Fixed
+
+- **The variable fonts are reproducible on every platform.** `fontsrc/compat.py` chose a contour's start point
+  among anchors whose alignment costs are equal but for the last bits of `atan2`, and those bits differ between
+  Windows and Linux: the committed 1.9.0 variable fonts (built on Windows) did not match the CI build, so *Build*
+  and *Validate* failed on `main`. Costs are now rounded and equal costs go to the closest anchor; Windows and
+  Linux build the same bytes. 274 glyphs of the two variable fonts start their contours at another point, with the
+  same outlines at every weight; in the spacing `cedilla` one inserted point sits elsewhere on its curve (area
+  within 0.1 %). The static fonts are unchanged.
+
 ## [1.9.0] - 2026-12-01
 
 Variable fonts, and the first step of international coverage. Nothing of 1.8.0 changed: the outlines of its 649

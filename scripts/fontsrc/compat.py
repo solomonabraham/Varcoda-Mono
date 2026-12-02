@@ -168,7 +168,7 @@ def _seg_dist(p, a, b):
     ex, ey = b[0] - a[0], b[1] - a[1]
     L2 = ex * ex + ey * ey
     u = 0 if L2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * ex + (p[1] - a[1]) * ey) / L2))
-    return math.hypot(p[0] - a[0] - u * ex, p[1] - a[1] - u * ey)
+    return round(math.hypot(p[0] - a[0] - u * ex, p[1] - a[1] - u * ey), 6)   # see cost() in _align
 
 
 # --------------------------------------------------------------------------
@@ -183,8 +183,12 @@ def _align(A, B):
     ta = [_tangents(A, i) for i in range(n)]
     tb = [_tangents(B, j) for j in range(m)]
 
+    # Costs and totals are rounded: the anchors of a symmetric contour reach totals that
+    # are equal but for the last bits of atan2/hypot, and those bits differ between
+    # platforms (in 1.9.0 Windows and Linux picked different start points for IJ and
+    # the italic exclam, so the variable fonts were not reproducible).
     def cost(i, j):
-        return math.dist(A[i][0], B[j][0]) + TAN * (_angle(ta[i][0], tb[j][0]) + _angle(ta[i][1], tb[j][1]))
+        return round(math.dist(A[i][0], B[j][0]) + TAN * (_angle(ta[i][0], tb[j][0]) + _angle(ta[i][1], tb[j][1])), 6)
 
     anchors = sorted(((cost(i, j), i, j) for i in range(n) for j in range(m)))[:3]
     best = None
@@ -211,7 +215,8 @@ def _align(A, B):
                 if j > 0:   # B_j unmatched
                     cands.append((D[i][j - 1] + GAP + _seg_dist(B[jb(j)][0], A[ia(i)][0], A[ia(i + 1)][0]), "b"))
                 D[i][j], T[i][j] = min(cands)
-        if best is None or D[n - 1][m - 1] < best[0]:
+        total = round(D[n - 1][m - 1], 6)       # equal totals: the closer anchor, listed first, wins
+        if best is None or total < best[0]:
             pairs, i, j = [], n - 1, m - 1
             while (i, j) != (0, 0):
                 op = T[i][j]
@@ -225,7 +230,7 @@ def _align(A, B):
                     pairs.append((None, j))
                     j -= 1
             pairs.append((0, 0))
-            best = (D[n - 1][m - 1], ra, rb, pairs[::-1])
+            best = (total, ra, rb, pairs[::-1])
     return best[1], best[2], best[3]
 
 
