@@ -14,9 +14,10 @@ current fonts. Version numbers may shift; the order reflects dependencies and ex
 | 1.7.0 | tagged 29 November 2026 | a glyph-by-glyph review: `6` and `9` with an open diagonal, `g` with an ear, longer brace points and bracket arms, a shallower backtick, a longer tail on `Q`, the diagonal `y` in the italic, `++` and `--` as two signs; the look-alike tests extended to the italics (`docs/history/AUDIT-1.7.0.md`) |
 | 1.8.0 | committed, not tagged | a review for optical balance and modular construction: `i` on a narrower foot that starts under its serif (`a[i]` against `a[1]`), `ı ȷ` drawn as `i j` without the dot, `ss08` for countable equality operators; a plan for international coverage (`docs/history/AUDIT-1.8.0.md`) |
 | 1.8.x | planned | fixes from real-machine testing: VS Code, Cursor, Windows Terminal, PowerShell and JetBrains IDEs on Windows, macOS, HiDPI |
-| **1.9.0** | **in the repository, not tagged** | variable fonts with a weight axis (300–700), upright and italic, from masters made compatible by a pass that keeps every outline; Latin Extended-B for living languages (`Ə ə Ơ ơ Ư ư ƒ`, pinyin); the italic's curves measured and the correction closed (`docs/history/AUDIT-1.9.0.md`) |
-| 1.10.0 | planned | the Nerd Font build in CI, more arrows and math operators, Vietnamese (the horn and stacked accents exist since 1.9.0), Greek; the spur in the Medium accent tilde; narrow drawings of `m w M W @` as the first step towards a SemiCondensed width (`docs/history/AUDIT-1.5.0.md` §6) and towards Cyrillic |
-| 2.0.0 | planned | hand-checked hinting at 11–14 px, combining marks, wider Latin; a stable glyph-name and feature contract |
+| 1.9.0 | tagged 1 December 2026 | variable fonts with a weight axis (300–700), upright and italic, from masters made compatible by a pass that keeps every outline; Latin Extended-B for living languages (`Ə ə Ơ ơ Ư ư ƒ`, pinyin); the italic's curves measured and the correction closed (`docs/history/AUDIT-1.9.0.md`) |
+| **2.0.0** | **in the repository, not tagged** | symbols, contextual alternates and stylistic sets: `{ } ( ) * - = ~ ^` redrawn after measurement, the ligatures `.. ... <> =~`, the colon on the operator axis in code, `ss01` raised asterisk, Powerline U+E0A3, E0B4, E0B6, the spur in the Medium accent tilde removed. Numbered 2.0.0 because the fonts carry the version as a number, and 1.10.0 would read as 1.1 |
+| 2.1.0 | planned | the Nerd Font build in CI, more arrows and math operators, Vietnamese (the horn and stacked accents exist since 1.9.0), Greek; narrow drawings of `m w M W @` as the first step towards a SemiCondensed width (`docs/history/AUDIT-1.5.0.md` §6) and towards Cyrillic |
+| 3.0.0 | planned | hand-checked hinting at 11–14 px, combining marks, wider Latin; a stable glyph-name and feature contract |
 
 ## Why the open items are open
 
@@ -51,9 +52,9 @@ this order:
 | Step | Scope | What it needs |
 | --- | --- | --- |
 | Latin Extended-B | `Ə ə Ơ ơ Ư ư ƒ`, pinyin vowels with caron and with dieresis and tone | **done in 1.9.0** (`docs/history/AUDIT-1.9.0.md` §5) |
-| Combining marks | U+0300–036F, starting with the 14 accents the font already draws | zero-width marks, a GPOS `mark`/`mkmk` feature and `ccmp` (the font has neither GPOS nor always-on features today); marks that also sit right in terminals that ignore GPOS. Decomposed text such as macOS file names needs it. Planned for 2.0.0 |
+| Combining marks | U+0300–036F, starting with the 14 accents the font already draws | zero-width marks, a GPOS `mark`/`mkmk` feature and `ccmp` (the font has neither GPOS nor always-on features today); marks that also sit right in terminals that ignore GPOS. Decomposed text such as macOS file names needs it. Planned for 3.0.0 |
 | Greek | monotonic Greek, about 74 characters | about 30 drawings; separating `ν ρ ι κ υ` from `v p i k u` |
-| Cyrillic | U+0400–045F, 96 characters | about 60 drawings; `Ж Ш Щ Ы Ю ж ш щ ы ю` need the narrow drawings planned for 1.10.0; Bulgarian and Serbian forms as stylistic sets, not `locl` |
+| Cyrillic | U+0400–045F, 96 characters | about 60 drawings; `Ж Ш Щ Ы Ю ж ш щ ы ю` need the narrow drawings planned for 2.1.0; Bulgarian and Serbian forms as stylistic sets, not `locl` |
 | Vietnamese | Latin Extended Additional (90 letters); `Ơ ơ Ư ư` exist since 1.9.0 | the hook above, the dot below, the circumflex and breve stacks; the flattened capital stacks of the pinyin vowels (1.9.0) are the model |
 | Arabic, Indic scripts, CJK | – | not planned: they need shaping and, for CJK, double-width cells; they belong to typefaces made for them, used as fallback fonts |
 

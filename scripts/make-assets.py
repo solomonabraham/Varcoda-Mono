@@ -35,7 +35,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from fontsrc import build, params  # noqa: E402
-from fontsrc.glyphs_liga import LIGATURES, SS08, STYLISTIC_SETS  # noqa: E402
+from fontsrc.glyphs_liga import LIGATURES, SS01, SS08, STYLISTIC_SETS  # noqa: E402
 from fontsrc.render import FontRenderer, to_image  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("specimens", os.path.join(HERE, "make-specimens.py"))
@@ -232,8 +232,8 @@ def ligatures():
     p.code("if (a !== b && c >= d || e?.f ?? g) { x += y ** 2; n -= 1; }   // => -> <- <=> ::\n"
            "result := compute(a, b) |> filter(ok) /* walrus, pipe */", "javascript", 30)
     p.label("Alternates")
-    for tag, label, subs in [("zero", "Slashed zero", None)] + STYLISTIC_SETS + [SS08 + (None,)]:
-        sample = {"zero": "0123 0x00FF 100%", "ss02": "data = alpha.max()", "ss03": "0123 0x00FF 100%",
+    for tag, label, subs in [("zero", "Slashed zero", None), SS01] + STYLISTIC_SETS + [SS08 + (None,)]:
+        sample = {"zero": "0123 0x00FF 100%", "ss01": "a * b  /* note */", "ss02": "data = alpha.max()", "ss03": "0123 0x00FF 100%",
                   "ss04": "all null: illegal", "ss05": "every key: yes", "ss06": "quick pq queue",
                   "ss07": "maximum memory", "ss08": "a === b != c"}[tag]
         lig = tag == "ss08"                     # ss08 acts on the ligatures: both lines with calt on

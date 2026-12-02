@@ -98,7 +98,7 @@ all-users installs, updating and troubleshooting: **[docs/INSTALLATION.md](docs/
 
 ### Ligatures that keep the grid
 
-![All 29 ligatures off and on, and the stylistic sets](assets/ligatures.png)
+![All 33 ligatures off and on, and the stylistic sets](assets/ligatures.png)
 
 ```
 === !== <=> <-> != == => -> <- <= >= && || ?? ++ -- :: // /* */ |> <| := ** ?. += -= *= |=

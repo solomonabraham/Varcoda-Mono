@@ -336,7 +336,7 @@ Texture healing lets a narrow letter give room to a wide neighbour by swapping i
    separately can cut such glyphs. For a font whose first promise is "nothing leaves the cell", that is the
    wrong trade.
 3. **Cost and fragility.** It needs two extra drawings of every affected letter in ten styles and a
-   context state machine in `calt` that must not interfere with the 29 ligatures already there.
+   context state machine in `calt` that must not interfere with the 33 ligatures already there.
 
 If it is revisited, it should follow the variable-font work, be a separate opt-in feature, and be judged
 on rendered text in terminals as well as editors.

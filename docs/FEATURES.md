@@ -6,7 +6,7 @@ terminal is in [INSTALLATION.md](INSTALLATION.md#opentype-features-in-your-appli
 Everything here is in the compiled fonts and covered by tests (`TESTING.md`). Nothing is on by default
 except what the application itself enables (most editors and terminals enable `calt`).
 
-![All 29 ligatures off and on, and the stylistic sets](../assets/ligatures.png)
+![All 33 ligatures off and on, and the stylistic sets](../assets/ligatures.png)
 
 ## Summary
 
