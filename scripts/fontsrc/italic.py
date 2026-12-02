@@ -31,7 +31,7 @@ UPRIGHT_RANGES = [(0x2190, 0x21FF),     # arrows
                   (0x221A, 0x221A),     # radical: its long bar would lean far out of the cell
                   (0x2500, 0x25FF),     # box drawing, block elements, geometric shapes
                   (0x2713, 0x2717),     # check marks
-                  (0xE0A0, 0xE0B3),     # Powerline
+                  (0xE0A0, 0xE0B6),     # Powerline
                   (0xFFFD, 0xFFFD)]
 UPRIGHT_NAMES = {".notdef", "LIG"}
 

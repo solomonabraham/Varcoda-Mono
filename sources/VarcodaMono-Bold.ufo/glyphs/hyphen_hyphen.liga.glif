@@ -4,15 +4,15 @@
   <outline>
     <contour>
       <point x="-46.0" y="371.0" type="line"/>
-      <point x="-516.0" y="371.0" type="line"/>
-      <point x="-516.0" y="269.0" type="line"/>
+      <point x="-524.0" y="371.0" type="line"/>
+      <point x="-524.0" y="269.0" type="line"/>
       <point x="-46.0" y="269.0" type="line"/>
     </contour>
     <contour>
-      <point x="516.0" y="371.0" type="line"/>
+      <point x="524.0" y="371.0" type="line"/>
       <point x="46.0" y="371.0" type="line"/>
       <point x="46.0" y="269.0" type="line"/>
-      <point x="516.0" y="269.0" type="line"/>
+      <point x="524.0" y="269.0" type="line"/>
     </contour>
   </outline>
 </glyph>

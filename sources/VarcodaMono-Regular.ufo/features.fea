@@ -3,6 +3,13 @@
 languagesystem DFLT dflt;
 languagesystem latn dflt;
 
+feature ss01 {
+    featureNames { name "Raised asterisk"; };
+    sub asterisk by asterisk.raised;
+} ss01;
+
+@DIGITS = [zero one two three four five six seven eight nine];
+
 # Programming ligatures.  They live in 'calt' so the usual editor switches
 # (VS Code editor.fontLigatures, JetBrains 'Enable ligatures', terminal
 # font features) turn them on and off.  All glyphs keep one cell per character.
@@ -229,6 +236,38 @@ feature calt {
         sub LIG equal' by bar_equal.liga;
         sub bar' equal by LIG;
     } lig_bar_equal;
+    lookup lig_period_period_period {
+        ignore sub period period' period period;
+        ignore sub period' period period period;
+        sub LIG LIG period' by period_period_period.liga;
+        sub LIG period' period by LIG;
+        sub period' period period by LIG;
+    } lig_period_period_period;
+    lookup lig_period_period {
+        ignore sub period period' period;
+        ignore sub period' period period;
+        ignore sub period' period equal;
+        ignore sub period' period less;
+        sub LIG period' by period_period.liga;
+        sub period' period by LIG;
+    } lig_period_period;
+    lookup lig_less_greater {
+        ignore sub less less' greater;
+        ignore sub less' greater greater;
+        sub LIG greater' by less_greater.liga;
+        sub less' greater by LIG;
+    } lig_less_greater;
+    lookup lig_equal_asciitilde {
+        ignore sub equal equal' asciitilde;
+        ignore sub equal' asciitilde asciitilde;
+        sub LIG asciitilde' by equal_asciitilde.liga;
+        sub equal' asciitilde by LIG;
+    } lig_equal_asciitilde;
+    lookup colon_math {
+        sub @DIGITS colon' @DIGITS by colon.math;
+        sub colon' [colon equal] by colon.math;
+        sub [question colon.math] colon' by colon.math;
+    } colon_math;
 } calt;
 
 # Slashed zero: the registered feature for it (CSS font-variant-numeric: slashed-zero).

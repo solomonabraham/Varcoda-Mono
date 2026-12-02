@@ -4,9 +4,47 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
-## [Unreleased]
+## [2.0.0] - unreleased
+
+Symbols, contextual alternates and stylistic sets. Letters, figures and metrics are unchanged; 689 glyphs (nine
+new), every one interpolation-compatible across the five weights, upright and italic. Numbered 2.0.0 rather than
+1.10.0 because the font files carry the version as a number (`Version 2.000`, `head.fontRevision`): 1.10.0 would
+read as 1.1, lower than 1.9, and fontconfig and macOS Font Book would keep 1.9.0 where both are installed.
+
+### Added
+
+- **Ligatures `..` `...` `<>` `=~`** (33 in all). The dots of `..` and `...` stand 0.76 of the advance apart;
+  `..=` and `..<` stay plain, as do `....` and `=~~`. `<>` keeps both chevrons, 46 units apart.
+- **The colon on the operator axis in code (`calt`):** `colon.math` replaces `:` between figures (`12:30`) and next
+  to `?`, `=` and another colon, 50 units higher, centred on the axis of `+ - = < >`. The `::` ligature draws its
+  colons there too. Prose colons stay where they were.
+- **`ss01` Raised asterisk:** `*` centred on the x-height. Its lookup comes before `calt`, so `**` `/*` `*/` `*=`
+  are not joined while it is on. (`ss01` was the dotted zero until 1.3.0 and empty since.)
+- **Powerline:** U+E0A3 (column number, C over N, drawn like the line number U+E0A1), U+E0B4 and U+E0B6 (rounded
+  separators, filling the cell like U+E0B0 and U+E0B2). They stay upright in the italics.
+
+### Changed
+
+- **`{ }`** end their middle point in a 10-unit tip at 58 / 542 units (a 74-unit cut at 66 / 534 before): the
+  level beak tapers over its last 72 units, and the turn from the stem into it is fuller. **`( )`** are a full
+  quarter ellipse whose ends run out level at the bracket height, from x = 165 (177) in every weight. `{ (` now
+  differ by 59–72 % of their ink in the sub-pixel-invariant shape measure, Bold to Light (33–44 % before);
+  `{ [` and `{ |` are unchanged, `[ (` rose from 42–68 % to 68–79 %.
+- **`*`** arms narrow to 0.65 of their width at the hub and widen to 1.3 at the tips, and are 0.385 of the advance
+  long (0.365). The centre stays open at 10–13 px, and `* +` differ by 52–75 % in the shape measure, Bold to Light
+  (47–68 %).
+- **`-`** spans 84–516 in Regular (92–508), 4 units inside `+` and `=`; the bars of `->` `<-` `--` and the soft
+  hyphen follow.
+- **`=`** has 124 units between its bars in Regular (110), 104 in Bold (90); `== === != !== => <=> ≠ ≡` follow.
+  In Bold `===` now shows three bars at 10–11 px.
+- **`~`** falls less steeply through its middle: 98 units thick measured vertically in Regular (120).
+- **`^`** is the `<` turned upright: the same half-angle (26–28°) and a sharp tip at 728 instead of a cut mitre.
 
 ### Fixed
+
+- **The accent tilde in Medium** (`ã ñ õ ĩ ũ ˜`) had a 14-unit slit with a spur beside it under each hump: in that
+  weight the counter is narrower than the pen can draw. Slits narrower than 20 units are now filled, so Medium is
+  closed like SemiBold and Bold; Light and Regular keep their open counters.
 
 - **The variable fonts are reproducible on every platform.** `fontsrc/compat.py` chose a contour's start point
   among anchors whose alignment costs are equal but for the last bits of `atan2`, and those bits differ between
@@ -389,7 +427,9 @@ Initial version, as "Vector Mono" (never published). Four weights (Light, Regula
 glyphs, Basic Latin, Latin-1, Latin Extended-A, box drawing and block elements, 22 ligatures, `ss01`,
 `ss02`, TTF and OTF. The fonts are archived in `tests/baseline/v1.000/`.
 
-[1.8.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.7.0...HEAD
+[2.0.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.9.0...HEAD
+[1.9.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.9.0
+[1.8.0]: https://github.com/solomonabraham/Varcoda-Mono/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.7.0
 [1.6.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.6.0
 [1.5.0]: https://github.com/solomonabraham/Varcoda-Mono/releases/tag/1.5.0

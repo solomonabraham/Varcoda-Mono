@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A squared, technical monospaced typeface for code and terminals.</strong><br>
-  Five weights with written italics · 29 ligatures that never shift a column · free and open source
+  Five weights with written italics · 33 ligatures that never shift a column · free and open source
 </p>
 
 <p align="center">
@@ -137,6 +137,7 @@ The full Nerd Fonts icon set is a [separate download](docs/NERD-FONTS.md).
 | Feature | Effect |
 | --- | --- |
 | `zero` | slashed zero instead of the dotted one |
+| `ss01` | raised asterisk |
 | `ss02` | single-storey `a` |
 | `ss03` | plain zero |
 | `ss04` | `l` with a flat foot |
@@ -159,11 +160,11 @@ JetBrains Mono, Fira Code and Iosevka).
 | Styles | Light, Regular, Medium, SemiBold, Bold, each upright and italic: ten static fonts |
 | Formats | TTF (TrueType outlines, hinted), OTF (PostScript outlines, hinted), WOFF2 |
 | Variable fonts | `VarcodaMono[wght].ttf` and `VarcodaMono-Italic[wght].ttf`: any weight from 300 to 700, the five weights as named instances; not hinted (in `fonts/variable/`, WOFF2 in `fonts/webfonts/`) |
-| Glyphs | 680 glyphs for 602 characters |
+| Glyphs | 689 glyphs for 605 characters |
 | Latin | Basic Latin, Latin-1 Supplement and Latin Extended-A, complete; of Latin Extended-B the letters of living languages: `Ə ə` (Azerbaijani), `Ơ ơ Ư ư` (Vietnamese), `ƒ`, the pinyin vowels `Ǎ ǎ … Ǜ ǜ`, `Ș ș Ț ț` (Romanian) |
 | Symbols | box drawing and block elements (complete), Powerline, arrows, mathematical operators, geometric shapes, superscript and subscript figures; of Greek only Δ Λ Π λ π |
 | Metrics | 1000 units per em, every advance 600, x-height 540, cap height 720, line height 1.23 em |
-| OpenType | `calt`, `zero`, `ss02` to `ss08`, a STAT table; no kerning and no positioning features |
+| OpenType | `calt`, `zero`, `ss01` to `ss08`, a STAT table; no kerning and no positioning features |
 | Italic angle | 9.5° |
 | Family name | `Varcoda Mono` (PostScript names `VarcodaMono-Regular`, `VarcodaMono-BoldItalic`, …) |
 

@@ -116,14 +116,14 @@ def test_lookalikes_stay_distinct_at_small_sizes(style, px):
     score 31 %; tiny marks such as . , ` ' only have 1-3 pixels of ink).
     Since 1.7.0 the italics are held to the same bar, and 6/8, 9/8 and [/( are
     checked: until 1.600 6/8 scored 19 % in Bold and the italic y/g 21 %.  Since 1.8.0 i/1 (36 % in Bold
-    until 1.7.0, when the feet of i and 1 were equally wide) and i/l are checked too."""
+    until 1.7.0, when the feet of i and 1 were equally wide) and i/l are checked too; since 2.0.0 * and +."""
     def bitmap(ch):
         cov, r = ink(style, px, ch)
         return cov
 
     for a, b in [("0", "O"), ("1", "l"), ("1", "I"), ("l", "I"), ("l", "|"), ("5", "S"), ("8", "B"), (".", ","),
                  (":", ";"), ("`", "'"), ("2", "Z"), ("{", "("), ("}", ")"), ("1", "|"), ("I", "|"), ("'", '"'), ("y", "v"), ("y", "g"), ("q", "p"),
-                 ("6", "8"), ("9", "8"), ("[", "("), ("]", ")"), ("i", "1"), ("i", "l")]:
+                 ("6", "8"), ("9", "8"), ("[", "("), ("]", ")"), ("i", "1"), ("i", "l"), ("*", "+")]:
         ba, bb = bitmap(a), bitmap(b)
         d = np.abs(ba - bb).sum()
         rel = d / min(ba.sum(), bb.sum())

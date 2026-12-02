@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="equal_asciitilde.liga" format="2">
+  <advance width="600"/>
+  <outline>
+    <contour>
+      <point x="23.0" y="286.0" type="curve"/>
+      <point x="143.0" y="286.0" type="line"/>
+      <point x="143.0" y="310.0"/>
+      <point x="151.0" y="321.0"/>
+      <point x="162.0" y="327.0" type="curve"/>
+      <point x="222.0" y="282.0" type="line"/>
+      <point x="304.0" y="220.0" type="line"/>
+      <point x="343.0" y="208.0" type="line"/>
+      <point x="441.0" y="208.0"/>
+      <point x="499.0" y="276.0"/>
+      <point x="499.0" y="354.0" type="curve"/>
+      <point x="379.0" y="354.0" type="line"/>
+      <point x="379.0" y="330.0"/>
+      <point x="371.0" y="319.0"/>
+      <point x="360.0" y="313.0" type="curve"/>
+      <point x="300.0" y="358.0" type="line"/>
+      <point x="218.0" y="420.0" type="line"/>
+      <point x="179.0" y="432.0" type="line"/>
+      <point x="81.0" y="432.0"/>
+      <point x="23.0" y="364.0"/>
+    </contour>
+    <contour>
+      <point x="-489.0" y="268.0" type="line"/>
+      <point x="-489.0" y="166.0" type="line"/>
+      <point x="-33.0" y="166.0" type="line"/>
+      <point x="-33.0" y="268.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="-489.0" y="474.0" type="line"/>
+      <point x="-489.0" y="372.0" type="line"/>
+      <point x="-33.0" y="372.0" type="line"/>
+      <point x="-33.0" y="474.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

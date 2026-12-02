@@ -126,7 +126,7 @@ def test_letters_are_slanted_and_joining_glyphs_are_not(style, weight, wclass):
         shift = (bi[0] + bi[2]) / 2 - (bu[0] + bu[2]) / 2
         assert abs(shift - (h / 2 - PIVOT) * TAN) <= 3, (ch, shift)
     # box drawing, blocks, arrows, shapes and Powerline are identical to the upright
-    for cp in (0x2500, 0x2502, 0x253C, 0x256C, 0x2588, 0x2591, 0x2192, 0x25A0, 0x2713, 0xE0A0, 0xE0B0, 0xE0B2):
+    for cp in (0x2500, 0x2502, 0x253C, 0x256C, 0x2588, 0x2591, 0x2192, 0x25A0, 0x2713, 0xE0A0, 0xE0A3, 0xE0B0, 0xE0B2, 0xE0B4, 0xE0B6):
         assert bounds(f, cmap[cp]) == bounds(up, cmap[cp]), hex(cp)
 
 
@@ -188,7 +188,7 @@ def test_ink_stays_close_to_the_cell(style, weight, wclass):
     cmap = f.getBestCmap()
     over = 0
     for cp, name in cmap.items():
-        if 0x2500 <= cp <= 0x259F or 0xE0B0 <= cp <= 0xE0B3:
+        if 0x2500 <= cp <= 0x259F or 0xE0B0 <= cp <= 0xE0B6:
             continue
         b = bounds(f, name)
         if b is None:

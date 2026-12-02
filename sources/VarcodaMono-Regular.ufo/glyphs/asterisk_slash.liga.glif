@@ -3,24 +3,24 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="-91.0" y="191.0" type="line"/>
-      <point x="-52.0" y="259.0" type="line"/>
-      <point x="-182.0" y="334.0" type="line"/>
-      <point x="-52.0" y="410.0" type="line"/>
-      <point x="-91.0" y="478.0" type="line"/>
-      <point x="-221.0" y="403.0" type="line"/>
-      <point x="-221.0" y="553.0" type="line"/>
-      <point x="-301.0" y="553.0" type="line"/>
-      <point x="-301.0" y="403.0" type="line"/>
-      <point x="-431.0" y="478.0" type="line"/>
-      <point x="-470.0" y="410.0" type="line"/>
-      <point x="-340.0" y="334.0" type="line"/>
-      <point x="-470.0" y="259.0" type="line"/>
-      <point x="-431.0" y="191.0" type="line"/>
-      <point x="-301.0" y="266.0" type="line"/>
-      <point x="-301.0" y="115.0" type="line"/>
-      <point x="-221.0" y="115.0" type="line"/>
-      <point x="-221.0" y="266.0" type="line"/>
+      <point x="-229.0" y="279.0" type="line"/>
+      <point x="-87.0" y="174.0" type="line"/>
+      <point x="-35.0" y="263.0" type="line"/>
+      <point x="-197.0" y="334.0" type="line"/>
+      <point x="-35.0" y="405.0" type="line"/>
+      <point x="-87.0" y="494.0" type="line"/>
+      <point x="-229.0" y="390.0" type="line"/>
+      <point x="-210.0" y="565.0" type="line"/>
+      <point x="-312.0" y="565.0" type="line"/>
+      <point x="-293.0" y="390.0" type="line"/>
+      <point x="-435.0" y="494.0" type="line"/>
+      <point x="-487.0" y="405.0" type="line"/>
+      <point x="-325.0" y="334.0" type="line"/>
+      <point x="-487.0" y="263.0" type="line"/>
+      <point x="-435.0" y="174.0" type="line"/>
+      <point x="-293.0" y="279.0" type="line"/>
+      <point x="-312.0" y="103.0" type="line"/>
+      <point x="-210.0" y="103.0" type="line"/>
     </contour>
     <contour>
       <point x="42.0" y="-160.0" type="line"/>
