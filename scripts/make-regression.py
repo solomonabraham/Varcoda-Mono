@@ -10,11 +10,11 @@ enlarged 3x - and tests/visual-regression/density.md with the measured ink
 density (average coverage of the text area) of both, plus the reference
 fonts when --refs is given.
 
-Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.800)
+Also writes the test bench of the 1.6.0 brief, the previous release (tests/baseline/v1.900)
 against the current fonts:
 
-* compare-previous-{dark,light}.png: the confusable matrix, the operators and the characters
-  added in 1.9.0 at 10-20 px, PHP/Drupal, TypeScript, Python and regular expressions at 12, 14
+* compare-previous-{dark,light}.png: the confusable matrix, the operators and the symbols
+  changed in 2.0.0 at 10-20 px, PHP/Drupal, TypeScript, Python and regular expressions at 12, 14
   and 16 px, one line in all ten styles, and the variable font from weight 300 to 700 in steps
   of 50 (FreeType, hinted greyscale: what a Linux desktop shows);
 * testbench.html: the same matrix and code with both versions embedded, dark and light, at 12,
@@ -46,14 +46,14 @@ TEXT = ["if (x != arr[i]) { return fn(a, b) * 0.5; }", "0O 1lI| 5S 8B 2Z rn m cl
 BEFORE = os.path.join(ROOT, "tests", "baseline", "v1.000", "VectorMono-Regular.ttf")
 AFTER = os.path.join(ROOT, "fonts", "ttf", "%s-Regular.ttf" % build.PS_FAMILY)
 OUT = os.path.join(ROOT, "tests", "visual-regression")
-PREVIOUS = ("1.8.0", os.path.join(ROOT, "tests", "baseline", "v1.800", "%s-%%s.ttf" % build.PS_FAMILY))
+PREVIOUS = ("1.9.0", os.path.join(ROOT, "tests", "baseline", "v1.900", "%s-%%s.ttf" % build.PS_FAMILY))
 CURRENT = (build.RELEASE, os.path.join(ROOT, "fonts", "ttf", "%s-%%s.ttf" % build.PS_FAMILY))
 ON, OFF = {"calt": True}, {"calt": False, "liga": False}
 PLAIN_EQ = {"calt": True, "ss08": True}      # ligatures on, equality operators plain (since 1.8.0)
 PAIRS = ["0O 1lI| i1 38B 5S 2Z 6G 68 98 9gq OQ0D", ".,:; '\"`` -_~ /\\ ()[]{}<> [(|{( @#$%^&*+="]
-OPERATORS = "!== === != == => -> ?? && || <= >= ++ -- ${x}"
+OPERATORS = "!== === != == => -> ?? && || <= >= ++ -- ${x} .. ... <> =~ x::y 12:30"
 WORDS = "limit url filter return illegal title first"      # narrow letters: the rhythm of i l r t f
-NEW = "Azərbaycan Ə ə · lǜsè nǚ lǚxíng · ƒ(x) Ơ ơ Ư ư · ǍǎǏǐǑǒǓǔ ǕǖǗǘǙǚǛǜ"   # added in 1.9.0
+NEW = "{( }) [( {[ {| *+ -_ ~= ^< · a*b f(x) {y} · ã ñ õ ˜ · \ue0b6ab\ue0b4 \ue0a1\ue0a3"   # changed in 2.0.0
 VARIABLE = os.path.join(ROOT, "fonts", "variable", "%s%%s[wght].ttf" % build.PS_FAMILY)
 CODE = r"""<?php
 namespace Drupal\varcoda\Plugin\Block;

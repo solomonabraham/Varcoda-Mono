@@ -38,7 +38,7 @@ from fontsrc import build, params  # noqa: E402
 IMAGE = "nerdfonts/patcher"
 VARIANTS = [("NerdFont", []), ("NerdFontMono", ["--mono"])]
 # one code point from each icon set that must be there afterwards
-ICONS = {0xE0B4: "Powerline Extra", 0xE5FA: "Seti-UI", 0xE702: "Devicons", 0xF002: "Font Awesome", 0xF401: "Octicons",
+ICONS = {0xE0C0: "Powerline Extra", 0xE5FA: "Seti-UI", 0xE702: "Devicons", 0xF002: "Font Awesome", 0xF401: "Octicons",
          0xF303: "Font Logos", 0xE30D: "Weather", 0xEA60: "Codicons", 0xF0001: "Material Design"}
 
 

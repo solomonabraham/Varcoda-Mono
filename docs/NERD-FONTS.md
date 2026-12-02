@@ -6,14 +6,14 @@
 | --- | --- | --- |
 | U+2500–257F | box drawing, complete | outlines overlap neighbouring cells; hinted seams at 12–16 px |
 | U+2580–259F | block elements and shades, complete | same |
-| U+E0A0–E0A2 | Powerline: branch, line number, padlock | drawn, inside the cell |
-| U+E0B0–E0B3 | Powerline separators (solid and thin, both directions) | fill the cell with the same overlap as block elements |
+| U+E0A0–E0A3 | Powerline: branch, line number, padlock, column number | drawn, inside the cell |
+| U+E0B0–E0B4, E0B6 | Powerline separators (solid and thin, both directions; rounded, both directions) | fill the cell with the same overlap as block elements |
 | arrows, ✓ ✗, geometric shapes | see the glyph overview | - |
 
 These are original drawings. With them a Powerline-style prompt works without a patched font.
 
 The Nerd Fonts icon collection (Devicons, Font Awesome, Octicons, Material Design, weather, and the extra
-Powerline shapes from U+E0B4) is **not** in the fonts of this repository. There are two ways to get it.
+Powerline shapes beyond U+E0B4 and E0B6) is **not** in the fonts of this repository. There are two ways to get it.
 
 ## 1. The Nerd Font build (since 1.5.0)
 

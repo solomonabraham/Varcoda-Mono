@@ -1,5 +1,5 @@
 """Terminal extras: the Powerline separators and status symbols
-(U+E0A0-E0A2, U+E0B0-E0B3) and the superscript / subscript figures
+(U+E0A0-E0A3, U+E0B0-E0B4, U+E0B6) and the superscript / subscript figures
 (U+2070, U+2074-2079, U+2080-2089).
 
 The separators fill the character cell exactly like the block elements do
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from .geom import BIG, Shape, poly, rect, sbox
 from .glyphs_box import cell, true_cell
-from .glyphs_upper import (L_, N_, eight_, five_, four_, nine_, one_, seven_, six_, three_, two_, zero_ring)
+from .glyphs_upper import (C_, L_, N_, eight_, five_, four_, nine_, one_, seven_, six_, three_, two_, zero_ring)
 from .kit import dot, g, opath
 
 
@@ -51,6 +51,27 @@ def pl_left_thin_(m):
     return _thin_right(m).flip_x(m.xc)
 
 
+def _round_right(m) -> Shape:
+    """half a superellipse: base on the overshoot like U+E0B0, apex at the cell's right edge"""
+    ex0, ey0, ex1, ey1, cx, cy = cell(m)[:6]
+    x0, y0, x1, y1 = true_cell(m)
+    k = m.k
+    return Shape([[("M", (ex0, ey0)), ("L", (x0, ey0)),
+                   ("C", (x0 + k * (x1 - x0), ey0), (x1, cy - k * (cy - ey0)), (x1, cy)),
+                   ("C", (x1, cy + k * (ey1 - cy)), (x0 + k * (x1 - x0), ey1), (x0, ey1)),
+                   ("L", (ex0, ey1))]])
+
+
+@g("uniE0B4", uni=0xE0B4)
+def pl_right_round_(m):
+    return _round_right(m)
+
+
+@g("uniE0B6", uni=0xE0B6)
+def pl_left_round_(m):
+    return _round_right(m).flip_x(m.xc)
+
+
 # -- status symbols ----------------------------------------------------------
 @g("uniE0A0", uni=0xE0A0)
 def pl_branch_(m):
@@ -74,6 +95,15 @@ def pl_line_(m):
     """line number: L over N"""
     f = m.scaled(0.54, stem=m.csw * m.lerp(0.74, 0.64))
     top = L_(f).move(0.03 * m.W - f.UL * 0.55, m.cap + 0.085 * m.cap - f.cap)
+    bot = N_(f).move(m.W - f.W - 0.03 * m.W + f.UL * 0.55, -0.085 * m.cap)
+    return top | bot
+
+
+@g("uniE0A3", uni=0xE0A3)
+def pl_column_(m):
+    """column number: C over N, drawn as the line number U+E0A1"""
+    f = m.scaled(0.54, stem=m.csw * m.lerp(0.74, 0.64))
+    top = C_(f).move(0.03 * m.W - f.UL * 0.55, m.cap + 0.085 * m.cap - f.cap)
     bot = N_(f).move(m.W - f.W - 0.03 * m.W + f.UL * 0.55, -0.085 * m.cap)
     return top | bot
 

@@ -596,10 +596,13 @@
       <string>uniE0A0</string>
       <string>uniE0A1</string>
       <string>uniE0A2</string>
+      <string>uniE0A3</string>
       <string>uniE0B0</string>
       <string>uniE0B1</string>
       <string>uniE0B2</string>
       <string>uniE0B3</string>
+      <string>uniE0B4</string>
+      <string>uniE0B6</string>
       <string>uniFFFD</string>
       <string>LIG</string>
       <string>a.ss02</string>
@@ -614,6 +617,7 @@
       <string>ampersand_ampersand.liga</string>
       <string>aogonek.ss02</string>
       <string>aring.ss02</string>
+      <string>asterisk.raised</string>
       <string>asterisk_asterisk.liga</string>
       <string>asterisk_equal.liga</string>
       <string>asterisk_slash.liga</string>
@@ -629,6 +633,7 @@
       <string>caroncomb.case</string>
       <string>circumflexcomb</string>
       <string>circumflexcomb.case</string>
+      <string>colon.math</string>
       <string>colon_colon.liga</string>
       <string>colon_equal.liga</string>
       <string>commaaccentcomb</string>
@@ -645,6 +650,7 @@
       <string>dieresismacroncomb.case</string>
       <string>dotaccentcomb</string>
       <string>dotaccentcomb.case</string>
+      <string>equal_asciitilde.liga</string>
       <string>equal_equal.liga</string>
       <string>equal_equal_equal.liga</string>
       <string>equal_greater.liga</string>
@@ -662,11 +668,14 @@
       <string>less_bar.liga</string>
       <string>less_equal.liga</string>
       <string>less_equal_greater.liga</string>
+      <string>less_greater.liga</string>
       <string>less_hyphen.liga</string>
       <string>less_hyphen_greater.liga</string>
       <string>m.ss07</string>
       <string>macroncomb</string>
       <string>macroncomb.case</string>
+      <string>period_period.liga</string>
+      <string>period_period_period.liga</string>
       <string>plus_equal.liga</string>
       <string>plus_plus.liga</string>
       <string>q.ss06</string>

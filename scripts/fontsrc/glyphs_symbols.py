@@ -6,7 +6,7 @@ import math
 
 from .geom import BIG, Shape, Skel, diag, diag_hw, pline, poly, rect, round_path, sbox, slash, slash_pts, stroke
 from .glyphs_lower import a_, c_, o_, u_, _lc
-from .glyphs_punct import (asterisk_shape, chevron, comma_, comma_tail, eq_gap, exclam_, obar, pdot, question_,
+from .glyphs_punct import (asterisk_shape, chevron, comma_, comma_tail, eq_gap, exclam_, hyphen_, obar, pdot, question_,
                            small_ring, tilde_shape, _p)
 from .glyphs_upper import C_, M_, R_, S_, T_, Y_, one_, two_, three_, four_, zero_ring, _uc, _dg
 from .kit import GLYPHS, Composite, dot, ess, g, opath, ring, srad, vstem
@@ -291,7 +291,7 @@ def emdash_(m):
 
 @g("uni00AD", uni=0xAD)
 def softhyphen_(m):
-    return obar(m, m.axis, m.OL + 0.02 * m.W, m.W - m.OL - 0.02 * m.W)
+    return hyphen_(m)
 
 
 def quote_dot(m, double=False):

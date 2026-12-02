@@ -46,6 +46,12 @@ def colon_(m):
     return pdot(m, m.xc, 0) | pdot(m, m.xc, m.xh - m.pdot)
 
 
+@g("colon.math")
+def colon_math_(m):
+    """the colon lifted onto the operator axis (calt: between figures and next to operators, 12:30 a?:b x::y)"""
+    return colon_(m).move(0, m.axis - m.xh / 2)
+
+
 @g(";")
 def semicolon_(m):
     return comma_(m) | pdot(m, m.xc, m.xh - m.pdot)
@@ -112,11 +118,15 @@ def parenleft_(m):
     pa, pb = a * 0.96, b
     c = (m.btop + m.bbot) / 2
     half = (m.btop - m.bbot) / 2
-    xl = 0.295 * m.W + pa
+    xl = 0.275 * m.W + pa
     # one continuous, round curve: the bowls of this family are squared, but a
-    # squared parenthesis reads as a bracket
+    # squared parenthesis reads as a bracket.  Since 2.0.0 it is a full quarter
+    # ellipse whose ends run out level at the bracket height (until 1.9.0 the
+    # ellipse was 1.07 times too tall and cut off while still falling): almost
+    # straight through its middle half, the old curve was a stem with bent ends,
+    # like the brace, and { ( differed by 33-44 % of their ink (shape measure, Bold-Regular)
     s = half * 0.02
-    RX, RY = 0.41 * m.W, (half - s) * 1.07
+    RX, RY = 0.50 * m.W, half - s - pb + 3        # the outer edge peaks 3 units above the clip
     k = 0.56
     sk = Skel(xl + RX, c + s + RY)
     sk.arc(xl, c + s, "h", k)
@@ -149,14 +159,18 @@ def braceleft_(m):
     sw, hw, a, b, xc, H = _p(m)
     w, t = sw * 0.94, hw * 0.98
     c = (m.btop + m.bbot) / 2
-    # the middle point reaches to 0.11 of the advance (0.185 until 1.600): it is the one feature
-    # that neither ( nor [ has, and at 12-16 px it was too short to tell { from (
-    xr, xm, xl = 0.745 * m.W, 0.48 * m.W, 0.11 * m.W
+    # the middle point is the one feature that neither ( nor [ has.  Since 2.0.0 its level beak
+    # tapers over the last 0.12 of the advance to a 10-unit tip at 0.097 of it (until 1.9.0 it
+    # ended in a 74-unit cut at 0.11); the turn from the stem into the beak is fuller (0.12 of
+    # the span high, 0.085 before), which keeps the ink that tells { from | and [
+    xr, xm, tip = 0.745 * m.W, 0.48 * m.W, 0.097 * m.W
+    xl = tip + 0.12 * m.W
     yt = m.btop - t / 2
     span = m.btop - m.bbot
     top = opath(m, [(xr, yt), (xm, yt), (xm, c), (xl, c)], w, t, 0, 0,
-                radii=[((xr - xm) * 0.82, span * 0.13), ((xm - xl) * 0.94, span * 0.085)])
-    return top | top.flip_y(c)
+                radii=[((xr - xm) * 0.82, span * 0.13), ((xm - xl) * 0.94, span * 0.12)])
+    point = poly([(xl + 2, c + t / 2), (tip, c + 5), (tip, c - 5), (xl + 2, c - t / 2)])
+    return top | top.flip_y(c) | point
 
 
 @g("}")
@@ -234,13 +248,19 @@ def obar(m, y, x0=None, x1=None, t=None):
 
 
 def eq_gap(m):
-    """distance of the two bars of = from the axis"""
-    return 0.125 * m.cap + m.lerp(0, 6)
+    """distance of the two bars of = from the axis.  7 units more since 2.0.0: the white
+    between the bars is 124 units in Regular (110 before), so = == === keep it at 10-12 px"""
+    return 0.125 * m.cap + 7 + m.lerp(0, 6)
+
+
+def hyphen_x0(m):
+    """left end of - (and of the bars of -> <- --): 4 units inside those of + and = (12 until 1.9.0)"""
+    return m.OL + 0.007 * m.W
 
 
 @g("-")
 def hyphen_(m):
-    return obar(m, m.axis, m.OL + 0.02 * m.W, m.W - m.OL - 0.02 * m.W)
+    return obar(m, m.axis, hyphen_x0(m), m.W - hyphen_x0(m))
 
 
 @g("+")
@@ -257,40 +277,79 @@ def equal_(m):
 
 @g("^")
 def asciicircum_(m):
-    H = m.cap
-    s = pline([(m.xc - 0.265 * m.W, H * 0.55), (m.xc, H), (m.xc + 0.265 * m.W, H * 0.55)], m.a * 0.94, m.b * 0.94, "h", "h")
-    return s & rect(-BIG, -BIG, BIG, H + m.os)
+    """The < turned to point up: the same construction, pen proportions and half-angle, so the
+    tip is as sharp as that of < and >.  Until 1.9.0 the stroke met at the cap height and its
+    mitre was cut level 8 units above it."""
+    xt, xo, hh, a, b = less_geom(m)
+    tan = hh / (xo - chevron_vx(xt, xo, hh, a, b))      # slope of the arms of <
+    top, low = m.cap + m.os, 0.55 * m.cap                # sharp tip, level cuts of the arms
+    pa, pb = m.a * 0.86, m.b * 0.86                      # lighter than < (0.96): the mitre fills the short arms
+    # drawn as a < in a frame turned by 90 degrees: there the arms are cut by the pen's height
+    h = tan * (top - low)
+    for _ in range(12):
+        h = tan * (top - low - (chevron_vx(0, top - low, h, pb, pa)))
+    ch = chevron(m, 0, top - low, h, pb, pa, cy=0)
+    return ch.transform(0, -1, 1, 0, m.xc, top)
 
 
-def tilde_shape(m, x0, x1, cy, amp, a, b):
+def tilde_shape(m, x0, x1, cy, amp, a, b, steep=1.9, close=0):
+    """``close``: fill the slit between an end and the middle stroke where it is narrower than
+    this.  In a heavy pen the counter under each hump narrows with the weight; in the accent
+    tilde it was 40 units wide in Light, 27 in Regular, a 14-unit slit with a spur beside it in
+    Medium and closed in SemiBold and Bold (until 1.9.0)"""
     q = (x1 - x0) * 0.27
     xc = (x0 + x1) / 2
-    d = (xc - (x0 + q), -amp * 1.9)
-    sk = Skel(x0, cy - amp * 0.55)
+    d = (xc - (x0 + q), -amp * steep)
+    y0 = cy - amp * 0.55
+    sk = Skel(x0, y0)
     sk.arc(x0 + q, cy + amp, "v", 0.60)
     sk.bend(xc, cy, (1, 0), d, 0.58)
     sk.bend(x1 - q, cy - amp, d, (1, 0), 0.58)
     sk.arc(x1, cy + amp * 0.55, "h", 0.60)
-    return stroke(sk, a, b)
+    out = stroke(sk, a, b)
+    if close:
+        band = rect(x0 + a - 1, y0, x0 + a + close + 10, cy + amp + b + 5)
+        slits = [c for c in (band - out).contours if Shape([c]).bounds()[2] - Shape([c]).bounds()[0] < close]
+        if slits:
+            out = out | Shape(slits) | Shape(slits).rot180(xc, cy)      # the two ends are point-symmetric
+    return out
 
 
 @g("~")
 def asciitilde_(m):
-    return tilde_shape(m, m.OL - 0.02 * m.W + m.a, m.W - m.OL + 0.02 * m.W - m.a, m.axis, 0.085 * m.cap, m.a * 0.96, m.b * 1.02)
+    # the middle of the wave falls at 1.0 of its amplitude per quarter (1.9 until 1.9.0): 98 units
+    # thick measured vertically in Regular instead of 120, close to the bars of - and =
+    return tilde_shape(m, m.OL - 0.02 * m.W + m.a, m.W - m.OL + 0.02 * m.W - m.a, m.axis, 0.085 * m.cap, m.a * 0.96, m.b * 1.02,
+                       steep=1.0)
 
 
 def asterisk_shape(m, cx, cy, r, t):
+    """Six arms of width t.  Since 2.0.0 each arm narrows to 0.65 t at the hub and widens to
+    1.3 t at its cut tip, so the centre does not clog at 10-13 px and the six tips, which +
+    does not have, carry more of the ink.  (Upright arms 0.85 as long separated * from + a
+    little more at 12-16 px, but closed the sign into a square at 10-11 px.)"""
     out = None
     for ang in (90, 30, 150):
-        dx, dy = r * math.cos(math.radians(ang)), r * math.sin(math.radians(ang))
-        s = pline([(cx - dx, cy - dy), (cx + dx, cy + dy)], t / 2, t / 2)
+        ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        nx, ny = -uy, ux                                    # across the arm
+        h, e = t * 0.65 / 2, t * 1.3 / 2                    # half widths at the hub and at the tips
+        p, q = (cx + r * ux, cy + r * uy), (cx - r * ux, cy - r * uy)
+        s = poly([(q[0] + e * nx, q[1] + e * ny), (cx + h * nx, cy + h * ny), (p[0] + e * nx, p[1] + e * ny),
+                  (p[0] - e * nx, p[1] - e * ny), (cx - h * nx, cy - h * ny), (q[0] - e * nx, q[1] - e * ny)])
         out = s if out is None else out | s
     return out
 
 
 @g("*")
 def asterisk_(m):
-    return asterisk_shape(m, m.xc, m.axis + 0.02 * m.cap, 0.365 * m.W, m.hw * 1.06)
+    # arms 0.385 of the advance long (0.365 until 1.9.0): tapered, they need the room to stay open at 10-11 px
+    return asterisk_shape(m, m.xc, m.axis + 0.02 * m.cap, 0.385 * m.W, m.hw * 1.06)
+
+
+@g("asterisk.raised")
+def asterisk_raised_(m):
+    """ss01: a smaller asterisk centred on the x-height, the footnote position"""
+    return asterisk_shape(m, m.xc, m.xh, 0.30 * m.W, m.hw)
 
 
 @g("#")

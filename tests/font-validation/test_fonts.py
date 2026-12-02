@@ -150,7 +150,7 @@ def test_glyphs_stay_inside_their_cells(path):
     lig_cells = {lig: len(seq) for lig, seq, _ in LIGATURES}
     cmap = f.getBestCmap()
     # box drawing, blocks and the Powerline separators overshoot on purpose so that they join
-    box = {cmap[cp] for cp in list(range(0x2500, 0x25A0)) + list(range(0xE0B0, 0xE0B4))}
+    box = {cmap[cp] for cp in list(range(0x2500, 0x25A0)) + list(range(0xE0B0, 0xE0B5)) + [0xE0B6]}
     bad = []
     for name in f.getGlyphOrder():
         b = _bounds(f, name)
@@ -374,7 +374,7 @@ def test_weights_are_ordered():
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
 def test_powerline_separators_fill_the_cell(path):
-    """U+E0B0-E0B3 span the whole line box (plus the overshoot that hides
+    """U+E0B0-E0B4 and E0B6 span the whole line box (plus the overshoot that hides
     seams) and touch the cell edge they point away from, like block elements"""
     f = font(path)
     gs, cmap = f.getGlyphSet(), f.getBestCmap()
@@ -385,13 +385,14 @@ def test_powerline_separators_fill_the_cell(path):
         return pen.bounds
 
     top, bot = params.LINE_ASC + params.BOX_OVER_Y, params.LINE_DESC - params.BOX_OVER_Y
-    for cp in (0xE0B0, 0xE0B1, 0xE0B2, 0xE0B3):
+    for cp in (0xE0B0, 0xE0B1, 0xE0B2, 0xE0B3, 0xE0B4, 0xE0B6):
         x0, y0, x1, y1 = bounds(cp)
         assert (y0, y1) == (bot, top), (hex(cp), y0, y1)
-    assert bounds(0xE0B0)[0] == -params.BOX_OVER_X and bounds(0xE0B0)[2] == WIDTH       # base overlaps, tip at the edge
-    assert bounds(0xE0B2)[2] == WIDTH + params.BOX_OVER_X and bounds(0xE0B2)[0] == 0
+    for right, left in ((0xE0B0, 0xE0B2), (0xE0B4, 0xE0B6)):          # solid and rounded (2.0.0)
+        assert bounds(right)[0] == -params.BOX_OVER_X and bounds(right)[2] == WIDTH       # base overlaps, tip at the edge
+        assert bounds(left)[2] == WIDTH + params.BOX_OVER_X and bounds(left)[0] == 0
     assert bounds(0xE0B1)[:1] == (0,) and bounds(0xE0B3)[2] == WIDTH
-    for cp in (0xE0A0, 0xE0A1, 0xE0A2):
+    for cp in (0xE0A0, 0xE0A1, 0xE0A2, 0xE0A3):
         x0, y0, x1, y1 = bounds(cp)
         assert 0 <= x0 and x1 <= WIDTH and params.LINE_DESC <= y0 and y1 <= params.LINE_ASC
 
@@ -475,7 +476,8 @@ LOOKALIKES = [("0", "O"), ("0", "o"), ("0", "8"), ("0", "Ø"), ("1", "l"), ("1",
               ("$", "S"), ("G", "C"), ("G", "6"),     # $~S scored 0.14-0.16 until 1.400
               ("6", "8"), ("9", "8"), ("O", "Q"),     # added in 1.7.0
               ("i", "1"), ("i", "l"),                 # added in 1.8.0
-              ("ə", "e"), ("ə", "a"), ("Ə", "O"), ("ƒ", "f")]     # added in 1.9.0 (upright only: italic f is ƒ)
+              ("ə", "e"), ("ə", "a"), ("Ə", "O"), ("ƒ", "f"),     # added in 1.9.0 (upright only: italic f is ƒ)
+              ("*", "+")]                             # added in 2.0.0
 
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
@@ -513,7 +515,7 @@ def shape(path, text, features):
 
 
 AGL = {"=": "equal", "!": "exclam", "<": "less", ">": "greater", "-": "hyphen", "&": "ampersand", "|": "bar",
-       "?": "question", "+": "plus", ":": "colon", "/": "slash", "*": "asterisk"}
+       "?": "question", "+": "plus", ":": "colon", "/": "slash", "*": "asterisk", ".": "period", "~": "asciitilde"}
 INV = {v: k for k, v in AGL.items()}
 INV.setdefault("period", ".")
 
@@ -522,7 +524,7 @@ INV.setdefault("period", ".")
 def test_feature_list(path):
     gsub = font(path)["GSUB"].table
     tags = {fr.FeatureTag for fr in gsub.FeatureList.FeatureRecord}
-    assert tags == {"calt", "zero", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08"}     # ss01 is retired, not reused
+    assert tags == {"calt", "zero", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08"}     # ss01: raised * since 2.0.0
     # ligatures must be switchable: nothing may hide in always-on features
     assert not tags & {"ccmp", "rlig", "locl", "liga"}
 
@@ -550,7 +552,7 @@ def test_ligatures_substitute_and_keep_the_grid(path):
 def test_everyday_operators_have_their_ligature(path):
     """the operators the 1.400 brief lists; the nullsafe ?-> is the question mark followed by the arrow"""
     for op in ["->", "=>", "==", "===", "!=", "!==", "<=", ">=", "&&", "||", "??", "?.", "::", "+=", "-=", "*=", "**",
-               "//", "/*", "*/", "|="]:
+               "//", "/*", "*/", "|=", "..", "...", "<>", "=~"]:
         lig = "_".join(AGL.get(c, "period") for c in op) + ".liga"
         assert shape(path, "a %s b" % op, {"calt": True})[0] == ["a", "space"] + ["LIG"] * (len(op) - 1) + [lig, "space", "b"], op
     assert shape(path, "$a?->b", {"calt": True})[0] == ["dollar", "a", "question", "LIG", "hyphen_greater.liga", "b"]
@@ -561,22 +563,24 @@ def test_everyday_operators_have_their_ligature(path):
     assert shape(path, "a||=b", {"calt": True})[0] == ["a", "LIG", "bar_bar.liga", "equal", "b"]
     # the other sequences of the 1.500 brief have no ligature: they must stay exactly what was typed
     plain = dict(AGL, **{".": "period", "%": "percent", "^": "asciicircum"})
-    for op in ["<<", ">>", "<<=", ">>=", ">>>", "..", "...", "..=", "%=", "&=", "^=", "/="]:
+    for op in ["<<", ">>", "<<=", ">>=", ">>>", "..=", "..<", "%=", "&=", "^=", "/="]:
         assert shape(path, "a%sb" % op, {"calt": True})[0] == ["a"] + [plain[c] for c in op] + ["b"], op
 
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
 def test_long_runs_are_left_alone(path):
-    for text in ["====", "=====", "----", "---", "////", "///", "||||", "|||", "&&&", ":::", "+++", "???",
-                 "<<=", ">>=", "-->", "<--", "==>", "<==", "!===", "/*/", "===>", "<===", ">==="]:
+    for text in ["====", "=====", "----", "---", "////", "///", "||||", "|||", "&&&", "+++", "???",
+                 "<<=", ">>=", "-->", "<--", "==>", "<==", "!===", "/*/", "===>", "<===", ">===",
+                 "....", ".....", "=~~", "<<>", "<>>"]:
         names, adv = shape(path, text, {"calt": True})
         assert names == [AGL[c] for c in text], (text, names)
+    assert shape(path, ":::", {"calt": True})[0] == ["colon.math"] * 3          # no ligature, but on the axis
 
 
 @pytest.mark.parametrize("path", TTFS, ids=ids(TTFS))
 def test_random_operator_strings_never_change_cell_count(path):
     rnd = random.Random(20261125)
-    alphabet = "=!<>-&|?+:/* ab"
+    alphabet = "=!<>-&|?+:/*.~ ab"
     for _ in range(400):
         text = "".join(rnd.choice(alphabet) for _ in range(rnd.randint(1, 14)))
         names, adv = shape(path, text, {"calt": True})
@@ -651,6 +655,43 @@ def test_plain_equality_set(path):
 
 
 @pytest.mark.parametrize("path", ALL_FILES, ids=ids(ALL_FILES))
+def test_raised_asterisk_set(path):
+    """ss01 (2.0.0) raises every asterisk; its lookup runs before calt, so ** /* */ *= stay apart"""
+    on = {"calt": True, "ss01": True}
+    assert shape(path, "a*b", {"ss01": True})[0] == ["a", "asterisk.raised", "b"]
+    assert shape(path, "a**b/*c*/", on)[0] == ["a", "asterisk.raised", "asterisk.raised", "b", "slash", "asterisk.raised", "c",
+                                               "asterisk.raised", "slash"]
+    assert shape(path, "a**b", {"calt": True})[0] == ["a", "LIG", "asterisk_asterisk.liga", "b"]
+    gs = font(path).getGlyphSet()
+    pen = BoundsPen(gs)
+    gs["asterisk.raised"].draw(pen)
+    assert abs((pen.bounds[1] + pen.bounds[3]) / 2 - params.XH) <= 2          # centred on the x-height
+
+
+@pytest.mark.parametrize("path", ALL_FILES, ids=ids(ALL_FILES))
+def test_colon_on_the_axis_in_code(path):
+    """calt (2.0.0) lifts the colon onto the operator axis between figures and next to operators
+    and colons; in prose, and with calt off, it stays on the x-height"""
+    on = {"calt": True}
+    assert shape(path, "12:30", on)[0] == ["one", "two", "colon.math", "three", "zero"]
+    assert shape(path, "a?:b", on)[0] == ["a", "question", "colon.math", "b"]
+    assert shape(path, "a::b", on)[0] == ["a", "LIG", "colon_colon.liga", "b"]
+    assert shape(path, "a:b c: d", on)[0] == ["a", "colon", "b", "space", "c", "colon", "space", "d"]
+    assert shape(path, "12:30", {"calt": False})[0] == ["one", "two", "colon", "three", "zero"]
+    gs = font(path).getGlyphSet()
+
+    def bounds(name):
+        pen = BoundsPen(gs)
+        gs[name].draw(pen)
+        return pen.bounds
+
+    for name in ("colon.math", "colon_colon.liga"):
+        b = bounds(name)
+        assert abs((b[1] + b[3]) / 2 - params.AXIS) <= 2, name
+    assert bounds("colon.math")[3] - bounds("colon.math")[1] == bounds("colon")[3] - bounds("colon")[1]
+
+
+@pytest.mark.parametrize("path", ALL_FILES, ids=ids(ALL_FILES))
 def test_dotless_letters_are_their_letters_without_the_dot(path):
     """since 1.8.0 i and ı, j and ȷ are one drawing each, so í ì î ï ĵ match i and j"""
     from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -681,7 +722,7 @@ def test_feature_names(path):
         prm = fr.Feature.FeatureParams
         if prm is not None and hasattr(prm, "UINameID"):
             labels[fr.FeatureTag] = f["name"].getDebugName(prm.UINameID)
-    assert labels == {"ss02": "Single-storey a", "ss03": "Plain zero", "ss04": "Flat-foot l", "ss05": "Squared y", "ss06": "Plain q", "ss07": "Long-leg m",
+    assert labels == {"ss01": "Raised asterisk", "ss02": "Single-storey a", "ss03": "Plain zero", "ss04": "Flat-foot l", "ss05": "Squared y", "ss06": "Plain q", "ss07": "Long-leg m",
                       "ss08": "Plain equality"}
 
 

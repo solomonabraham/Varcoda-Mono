@@ -221,7 +221,8 @@ size = 12.0
 
 ### Icons in the prompt
 
-The Powerline separators (U+E0B0–E0B3) and the branch, line-number and padlock symbols are built in. For the
+The Powerline separators (U+E0B0–E0B4, E0B6: solid, thin and rounded) and the branch, line-number, column-number and
+padlock symbols are built in. For the
 Nerd Fonts icon set, see [NERD-FONTS.md](NERD-FONTS.md).
 
 ## 5. Websites
@@ -261,8 +262,9 @@ What the features do is described in [FEATURES.md](FEATURES.md). This is how to 
 
 | Feature | Effect |
 | --- | --- |
-| `calt` | the 29 ligatures |
+| `calt` | the 33 ligatures, the colon on the operator axis in code |
 | `zero` | slashed zero |
+| `ss01` | raised asterisk |
 | `ss02` `ss03` `ss04` `ss05` `ss06` `ss07` | single-storey a · plain zero · flat-foot l · squared y · plain q · long-leg m |
 | `ss08` | with `calt` on: `== === != !==` stay plain, all other ligatures stay |
 

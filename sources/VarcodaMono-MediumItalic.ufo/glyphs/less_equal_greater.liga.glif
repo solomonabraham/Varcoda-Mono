@@ -3,24 +3,24 @@
   <advance width="600"/>
   <outline>
     <contour>
-      <point x="65" y="183" type="line"/>
       <point x="50" y="89" type="line"/>
       <point x="537" y="320" type="line"/>
       <point x="127" y="551" type="line"/>
-      <point x="111" y="457" type="line"/>
-      <point x="-650" y="456" type="line"/>
+      <point x="112" y="463" type="line"/>
+      <point x="-648" y="463" type="line"/>
       <point x="-633" y="551" type="line"/>
       <point x="-1121" y="320" type="line"/>
       <point x="-710" y="89" type="line"/>
-      <point x="-695" y="183" type="line"/>
+      <point x="-696" y="177" type="line"/>
+      <point x="64" y="177" type="line"/>
     </contour>
     <contour>
       <point x="354" y="320" type="line"/>
-      <point x="245" y="268" type="line"/>
-      <point x="-845" y="268" type="line"/>
+      <point x="230" y="261" type="line"/>
+      <point x="-834" y="261" type="line"/>
       <point x="-938" y="320" type="line"/>
-      <point x="-828" y="372" type="line"/>
-      <point x="262" y="372" type="line"/>
+      <point x="-814" y="379" type="line"/>
+      <point x="250" y="379" type="line"/>
     </contour>
   </outline>
 </glyph>

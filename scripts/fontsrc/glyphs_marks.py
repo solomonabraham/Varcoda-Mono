@@ -46,7 +46,7 @@ def circumflex_shape(m, case, pen=0.84):
 def tilde_acc(m, case):
     y0, h = zone(m, case)
     a, b = acc_pen(m, 0.82)
-    return tilde_shape(m, m.xc - 0.215 * m.W + a, m.xc + 0.215 * m.W - a, y0 + h * 0.52, h * 0.26, a, b)
+    return tilde_shape(m, m.xc - 0.215 * m.W + a, m.xc + 0.215 * m.W - a, y0 + h * 0.52, h * 0.26, a, b, close=20)
 
 
 def dieresis_shape(m, case):

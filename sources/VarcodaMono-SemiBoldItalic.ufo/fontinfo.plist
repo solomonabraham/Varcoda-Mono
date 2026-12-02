@@ -55,7 +55,7 @@
     <key>openTypeNamePreferredSubfamilyName</key>
     <string>SemiBold Italic</string>
     <key>openTypeNameVersion</key>
-    <string>Version 1.900</string>
+    <string>Version 2.000</string>
     <key>openTypeOS2Panose</key>
     <array>
       <integer>2</integer>
@@ -146,9 +146,9 @@
     <key>unitsPerEm</key>
     <integer>1000</integer>
     <key>versionMajor</key>
-    <integer>1</integer>
+    <integer>2</integer>
     <key>versionMinor</key>
-    <integer>900</integer>
+    <integer>0</integer>
     <key>xHeight</key>
     <integer>540</integer>
   </dict>

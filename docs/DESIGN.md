@@ -1,6 +1,6 @@
 # Varcoda Mono — design and engineering specification
 
-Version 1.900 · ten styles (five weights, each with an italic) and two variable fonts · 680 glyphs · 602 characters · SIL Open Font License 1.1
+Version 2.000 · ten styles (five weights, each with an italic) and two variable fonts · 689 glyphs · 605 characters · SIL Open Font License 1.1
 
 This document records what Varcoda Mono is, how it is constructed and why the
 main decisions were taken. Every number below is defined in
@@ -190,7 +190,7 @@ with a font-feature setting — see the README.
 | Latin Extended-B | Ə ə ƒ Ơ ơ Ư ư Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ Ǖ ǖ Ǘ ǘ Ǚ ǚ Ǜ ǜ Ș ș Ț ț ȷ (the letters of living languages; since 1.900) |
 | Box Drawing, Block Elements | 128 + 32 (complete) |
 | Superscripts and Subscripts | ⁰ ⁴–⁹ ₀–₉ (¹ ² ³ are in Latin-1) |
-| Powerline (Private Use Area) | U+E0A0–E0A2, U+E0B0–E0B3 |
+| Powerline (Private Use Area) | U+E0A0–E0A3, U+E0B0–E0B4, U+E0B6 |
 | Other | ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝ · Δ Λ Π λ π · – — ‘ ’ ‚ “ ” „ † ‡ • … ‹ › · € ™ · ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ · ∆ ∏ ∑ − ∙ √ ∞ ≈ ≠ ≡ ≤ ≥ ⋅ · ■ □ ▪ ▫ ▲ △ ▶ ▷ ▼ ▽ ◀ ◁ ◆ ◇ ◊ ○ ● · ✓ ✗ · U+FFFD |
 
 Accented letters are composites of a base letter and one of 26 accent
@@ -336,7 +336,7 @@ Texture healing lets a narrow letter give room to a wide neighbour by swapping i
    separately can cut such glyphs. For a font whose first promise is "nothing leaves the cell", that is the
    wrong trade.
 3. **Cost and fragility.** It needs two extra drawings of every affected letter in ten styles and a
-   context state machine in `calt` that must not interfere with the 29 ligatures already there.
+   context state machine in `calt` that must not interfere with the 33 ligatures already there.
 
 If it is revisited, it should follow the variable-font work, be a separate opt-in feature, and be judged
 on rendered text in terminals as well as editors.
