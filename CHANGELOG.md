@@ -4,7 +4,7 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release tags are the bare semantic version
 (`1.2.0`); the version inside the font files is the OpenType form of the same number (`1.200`).
 
-## [2.0.0] - unreleased
+## [2.0.0] - 2026-12-02
 
 Symbols, contextual alternates and stylistic sets. Letters, figures and metrics are unchanged; 689 glyphs (nine
 new), every one interpolation-compatible across the five weights, upright and italic. Numbered 2.0.0 rather than
@@ -22,6 +22,8 @@ read as 1.1, lower than 1.9, and fontconfig and macOS Font Book would keep 1.9.0
   are not joined while it is on. (`ss01` was the dotted zero until 1.3.0 and empty since.)
 - **Powerline:** U+E0A3 (column number, C over N, drawn like the line number U+E0A1), U+E0B4 and U+E0B6 (rounded
   separators, filling the cell like U+E0B0 and U+E0B2). They stay upright in the italics.
+- Tests: `test_raised_asterisk_set`, `test_colon_on_the_axis_in_code`, the four ligatures in the shaping tests,
+  and `* +` in both look-alike tests: 839 tests in total.
 
 ### Changed
 
@@ -29,7 +31,7 @@ read as 1.1, lower than 1.9, and fontconfig and macOS Font Book would keep 1.9.0
   level beak tapers over its last 72 units, and the turn from the stem into it is fuller. **`( )`** are a full
   quarter ellipse whose ends run out level at the bracket height, from x = 165 (177) in every weight. `{ (` now
   differ by 59–72 % of their ink in the sub-pixel-invariant shape measure, Bold to Light (33–44 % before);
-  `{ [` and `{ |` are unchanged, `[ (` rose from 42–68 % to 68–79 %.
+  `{ [` and `{ |` stay within a point of 1.9.0, `[ (` rose from 42–68 % to 68–79 %.
 - **`*`** arms narrow to 0.65 of their width at the hub and widen to 1.3 at the tips, and are 0.385 of the advance
   long (0.365). The centre stays open at 10–13 px, and `* +` differ by 52–75 % in the shape measure, Bold to Light
   (47–68 %).
@@ -39,6 +41,11 @@ read as 1.1, lower than 1.9, and fontconfig and macOS Font Book would keep 1.9.0
   In Bold `===` now shows three bars at 10–11 px.
 - **`~`** falls less steeply through its middle: 98 units thick measured vertically in Regular (120).
 - **`^`** is the `<` turned upright: the same half-angle (26–28°) and a sharp tip at 728 instead of a cut mitre.
+- The test bench compares against 1.9.0 (`tests/baseline/v1.900/`, which replaces `v1.800/`); the README images,
+  specimens and test pages show 2.0.0, and `assets/ligatures.png` the `ss01` set.
+- `make-nerd-fonts.py` checks Powerline Extra at U+E0C0: U+E0B4 is now Varcoda Mono's own and is kept.
+- `site/index.html`: a "New in 2.0.0" section with a switch between 1.9.0 and 2.0.0; the download button names
+  the release it links to; a light and dark theme, a sticky navigation and a document head with a preview image.
 
 ### Fixed
 

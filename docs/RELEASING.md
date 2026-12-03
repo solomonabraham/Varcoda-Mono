@@ -62,7 +62,7 @@ These live on GitHub, not in the repository.
 
 | Setting | Value |
 | --- | --- |
-| Description | A squared, technical monospaced typeface for code and terminals. Five weights with written italics, 29 cell-preserving ligatures, OFL. |
+| Description | A squared, technical monospaced typeface for code and terminals. Five weights with written italics, 33 cell-preserving ligatures, OFL. |
 | Topics | `font` `fonts` `typeface` `typography` `monospace` `monospaced-font` `programming-font` `coding-font` `ligatures` `opentype` `terminal` `vscode` `developer-tools` `open-source` `ofl` `ufo` |
 | Social preview | upload `assets/banner.png` (1280 × 640) under *Settings → General → Social preview* |
 | Private vulnerability reporting | **on** (*Settings → Code security*): `SECURITY.md` sends reporters to that form |
@@ -70,7 +70,7 @@ These live on GitHub, not in the repository.
 
 ```sh
 gh repo edit solomonabraham/Varcoda-Mono \
-  --description "A squared, technical monospaced typeface for code and terminals. Five weights with written italics, 29 cell-preserving ligatures, OFL." \
+  --description "A squared, technical monospaced typeface for code and terminals. Five weights with written italics, 33 cell-preserving ligatures, OFL." \
   --add-topic font,fonts,typeface,typography,monospace,monospaced-font,programming-font,coding-font,ligatures,opentype,terminal,vscode,developer-tools,open-source,ofl,ufo
 gh api -X PUT repos/solomonabraham/Varcoda-Mono/private-vulnerability-reporting
 ```

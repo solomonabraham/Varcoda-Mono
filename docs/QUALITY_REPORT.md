@@ -1,34 +1,61 @@
-# Quality report: Varcoda Mono 1.9.0
+# Quality report: Varcoda Mono 2.0.0
 
 What was checked, how, and with what result. Every feature the README claims has a row here. The checks for
-1.9.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 1 December 2026.
+2.0.0 ran on Windows 11 (Python 3.13, FreeType, HarfBuzz, Chrome; no fontconfig) on 2 December 2026.
 The tests that need fontconfig or a Chromium that returns its page are skipped there. They run in CI on Ubuntu,
-where the whole suite passed on every push up to 1.7.0 (675 of 675, 30 November 2026); rows marked *CI, 1.7.0*
-rest on that run and will be repeated when 1.8.0 and 1.9.0 are pushed.
+where the whole suite passed for 2.0.0 with nothing skipped (839 of 839, `main` at `c218f25`); rows marked *CI*
+rest on that run.
 `tests/font-validation/REPORT.md` is the machine-generated companion with tool versions.
 
 ## Summary
 
 | Area | Result |
 | --- | --- |
-| Project test-suite | 814 tests (`python -m pytest tests`). On Windows 11: **806 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI, 1.7.0:* 675 of 675 passed on Ubuntu, none skipped |
+| Project test-suite | 839 tests (`python -m pytest tests`). On Windows 11: **831 passed**, 0 failed, 8 skipped (they need fontconfig, or a Chrome that returns the page to the console). *CI:* 839 of 839 passed on Ubuntu, none skipped |
 | fontbakery universal, 10 TTF (upright and italic) | 0 FAIL · 30 WARN (3 checks, all reviewed) · 715 PASS |
 | fontbakery universal, 10 OTF | 0 FAIL · 10 WARN · 10 ERROR (one check that crashes inside fontbakery on CFF fonts) · 635 PASS |
 | fontbakery universal, 2 variable fonts | 0 FAIL · 6 WARN (3 checks, all reviewed) · 183 PASS |
 | OpenType Sanitizer | all 24 pass (TTF and OTF of ten styles, the two variable fonts and their WOFF2) |
 | ufolint | 10 of 10 UFO sources pass |
-| Reproducible build | **on one machine:** a second build of Regular, Bold, Italic and Bold Italic is byte-identical (TTF, OTF, WOFF2; a test), and a fresh build of 1.5.0 reproduced all 30 committed fonts, every UFO file and the stylesheet. **Across machines:** 1.4.0 built on Windows 11 equals the Ubuntu CI build in all 30 files when both have the same packages. The committed fonts of 1.2.0 to 1.4.0 did not: they were built with `uharfbuzz` installed and CI built without it, which packs the GSUB table differently (same content, different bytes; outlines and hinting identical). Since 1.5.0 `uharfbuzz` is a pinned build dependency and the *Build* workflow fails on any difference |
-| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 1.900, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
+| Reproducible build | **on one machine:** a second build of Regular, Bold, Italic and Bold Italic is byte-identical (TTF, OTF, WOFF2; a test), and a fresh build of 1.5.0 reproduced all 30 committed fonts, every UFO file and the stylesheet. **Across machines:** 1.4.0 built on Windows 11 equals the Ubuntu CI build in all 30 files when both have the same packages. The committed fonts of 1.2.0 to 1.4.0 did not: they were built with `uharfbuzz` installed and CI built without it, which packs the GSUB table differently (same content, different bytes; outlines and hinting identical). Since 1.5.0 `uharfbuzz` is a pinned build dependency and the *Build* workflow fails on any difference. **2.0.0:** the variable fonts too are the same on Windows and Linux (1.9.0's were not: the start point of some contours depended on the last bits of `atan2`) |
+| Names and metadata | read back from all 30 files: one family with correct style linking (Regular, Italic, Bold, Bold Italic linked; Light, Medium, SemiBold with typographic family names), weight classes 300 to 700, PostScript names, version 2.000, embedding allowed, licence and licence address. New in 1.5.0: the project address (name IDs 11 and 12, and in the copyright line). Adding it changed `name` and `head` (in the OTFs also the copyright string inside `CFF`) and **no outline**: compared glyph by glyph in all 30 files |
 | Installed on Windows 11 | the ten TTFs, for one user. DirectWrite lists one family, `Varcoda Mono`, with ten faces (five weights, upright and italic); the older GDI interface lists `Varcoda Mono` and, separately, Light, Medium and SemiBold, as the name table intends |
 | Web fonts | the web archive, unpacked and served as it ships, in Chrome 157 on Windows 11: all ten faces load through `varcoda-mono.css`; text with and without ligatures is equally wide (264 px); 20 × `i` and 20 × `M` are both 240 px at 20 px; `zero` switches the zero without changing its width |
-| Release archives | `VarcodaMono-1.9.0.zip` (38 files) and `VarcodaMono-1.9.0-web.zip` (15 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
+| Release archives | `VarcodaMono-2.0.0.zip` (38 files) and `VarcodaMono-2.0.0-web.zip` (15 files): contents, stylesheet references and determinism are tested (`tests/test_project.py`) |
 | Documentation | every link, heading anchor and file name resolves; every JSON, JSONC and TOML example parses and spells the family name correctly (`tests/test_project.py`). The VS Code setting names were looked up in VS Code 1.147 |
 | Italics | **shipped** for five weights, lowercase written since 1.4.0; 66 dedicated tests pass |
-| Outlines | the 649 glyphs of 1.8.0 are identical in all ten TTFs (point by point), and so are their hinted bitmaps at 11–16 px; 31 glyphs added (23 characters of Latin Extended-B and eight stacked marks) |
-| Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below, for 1.5.0, 1.6.0, 1.7.0 and 1.9.0 (none was built for 1.8.0). Not tried in a terminal |
-| Variable fonts | **shipped**, not hinted: upright and italic, weight 300–700; 680 of 680 glyphs compatible after the build's pass; each named instance within 1.1 units (mean) of its static font |
+| Outlines | 689 glyphs. 2.0.0 redrew `( ) { } * - = ~ ^` and what is built from them (33 glyphs) and added nine; letters and figures are those of 1.9.0, except the accent tilde of Medium |
+| Nerd Font builds | **built, as a separate download**, with the official patcher (Nerd Fonts 3.5.1) in Docker: 20 of 20 files pass the checks below, for 1.5.0, 1.6.0, 1.7.0, 1.9.0 and 2.0.0 (none was built for 1.8.0). Not tried in a terminal |
+| Variable fonts | **shipped**, not hinted: upright and italic, weight 300–700; 689 of 689 glyphs compatible after the build's pass; each named instance within 1.1 units (mean) of its static font |
 | Windows rendering | Chrome 157 on Windows 11 (below). **No editor or terminal was driven** |
 | macOS rendering | **not tested** |
+
+## Measured for 2.0.0
+
+`docs/history/AUDIT-2.0.0.md` has the measurements, the variants that were built and rejected, and what is still
+weak. *Shape* is the look-alike measure that cannot be raised by moving a glyph (`AUDIT-1.7.0.md` §1); ranges run
+from Bold to Light, 1.9.0 in brackets.
+
+| Claim | Measured | Result |
+| --- | --- | --- |
+| `{` and `(` are further apart | shape: `{ (` 59–72 % (33–44 %), `} )` the same; `[ (` 68–79 % (42–68 %); `{ [` and `{ \|` within a point of 1.9.0 | pass (`test_lookalikes_differ`, `test_lookalikes_stay_distinct_at_small_sizes`) |
+| `*` and `+` are further apart | shape: 52–75 % (47–68 %); the hub of `*` stays open at 10–13 px (seen) | pass: `* +` is in both look-alike tests since 2.0.0 |
+| The signs keep one axis | `( ) { } - = ~` centred on the operator axis within 2 units, `*` within 20 | pass (`test_operators_and_brackets_are_centred_on_the_axis`) |
+| Only the symbols changed | outlines of Regular, Bold and Italic against 1.9.0: 33 glyphs differ (`( ) { } * - = ~ ^`, the soft hyphen, `⇐ ⇒ ⇔ ≠ ≡` and 18 ligatures built from them); no letter or figure. In Medium the accent tilde too | measured |
+| Nine glyphs added, 689 in all | `..` `...` `<>` `=~`, `colon.math`, `asterisk.raised`, U+E0A3, U+E0B4, U+E0B6, in all 22 fonts | pass |
+| 33 ligatures | shaping with `calt` on and off, TTF and OTF; `..=` `..<` `....` `=~~` stay plain | pass (`test_ligatures_substitute_and_keep_the_grid`, `test_everyday_operators_have_their_ligature`) |
+| The colon moves only in code | `12:30`, `a?:b` and `::` take `colon.math`; `a:b c: d` and text with `calt` off keep `:` | pass (`test_colon_on_the_axis_in_code`) |
+| `ss01` raises the asterisk | every `*`, centred on the x-height (± 2 units); `** /* */` stay apart while it is on | pass (`test_raised_asterisk_set`) |
+| The rounded separators join | U+E0B4 and U+E0B6 span the line box and overlap the cell they point away from, like U+E0B0 and U+E0B2; U+E0A3 stays inside its cell; all three upright in the italics | pass (`test_powerline_separators_fill_the_cell`, `test_letters_are_slanted_and_joining_glyphs_are_not`) |
+| Every glyph interpolates | structure: 689 of 689 after the pass, upright and italic (as drawn: 592 and 593); fidelity over 4,096 halfway instances: mean deviation at most 2.78 units, 6 above 2; thickest difference 16 units, the accent tilde between Regular (open) and Medium (closed since 2.0.0) | pass (`check-interpolation.py --fidelity`, in CI) |
+| The build is the same on every platform | Windows 11 and a Linux container build the same bytes for every font and every UFO file, the variable fonts included; *Build* on Ubuntu reproduces the committed fonts | pass |
+| In a browser on Windows | the project page with the 2.0.0 web fonts in Chromium, light and dark, at 1400 and 390 px | seen |
+
+**Repeated for 2.0.0:** the whole suite in CI on Ubuntu, with the fontconfig and installed-font Chromium tests (839
+of 839); the Nerd Font build (20 of 20 files pass the checks below; 10,870 code points added to each, three fewer
+than before because Varcoda Mono now draws U+E0A3, U+E0B4 and U+E0B6 itself and `--careful` keeps them).
+**Not repeated:** the installed family listing and the load test through DirectWrite and GDI. No editor or
+terminal was driven.
 
 ## Measured for 1.9.0
 
@@ -199,18 +226,18 @@ for an editor's own settings.
 | Basic Latin, Latin-1, Latin Extended-A, box drawing, blocks complete; Latin Extended-B for living languages | `test_unicode_coverage`, `test_latin_extended_b_for_living_languages` (all 22 fonts) | pass |
 | Variable fonts with a weight axis, the five weights as named instances | `test_variable.py` (28 tests): axis, instances and STAT, features, each instance against its static font, advances at in-between weights, fontTools' interpolation check, fidelity between weights, OpenType Sanitizer, web files, reproducible build | pass |
 | Five weights, correct style linking | `test_names_and_style_linking`, `test_weights_are_ordered`, fontconfig weights 50/80/100/180/200 | pass |
-| Look-alikes stay distinct | outline test (45 pairs, among them `0 Ø`, `D O`, `y g`, `y v`, `b h`, `$ S`, `G C`, `6 8`, `O Q`, `i 1`, `i l`, `ə e`, `ə a`, `Ə O`, `ƒ f`) and hinted bitmaps at 12–16 px, all ten styles (25 pairs: `0O 1l 1I lI l| 5S 8B ., :; `' 2Z {( }) 1| I| '" yv yg qp 68 98 [( ]) i1 il`) | pass |
+| Look-alikes stay distinct | outline test (46 pairs, among them `0 Ø`, `D O`, `y g`, `y v`, `b h`, `$ S`, `G C`, `6 8`, `O Q`, `i 1`, `i l`, `ə e`, `ə a`, `Ə O`, `ƒ f`, `* +`) and hinted bitmaps at 12–16 px, all ten styles (26 pairs: `0O 1l 1I lI l| 5S 8B ., :; `' 2Z {( }) 1| I| '" yv yg qp 68 98 [( ]) i1 il *+`) | pass |
 | `rn` / `cl` do not fuse | `test_adjacent_letters_do_not_fuse` at 12, 13, 14 px, all weights | pass |
 | Operators and brackets share one axis | `test_operators_and_brackets_are_centred_on_the_axis` (± 2 units; asterisk ± 20) | pass |
 | Punctuation is no longer undersized | `test_punctuation_is_not_undersized`, measurements below | pass |
-| 29 ligatures substitute, keep the grid, and are optional | HarfBuzz shaping with `calt` on and off for every ligature, TTF and OTF; long runs; 400 random operator strings per font; ink stays inside the cells at 14/16/20 px | pass |
+| 33 ligatures substitute, keep the grid, and are optional | HarfBuzz shaping with `calt` on and off for every ligature, TTF and OTF; long runs; 400 random operator strings per font; ink stays inside the cells at 14/16/20 px | pass |
 | The operators named in the 1.4.0 brief | `test_everyday_operators_have_their_ligature`: all twenty have their ligature, and since 1.5.0 `\|=`; the nullsafe `?->` is `?` and the arrow; `**=`, `??=`, `\|\|=` and `/*=*/` keep the longer ligature and a plain `=` | pass |
-| Ligatures work in a browser | width of ligated text = width of plain text: read from the test page and from the web archive in Chrome on Windows 11; headless Chromium test (*CI, 1.7.0*) | pass |
+| Ligatures work in a browser | width of ligated text = width of plain text: read from the test page and from the web archive in Chrome on Windows 11; headless Chromium test (*CI*) | pass |
 | `<=` and `>=` are compact | `test_comparison_ligatures_are_not_stretched`: ink within ±0.62 of the advance, height more than 0.6 of the width, mirror images, centred on the operator axis | pass |
-| `zero`, `ss02`–`ss08` | HarfBuzz shaping, outline checks that the default `q` and `m` differ from `q.ss06` and `m.ss07` and that the dotted, slashed and plain zero share one ring, feature names in the name table; nothing is on by default; `ss01` changes nothing; `ss08` turns back exactly the four equality ligatures | pass |
+| `zero`, `ss02`–`ss08` | HarfBuzz shaping, outline checks that the default `q` and `m` differ from `q.ss06` and `m.ss07` and that the dotted, slashed and plain zero share one ring, feature names in the name table; nothing is on by default; `ss01` raises the asterisk (since 2.0.0; it changed nothing from 1.3.0 to 1.9.0); `ss08` turns back exactly the four equality ligatures | pass |
 | Box drawing and Powerline separators join | overshoot test on outlines, seam test on hinted bitmaps (box drawing) | pass |
 | WOFF2 equals the TTF | `test_webfont_matches_the_ttf` | pass |
-| Fonts install and resolve by family name | Linux: fontconfig scan and Chromium using the installed family (*CI, 1.7.0*). Windows 11: DirectWrite and GDI list the installed 1.5.0 files as described above | pass |
+| Fonts install and resolve by family name | Linux: fontconfig scan and Chromium using the installed family (*CI*). Windows 11: DirectWrite and GDI list the installed 1.5.0 files as described above | pass |
 | Sources match binaries, no outline debris | `test_ufo_sources_match_fonts`, `test_sources_have_no_outline_debris` | pass |
 | `rename-family.py` works | a copy renamed to "Vector Mono", rebuilt, all tests passed | pass (manual run) |
 
@@ -313,14 +340,10 @@ parentheses, wider braces, slightly darker text; no glyph became less distinct. 
 - **macOS:** installation, Core Text rendering.
 - **Editors:** no editor was run. Chrome on Windows shares its text stack with VS Code and Cursor; that is
   evidence for the rendering, not for an editor.
-- **fontconfig and the installed-font Chromium test for 1.8.0 and 1.9.0:** they last ran in CI for 1.7.0 and are
-  skipped on Windows, so they run again when these versions are pushed.
 - **Powerline separators at small sizes:** outline overlap is tested; hinted seams were only tested for
   box drawing.
-- **The *Release* workflow as changed for 1.9.0.** It ran for 1.5.0, 1.6.0 and 1.7.0. The step that attaches its
-  archives to a release that already exists (instead of a second draft) was tried only as a dry run against the
-  GitHub API; it runs for real with the next tag.
-- **Nerd Font files in use:** built and measured, one prompt line rendered; no terminal and no Oh My Posh theme was run.
+- **Nerd Font files in use:** built and measured, one prompt line rendered; no terminal and no Oh My Posh theme was
+  run, so the rounded separators of 2.0.0 have not been seen in a prompt.
 - **VS Code, Cursor, Windows Terminal, PowerShell:** not run. Real applications remain the largest gap.
 - **The variable fonts in applications:** seen in Chrome on Windows only; not installed, not tried in an editor,
   a terminal or on macOS. They are not hinted, so Windows GDI and small sizes will look softer than the static

@@ -51,12 +51,13 @@ checks every result against the font it came from, and writes `build/nerd/` and
 `releases/VarcodaMonoNerdFont-<version>.zip`. `--careful` keeps every glyph Varcoda Mono already has: its own
 Powerline symbols, box drawing and arrows are not replaced.
 
-### What was checked (1.5.0, 1.6.0, 1.7.0 and 1.9.0, patcher 3.5.1)
+### What was checked (1.5.0, 1.6.0, 1.7.0, 1.9.0 and 2.0.0, patcher 3.5.1)
 
 All 20 files:
 
 - every character of the original is still there with the same bounding box (± 1 unit) and advance;
-- 10,873 code points were added, with one code point checked from each icon set;
+- 10,873 code points were added (10,870 since 2.0.0, which draws U+E0A3, U+E0B4 and U+E0B6 itself), with one
+  code point checked from each icon set;
 - one advance of 600 units, `post.isFixedPitch` set;
 - the line box (hhea and typo 980 / −250 / 0, `USE_TYPO_METRICS`) and the weight class are unchanged;
 - `!=` still shapes to its ligature on the grid; TrueType hinting is kept.

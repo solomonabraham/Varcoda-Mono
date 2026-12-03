@@ -1,7 +1,7 @@
 # Roadmap
 
-**1.9.0** is the version in the repository; it is not tagged yet, and the last tag is 1.7.0. Everything below it is a plan, not a promise, and none of it is available in the
-current fonts. Version numbers may shift; the order reflects dependencies and expected value.
+**2.0.0** is the version in the repository and the latest release. Everything below it is a plan, not a promise,
+and none of it is available in the current fonts. Version numbers may shift; the order reflects dependencies and expected value.
 
 | Version | Status | Scope |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ current fonts. Version numbers may shift; the order reflects dependencies and ex
 | 1.8.0 | committed, not tagged | a review for optical balance and modular construction: `i` on a narrower foot that starts under its serif (`a[i]` against `a[1]`), `ı ȷ` drawn as `i j` without the dot, `ss08` for countable equality operators; a plan for international coverage (`docs/history/AUDIT-1.8.0.md`) |
 | 1.8.x | planned | fixes from real-machine testing: VS Code, Cursor, Windows Terminal, PowerShell and JetBrains IDEs on Windows, macOS, HiDPI |
 | 1.9.0 | tagged 1 December 2026 | variable fonts with a weight axis (300–700), upright and italic, from masters made compatible by a pass that keeps every outline; Latin Extended-B for living languages (`Ə ə Ơ ơ Ư ư ƒ`, pinyin); the italic's curves measured and the correction closed (`docs/history/AUDIT-1.9.0.md`) |
-| **2.0.0** | **in the repository, not tagged** | symbols, contextual alternates and stylistic sets: `{ } ( ) * - = ~ ^` redrawn after measurement, the ligatures `.. ... <> =~`, the colon on the operator axis in code, `ss01` raised asterisk, Powerline U+E0A3, E0B4, E0B6, the spur in the Medium accent tilde removed. Numbered 2.0.0 because the fonts carry the version as a number, and 1.10.0 would read as 1.1 |
+| 2.0.0 | tagged 2 December 2026 | symbols, contextual alternates and stylistic sets: `{ } ( ) * - = ~ ^` redrawn after measurement, the ligatures `.. ... <> =~`, the colon on the operator axis in code, `ss01` raised asterisk, Powerline U+E0A3, E0B4, E0B6, the spur in the Medium accent tilde removed. Numbered 2.0.0 because the fonts carry the version as a number, and 1.10.0 would read as 1.1 |
 | 2.1.0 | planned | the Nerd Font build in CI, more arrows and math operators, Vietnamese (the horn and stacked accents exist since 1.9.0), Greek; narrow drawings of `m w M W @` as the first step towards a SemiCondensed width (`docs/history/AUDIT-1.5.0.md` §6) and towards Cyrillic |
 | 3.0.0 | planned | hand-checked hinting at 11–14 px, combining marks, wider Latin; a stable glyph-name and feature contract |
 
